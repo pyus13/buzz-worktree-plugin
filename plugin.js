@@ -153,6 +153,9 @@ export function prSummary(pr) {
     pr.checks ? `checks ${pr.checks}` : ""].filter(Boolean).join(" · ");
 }
 
+const HEX64 = /^[0-9a-f]{64}$/i;
+const threadIdOf = (value) => (typeof value === "string" && HEX64.test(value) ? value.toLowerCase() : undefined);
+
 /** Which chat each agent session belongs to, from Buzz's agent state files. */
 export function parseSessions(text) {
   const claude = {};
@@ -166,22 +169,30 @@ export function parseSessions(text) {
     const parts = name.split(":");
     if (name.startsWith("buzz.claude-code.sessions.v1:")) {
       const agent = parts[1];
-      for (const [key, value] of Object.entries(data || {}))
-        if (value?.id) claude[value.id] = { agent, channel: key.split("/")[0], kind: "claude" };
+      for (const [key, value] of Object.entries(data || {})) {
+        const [channel, rawThread] = key.split("/");
+        const thread = threadIdOf(rawThread);
+        if (value?.id) claude[value.id] = { agent, channel, ...(thread ? { thread } : {}), kind: "claude" };
+      }
     } else if (name.startsWith("local.claude-acp/claude-acp/")) {
       const agent = name.split("/").pop();
-      for (const [key, value] of Object.entries(data?.conversations || {}))
-        if (value?.sessionId) claude[value.sessionId] = { agent, channel: key.split("/")[0], kind: "claude-acp" };
+      for (const [key, value] of Object.entries(data?.conversations || {})) {
+        const [channel, rawThread] = key.split("/");
+        const thread = threadIdOf(rawThread);
+        if (value?.sessionId) claude[value.sessionId] = { agent, channel, ...(thread ? { thread } : {}), kind: "claude-acp" };
+      }
     } else if (name.startsWith("buzz.codex.sessions.v")) {
       // buzz.codex.sessions.vN:<https>:<//host>:<owner>:<agent>
       const origin = `${parts[1]}:${parts[2]}`;
       const agent = parts[parts.length - 1];
       for (const [key, value] of Object.entries(data || {})) {
-        let channel;
-        try { channel = JSON.parse(key)[0]; } catch { continue; }
+        let parsed;
+        try { parsed = JSON.parse(key); } catch { continue; }
+        const channel = Array.isArray(parsed) ? parsed[0] : "";
         // Community-wide sessions ("@community") aren't a chat.
         if (!/^[0-9a-f-]{36}$/.test(channel)) continue;
-        if (value?.threadId) codex[value.threadId] = { agent, channel, origin, kind: "codex" };
+        const thread = threadIdOf(Array.isArray(parsed) ? parsed[1] : undefined);
+        if (value?.threadId) codex[value.threadId] = { agent, channel, ...(thread ? { thread } : {}), origin, kind: "codex" };
       }
     }
   }
@@ -204,12 +215,32 @@ export function parseLinks(text, sessions) {
     const at = times[file] || 0;
     const actions = Number(count) || 1;
     const list = (byPath[path] ||= []);
-    const same = list.find((c) => c.channel === chat.channel && c.agent === chat.agent);
+    const same = list.find((c) => c.channel === chat.channel && (c.thread || "") === (chat.thread || "") && c.agent === chat.agent);
     if (same) { same.at = Math.max(same.at, at); same.actions += actions; }
     else list.push({ ...chat, at, actions });
   }
   for (const [path, list] of Object.entries(byPath)) byPath[path] = rankChats(list);
   return byPath;
+}
+
+/** Picks the primary chat for a worktree, inheriting a thread ID from another chat in the same channel if the top session is channel-scoped. */
+export function primaryChat(chats) {
+  const top = chats?.[0];
+  if (!top) return null;
+  if (top.thread) return top;
+  const threaded = chats.find((c) => c.channel === top.channel && c.thread);
+  return threaded ? { ...top, thread: threaded.thread } : top;
+}
+
+/** Determines whether a sidebar worktree row matches the currently open Buzz target without selecting every row in the same channel. */
+export function sidebarRowSelected(chat, target, claimedChannels) {
+  if (!chat || target?.kind !== "conversation" || target.channelId !== chat.channel) return false;
+  const openThread = threadIdOf(target.threadRootId || target.messageId);
+  if (chat.thread) return openThread === chat.thread;
+  if (openThread) return false;
+  if (claimedChannels?.has(chat.channel)) return false;
+  claimedChannels?.add(chat.channel);
+  return true;
 }
 
 /** The chats that did the work first; a chat that only touched it once in
@@ -230,10 +261,11 @@ function chatOf(file, { claude, codex }) {
     return null;
   }
   const name = decodeURIComponent(base);
-  const m = /^([^:]+)\.transcript\.v\d+:([0-9a-f]{64}):([0-9a-f-]{36})(?:\/|$)/.exec(name);
+  const m = /^([^:]+)\.transcript\.v\d+:([0-9a-f]{64}):([0-9a-f-]{36})(?:\/([0-9a-f]{64}))?(?:\/|$)/.exec(name);
   if (!m) return null;
   const kind = m[1].split("/").pop().replace(/-acp$/, "");
-  return { agent: m[2], channel: m[3], kind };
+  const thread = threadIdOf(m[4]);
+  return { agent: m[2], channel: m[3], ...(thread ? { thread } : {}), kind };
 }
 
 /** What a worktree is, from facts only. `now` is in seconds. */
@@ -449,7 +481,7 @@ export function apply(ctx) {
   // read in full once; after that only the text added since.
   const queueLinks = (force = false) => {
     const now = nowSec();
-    const needsUpgrade = saved.linksVersion !== 2;
+    const needsUpgrade = saved.linksVersion !== 3;
     const hasUnlinked = allWts().some((w) => !w.missing && !saved.links[w.path]?.length);
     if (!force && !needsUpgrade && saved.linksAt && now - saved.linksAt < (hasUnlinked ? 30 : 300)) return;
     enqueue(async () => {
@@ -467,14 +499,14 @@ export function apply(ctx) {
       for (const [path, chats] of Object.entries(found)) {
         const list = [...(merged[path] || [])];
         for (const chat of chats) {
-          const same = list.find((c) => c.channel === chat.channel && c.agent === chat.agent);
+          const same = list.find((c) => c.channel === chat.channel && (c.thread || "") === (chat.thread || "") && c.agent === chat.agent);
           if (same) { same.at = Math.max(same.at, chat.at); same.actions = (same.actions || 1) + chat.actions; } else list.push(chat);
         }
         merged[path] = rankChats(list);
       }
       saved.links = merged;
       saved.linksAt = now;
-      saved.linksVersion = 2;
+      saved.linksVersion = 3;
       save();
     });
   };
@@ -623,7 +655,14 @@ export function apply(ctx) {
     const viewer = agent?.owner || snap?.viewer;
     const origin = chat.origin || agent?.origin || snap?.origin;
     if (!viewer || !origin || !chat.channel) return null;
-    return { version: 1, kind: "conversation", scope: { viewer, communityOrigin: origin }, channelId: chat.channel };
+    const thread = threadIdOf(chat.thread);
+    return {
+      version: 1,
+      kind: "conversation",
+      scope: { viewer, communityOrigin: origin },
+      channelId: chat.channel,
+      ...(thread ? { messageId: thread, threadRootId: thread } : {}),
+    };
   };
   const openChat = (chat) => { const target = chat && chatTarget(chat); if (target) void ctx.navigation.open(target); };
 
@@ -965,7 +1004,7 @@ export function apply(ctx) {
       else if (e.key === "n") { e.preventDefault(); setDialog("new"); }
       else if (!detail || detail.wt.missing) return;
       else if (e.key === "o") { if (detail.app) void openIn(detail.app, detail.wt, detail.repo); }
-      else if (e.key === "c") { if (detail.chats[0]) openChat(detail.chats[0]); else setDialog({ handoff: detail }); }
+      else if (e.key === "c") { const chat = primaryChat(detail.chats); if (chat) openChat(chat); else setDialog({ handoff: detail }); }
       else if (e.key === "f") void finder(detail.wt);
       else if (e.key === "t") void terminal(detail.wt);
       else if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); setDialog({ remove: picked.size ? pickedRows : [detail] }); }
@@ -1195,7 +1234,7 @@ export function apply(ctx) {
 
   const Row = React.memo(function Row({ r, flat, compact, selected, picked, onPick, onSelect, onRemove, onHandoff }) {
     const { app } = r;
-    const chat = r.chats[0];
+    const chat = primaryChat(r.chats);
     const acts = !compact && !r.wt.missing;
     const term = preferredTerminal();
     const more = [
@@ -1325,7 +1364,7 @@ export function apply(ctx) {
           h("h3", null, r.chats.length > 1 ? `Chats · ${r.chats.length}` : "Chat"),
           h("span", { className: "wtp-grow" }),
           !wt.missing && r.chats.length > 0 && h("button", { type: "button", className: "wtp-link", onClick: onHandoff }, "Hand off…")),
-        r.chats.length ? r.chats.map((chat) => h("button", { key: `${chat.agent}:${chat.channel}`, type: "button", className: "wtp-card", onClick: () => openChat(chat) },
+        r.chats.length ? r.chats.map((chat) => h("button", { key: `${chat.agent}:${chat.channel}:${chat.thread || ""}`, type: "button", className: "wtp-card", onClick: () => openChat(chat) },
           h(Avatar, { chat, px: 28 }),
           h("span", { className: "wtp-card-text" }, h("span", null, chat.name),
             h("span", { className: "wtp-meta" }, [chat.agentInfo?.name, chat.work?.state === "working" ? "Working now" : chat.at ? `active ${ago(now - chat.at)} ago` : ""].filter(Boolean).join(" · "))),
@@ -2006,16 +2045,54 @@ export function apply(ctx) {
 
   // ----- sidebar: recent worktrees with chats, from what was already learned (no work) -----
   const sections = ctx.reflect?.get?.("sidebarSections");
-  if (typeof sections?.register === "function") {
+  const small = (name) => h("span", { style: { display: "inline-flex", width: 16, height: 16 }, "aria-hidden": true, dangerouslySetInnerHTML: { __html: (ICONS[name] || "").replace("<svg", '<svg width="16" height="16"') } });
+  const recentLinks = () => Object.entries(saved.links)
+    .map(([path, chats]) => ({ path, chat: primaryChat(chats) }))
+    .filter((r) => r.chat)
+    .sort((a, b) => b.chat.at - a.chat.at)
+    .slice(0, 6);
+  const NavItem = hostUi?.NavigationItem;
+  if (typeof sections?.registerCard === "function" && typeof NavItem === "function") {
+    function SidebarCard({ target, open }) {
+      useSyncExternalStore(subscribe, () => state.version);
+      const recent = recentLinks();
+      const channelKey = recent.map((r) => r.chat.channel).join(",");
+      useEffect(() => watchActivity(recent.map((r) => r.chat.channel)), [channelKey]);
+      if (!recent.length) return null;
+      const now = nowSec();
+      const claimed = new Set();
+      return h("div", { style: { display: "flex", flexDirection: "column", gap: 2 } },
+        recent.map(({ path, chat }) => {
+          const agent = agentOf(chat.agent);
+          const status = workOf(chat)?.state === "working" ? "Working" : ago(now - chat.at);
+          const dest = chatTarget(chat) || { version: 1, kind: "plugin", pluginId: PLUGIN_ID };
+          const selected = sidebarRowSelected(chat, target, claimed);
+          const icon = agent?.picture
+            ? h("img", { src: agent.picture, alt: "", style: { width: 18, height: 18, borderRadius: "32%", objectFit: "cover" } })
+            : small("tabler-git-branch");
+          return h(NavItem, {
+            key: path,
+            label: path.split("/").pop(),
+            icon,
+            trailing: h("span", { style: { fontSize: "0.75rem", color: selected ? "inherit" : "var(--text-metadata)" } }, status),
+            selected,
+            onClick: () => open(dest),
+          });
+        }));
+    }
+    sections.registerCard({
+      id: "recent",
+      title: "Worktrees",
+      icon: small("tabler-git-branch"),
+      component: SidebarCard,
+    });
+  } else if (typeof sections?.register === "function") {
     let rowsKey = "";
     let rowsCache = [];
-    const small = (name) => h("span", { style: { display: "inline-flex", width: 16, height: 16 }, "aria-hidden": true, dangerouslySetInnerHTML: { __html: (ICONS[name] || "").replace("<svg", '<svg width="16" height="16"') } });
-    const recentLinks = () => Object.entries(saved.links).map(([path, chats]) => ({ path, chat: chats[0] })).filter((r) => r.chat)
-      .sort((a, b) => b.chat.at - a.chat.at).slice(0, 6);
     const snapshot = () => {
       const recent = recentLinks();
       const now = nowSec();
-      const key = JSON.stringify(recent.map((r) => [r.path, ago(now - r.chat.at), workOf(r.chat)?.state, agentOf(r.chat.agent)?.picture]));
+      const key = JSON.stringify(recent.map((r) => [r.path, r.chat.thread || "", ago(now - r.chat.at), workOf(r.chat)?.state, agentOf(r.chat.agent)?.picture]));
       if (key === rowsKey) return rowsCache;
       rowsKey = key;
       rowsCache = recent.map(({ path, chat }) => {
@@ -2036,7 +2113,7 @@ export function apply(ctx) {
         const stop = watchActivity(recentLinks().map((r) => r.chat.channel));
         return () => { off(); stop(); };
       } },
-      select: (row) => chatTarget(saved.links[row.id]?.[0] || {}) || { version: 1, kind: "plugin", pluginId: PLUGIN_ID },
+      select: (row) => chatTarget(primaryChat(saved.links[row.id]) || {}) || { version: 1, kind: "plugin", pluginId: PLUGIN_ID },
     });
   }
 

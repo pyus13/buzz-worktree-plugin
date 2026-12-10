@@ -1,5 +1,5 @@
 // How Buzz's agent state and transcripts map worktrees to chats. Run: node test/links.mjs
-import { parseSessions, parseLinks } from "../plugin.js";
+import { parseSessions, parseLinks, primaryChat, sidebarRowSelected } from "../plugin.js";
 
 const pk = (c) => c.repeat(64);
 const chat = "00000000-0000-4000-8000-000000000001";
@@ -15,7 +15,7 @@ const sessions = parseSessions([
 
 let failed = 0;
 const check = (name, ok) => { console.log(ok ? "ok  " : "FAIL", name); if (!ok) failed++; };
-check("Claude session maps to its chat and agent", sessions.claude["11111111-1111-1111-1111-111111111111"]?.channel === chat && sessions.claude["11111111-1111-1111-1111-111111111111"]?.agent === pk("a"));
+check("Claude session maps to its chat, agent, and thread", sessions.claude["11111111-1111-1111-1111-111111111111"]?.channel === chat && sessions.claude["11111111-1111-1111-1111-111111111111"]?.agent === pk("a") && sessions.claude["11111111-1111-1111-1111-111111111111"]?.thread === pk("e"));
 check("Claude (ACP) session maps to its chat", sessions.claude["22222222-2222-2222-2222-222222222222"]?.channel === other);
 check("Codex thread keeps its community", sessions.codex["33333333-3333-3333-3333-333333333333"]?.origin === "https://example.buzz.xyz");
 check("community-wide Codex session is not a chat", !sessions.codex["44444444-4444-4444-4444-444444444444"]);
@@ -32,8 +32,19 @@ const links = parseLinks([
 const list = links[wt] || [];
 check("the chat that did the most work comes first", list[0]?.channel === chat && list[0]?.kind === "claude" && list[0]?.actions === 40);
 check("Antigravity ACP transcript names its chat and harness", list.some((c) => c.kind === "antigravity" && c.channel === chat && c.agent === pk("e")));
-check("Cursor transcript names its chat", list.some((c) => c.kind === "cursor" && c.channel === other));
+check("Cursor transcript names its chat and thread", list.some((c) => c.kind === "cursor" && c.channel === other && c.thread === pk("f")));
 check("a chat that only touched it once drops out", !list.some((c) => c.kind === "codex"));
 check("a transcript Buzz doesn't own is ignored", list.length === 3);
 check("last activity comes from the transcript time", list[0]?.at === 1796000000);
+check("primaryChat inherits a thread from another chat in the same channel", primaryChat([{ channel: chat, agent: pk("e") }, { channel: chat, agent: pk("a"), thread: pk("e") }])?.thread === pk("e"));
+const claimed = new Set();
+const threadTarget = { kind: "conversation", channelId: chat, messageId: pk("e"), threadRootId: pk("e") };
+const chanTarget = { kind: "conversation", channelId: chat };
+check("sidebar selects only the matching thread row, not other threads or channel rows",
+  sidebarRowSelected({ channel: chat, thread: pk("e") }, threadTarget, new Set()) === true
+  && sidebarRowSelected({ channel: chat, thread: pk("f") }, threadTarget, new Set()) === false
+  && sidebarRowSelected({ channel: chat }, threadTarget, new Set()) === false);
+check("sidebar selects at most one channel-scoped row when viewing a channel root",
+  sidebarRowSelected({ channel: chat }, chanTarget, claimed) === true
+  && sidebarRowSelected({ channel: chat }, chanTarget, claimed) === false);
 process.exitCode = failed ? 1 : 0;

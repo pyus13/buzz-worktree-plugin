@@ -245,8 +245,9 @@ links)
       my $from = $off{$f} // 0; $from = 0 if $from > $size; next if $from == $size;
       my $acp = index($f, ".transcript.v") >= 0;
       local $/ = $acp ? "\"type\":\"" : "\n";
-      open(F, "<", $f) or next; seek(F, $from, 0) if $from; my %hit;
+      open(F, "<", $f) or next; seek(F, $from, 0) if $from; my %hit; my $th = "";
       while (<F>) {
+        if (/(?:Thread root:\s*|"threadRootId":"|reply(?:\\?")?:\s*\\?")([0-9a-f]{64})/i) { $th = lc($1); }
         next if index($_, $home) < 0;
         if ($acp) { next if /^(?:system|prompt)"/ }
         else { next unless index($_, "\"role\":\"assistant\"") >= 0 || /"payload":\{"type":"(?:custom_tool_call|function_call|local_shell_call)",/ }
@@ -256,13 +257,13 @@ links)
           while (length $p > length $home) { if ($w{$p}) { $line{$p} = 1; last } $p =~ s{/[^/]*$}{} or last; }
         }
         next if keys %line > 3;
-        $hit{$_}++ for keys %line;
+        $hit{"$_\t$th"}++ for keys %line;
       }
       close F;
-      if (%hit) { my $m = (stat $f)[9]; print "L\t$f\t$_\t$hit{$_}\n" for sort keys %hit; print "T\t$m\t$f\n"; }
+      if (%hit) { my $m = (stat $f)[9]; for my $k (sort keys %hit) { my ($p, $t) = split /\t/, $k, 2; print "L\t$f\t$p\t$hit{$k}\t$t\n"; } print "T\t$m\t$f\n"; }
     }
     if (open(O, ">", "$of.tmp")) { print O "$seen{$_}\t$_\n" for keys %seen; close O; rename("$of.tmp", $of); }
-  ' "$t" "$cache/transcript-offsets-v2.tsv" "$mode"
+  ' "$t" "$cache/transcript-offsets-v3.tsv" "$mode"
   rm -f "$t"
   ;;
 open-app)

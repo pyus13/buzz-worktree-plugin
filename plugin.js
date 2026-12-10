@@ -209,9 +209,11 @@ export function parseLinks(text, sessions) {
     else if (f[0] === "L" && f[1] && f[2]) hits.push(f);
   }
   const byPath = {};
-  for (const [, file, path, count] of hits) {
-    const chat = chatOf(file, sessions);
-    if (!chat) continue;
+  for (const [, file, path, count, rawThread] of hits) {
+    const baseChat = chatOf(file, sessions);
+    if (!baseChat) continue;
+    const thread = baseChat.thread || threadIdOf(rawThread);
+    const chat = thread && !baseChat.thread ? { ...baseChat, thread } : baseChat;
     const at = times[file] || 0;
     const actions = Number(count) || 1;
     const list = (byPath[path] ||= []);
@@ -232,15 +234,19 @@ export function primaryChat(chats) {
   return threaded ? { ...top, thread: threaded.thread } : top;
 }
 
-/** Determines whether a sidebar worktree row matches the currently open Buzz target without selecting every row in the same channel. */
-export function sidebarRowSelected(chat, target, claimedChannels) {
+/** Checks if a sidebar worktree chat matches the currently open Buzz target. */
+export function sidebarChatMatchesTarget(chat, target) {
   if (!chat || target?.kind !== "conversation" || target.channelId !== chat.channel) return false;
   const openThread = threadIdOf(target.threadRootId || target.messageId);
-  if (chat.thread) return openThread === chat.thread;
-  if (openThread) return false;
-  if (claimedChannels?.has(chat.channel)) return false;
-  claimedChannels?.add(chat.channel);
-  return true;
+  return chat.thread ? openThread === chat.thread : !openThread;
+}
+
+/** Picks at most one selected worktree path for the sidebar card, preferring the row the user clicked when multiple worktrees share a chat. */
+export function selectSidebarPath(items, target, preferredPath = "") {
+  const matches = items.filter((item) => sidebarChatMatchesTarget(item.chat, target));
+  if (!matches.length) return null;
+  if (preferredPath && matches.some((item) => item.path === preferredPath)) return preferredPath;
+  return matches[0].path;
 }
 
 /** The chats that did the work first; a chat that only touched it once in
@@ -314,6 +320,16 @@ export function size(kb) {
   return `${kb} KB`;
 }
 
+/** Extracts this plugin's update state from Buzz's optional pluginInstaller.updates snapshot. */
+export function pluginUpdateState(snapshot, pluginId) {
+  if (!snapshot || typeof snapshot !== "object") return { status: "unavailable", available: false, candidate: null, error: "", checkedAt: 0 };
+  const candidate = Array.isArray(snapshot.candidates) ? snapshot.candidates.find((c) => c?.id === pluginId) || null : null;
+  const error = Array.isArray(snapshot.errors) ? snapshot.errors.find((e) => e?.id === pluginId)?.message || "" : "";
+  const status = typeof snapshot.status === "string" ? snapshot.status : "unavailable";
+  const checkedAt = typeof snapshot.checkedAt === "number" && snapshot.checkedAt > 0 ? Math.floor(snapshot.checkedAt / 1000) : 0;
+  return { status, available: !!candidate, candidate, error, checkedAt };
+}
+
 const exact = (seconds) => seconds ? new Date(seconds * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
 const originOf = (relay) => { try { return `https://${new URL(String(relay).replace(/^wss:/, "https:")).host.toLowerCase()}`; } catch { return undefined; } };
 const slug = (path) => path.replace(/[/.]/g, "-");
@@ -325,6 +341,10 @@ export function apply(ctx) {
   const h = React.createElement;
   const { useState, useEffect, useMemo, useSyncExternalStore, useRef } = React;
   const hostUi = ctx.reflect?.get?.("ui");
+  const installer = ctx.reflect?.get?.("pluginInstaller");
+  const pluginUpdates = installer?.updates;
+  const readUpdate = () => pluginUpdateState(pluginUpdates?.getSnapshot?.(), PLUGIN_ID);
+  const installSource = () => { try { return installer?.getInstallationSource?.(PLUGIN_ID) || "unavailable"; } catch { return "unavailable"; } };
   const nowSec = () => Math.floor(Date.now() / 1000);
 
   // ----- saved state (small: a few hundred short entries) -----
@@ -359,7 +379,7 @@ export function apply(ctx) {
   };
 
   // ----- store: many small updates become at most ten redraws a second -----
-  const state = { phase: "idle", error: "", repos: [], allRepos: [], rootsStatus: {}, apps: null, terminals: null, scannedAt: 0, busy: 0, version: 0, sessions: null, toast: null };
+  const state = { phase: "idle", error: "", repos: [], allRepos: [], rootsStatus: {}, apps: null, terminals: null, scannedAt: 0, busy: 0, version: 0, sessions: null, toast: null, update: readUpdate(), updating: false, checkingUpdate: false };
   let toastTimer;
   const showToast = (text) => {
     clearTimeout(toastTimer);
@@ -481,7 +501,7 @@ export function apply(ctx) {
   // read in full once; after that only the text added since.
   const queueLinks = (force = false) => {
     const now = nowSec();
-    const needsUpgrade = saved.linksVersion !== 3;
+    const needsUpgrade = saved.linksVersion !== 4;
     const hasUnlinked = allWts().some((w) => !w.missing && !saved.links[w.path]?.length);
     if (!force && !needsUpgrade && saved.linksAt && now - saved.linksAt < (hasUnlinked ? 30 : 300)) return;
     enqueue(async () => {
@@ -506,7 +526,7 @@ export function apply(ctx) {
       }
       saved.links = merged;
       saved.linksAt = now;
-      saved.linksVersion = 3;
+      saved.linksVersion = 4;
       save();
     });
   };
@@ -609,6 +629,7 @@ export function apply(ctx) {
   const show = () => {
     if (++visible !== 1) return;
     if (nowSec() - state.scannedAt > 90) void scan({ quiet: true }); else void pump();
+    if (state.update.status === "stale") void refreshPluginUpdates(false);
     unwatch = watchActivity();
     ticker = setInterval(() => { if (++ticks % 3 === 0) void scan({ quiet: true }); else emit(); }, 60000);
   };
@@ -618,6 +639,66 @@ export function apply(ctx) {
     unwatch();
   };
   ctx.effect(() => () => { clearInterval(ticker); if (current) void current.kill().catch(() => {}); });
+
+  // ----- plugin updates (native Buzz GitHub updater, optional on older hosts) -----
+  let stopUpdateQueue = null;
+  let lastUpdateRefresh = 0;
+  ctx.effect(() => {
+    if (typeof pluginUpdates?.subscribe !== "function") return;
+    const sync = () => { state.update = readUpdate(); emit(); };
+    sync();
+    const off = pluginUpdates.subscribe(sync);
+    return () => { off?.(); stopUpdateQueue?.(); stopUpdateQueue = null; };
+  });
+  const refreshPluginUpdates = async (force = false) => {
+    if (typeof pluginUpdates?.refresh !== "function") return state.update;
+    const now = nowSec();
+    if (!force && (state.update.status !== "stale" || now - lastUpdateRefresh < 900)) return state.update;
+    lastUpdateRefresh = now;
+    if (force) { state.checkingUpdate = true; emit(); }
+    try {
+      const snap = await pluginUpdates.refresh();
+      state.update = pluginUpdateState(snap, PLUGIN_ID);
+      return state.update;
+    } catch {
+      return state.update;
+    } finally {
+      if (force) state.checkingUpdate = false;
+      emit();
+    }
+  };
+  const applyPluginUpdate = async () => {
+    if (typeof pluginUpdates?.queueUpdates !== "function" || state.updating) return;
+    let info = readUpdate();
+    if (!info.candidate) info = await refreshPluginUpdates(true);
+    if (!info.candidate) { showToast("Worktrees is up to date"); return; }
+    let q = pluginUpdates.queueUpdates([info.candidate.token]);
+    if (!q) {
+      info = await refreshPluginUpdates(true);
+      if (info.candidate) q = pluginUpdates.queueUpdates([info.candidate.token]);
+    }
+    if (!q) { showToast("Open Buzz Settings → Plugins to finish updating"); return; }
+    state.updating = true;
+    emit();
+    stopUpdateQueue?.();
+    const finish = (snap) => {
+      if (!snap || snap.status === "queued" || snap.status === "reviewing") return;
+      state.updating = false;
+      stopUpdateQueue?.();
+      stopUpdateQueue = null;
+      const item = snap.items?.find((x) => x.id === PLUGIN_ID);
+      if (item?.error) showToast(item.error);
+      state.update = readUpdate();
+      emit();
+    };
+    if (typeof pluginUpdates.subscribeQueue === "function") {
+      stopUpdateQueue = pluginUpdates.subscribeQueue(q.id, () => finish(pluginUpdates.getQueue?.(q.id)));
+      finish(pluginUpdates.getQueue?.(q.id));
+    } else {
+      state.updating = false;
+      emit();
+    }
+  };
 
   // ----- agents and chats -----
   let lookups = { at: -1 };
@@ -1077,7 +1158,14 @@ export function apply(ctx) {
             : h("kbd", { className: "wtp-search-key", "aria-hidden": true }, "/")),
         h("div", { className: "wtp-head-right", onMouseDown: blurSearch },
           state.busy > 0 && h("span", { className: "wtp-meta wtp-busy", role: "status" }, h("span", { className: "wtp-spin" }), "Checking"),
-          h(IconButton, { icon: "tabler-refresh", label: "Check everything again", disabled: state.phase === "scanning", onClick: () => void scan({ force: true }) }),
+          state.update?.available && h("button", {
+            type: "button",
+            className: "wtp-update-pill",
+            disabled: state.updating,
+            title: "A newer version of Worktrees is available — click to review and update",
+            onClick: () => void applyPluginUpdate(),
+          }, h("span", { className: "wtp-update-dot", "aria-hidden": true }), state.updating ? "Updating…" : "Update"),
+          h(IconButton, { icon: "tabler-refresh", label: "Check everything again", disabled: state.phase === "scanning", onClick: () => { void scan({ force: true }); void refreshPluginUpdates(false); } }),
           h(IconButton, { icon: "tabler-settings", label: "Folders & settings", onClick: () => setDialog("settings") }),
           h("button", { type: "button", className: "wtp-ib wtp-qmark", "aria-label": "Keyboard shortcuts (?)", title: "Keyboard shortcuts (?)", onClick: () => setDialog("shortcuts") }, "?"),
           ready.length > 0 && h(Button, { size: "sm", variant: "subtle", onClick: () => setDialog("cleanup") }, `Clean up ${ready.length}`),
@@ -2039,6 +2127,34 @@ export function apply(ctx) {
             "aria-label": "Custom stale days",
             onChange: (e) => setDays(e.target.value),
           })),
+        pluginUpdates && (() => {
+          const u = state.update;
+          const src = installSource();
+          const folderOnly = src === "folder";
+          const canCheck = !folderOnly && u.status !== "disabled" && u.status !== "unavailable" && typeof pluginUpdates.refresh === "function";
+          const statusLine = u.available ? "Update available on GitHub"
+            : state.checkingUpdate || u.status === "checking" ? "Checking GitHub for updates…"
+            : u.error ? u.error
+            : folderOnly ? "Installed from a local folder (GitHub installs check automatically)"
+            : u.status === "disabled" ? "Update checks are off in Buzz Settings → Plugins"
+            : u.checkedAt ? `Up to date · checked ${ago(nowSec() - u.checkedAt)} ago`
+            : "Checks GitHub automatically";
+          const checkNow = async () => {
+            const next = await refreshPluginUpdates(true);
+            if (next.available) showToast("Update available for Worktrees");
+            else if (!next.error) showToast("Worktrees is up to date");
+          };
+          return [
+            h("div", { key: "ud", className: "wtp-set-divider" }),
+            h("div", { key: "ur", className: "wtp-line" },
+              h("div", { className: "wtp-folder-info" },
+                h("span", null, "Plugin updates"),
+                h("span", { className: u.error ? "wtp-meta wtp-danger" : "wtp-meta" }, statusLine)),
+              u.available
+                ? h(Button, { size: "sm", variant: "prominent", loading: state.updating, onClick: () => { onClose(); void applyPluginUpdate(); } }, "Update now")
+                : canCheck && h(Button, { size: "sm", variant: "subtle", loading: state.checkingUpdate || u.status === "checking", onClick: () => void checkNow() }, "Check now")),
+          ];
+        })(),
         h("p", { className: "wtp-meta", style: { marginTop: 14 } },
           "Repository scanning and agent chat matching run locally on this device. PR status uses gh, pushes/fetches contact git remotes, and Hand off posts your prompt to the channel you pick.")));
   }
@@ -2052,32 +2168,59 @@ export function apply(ctx) {
     .sort((a, b) => b.chat.at - a.chat.at)
     .slice(0, 6);
   const NavItem = hostUi?.NavigationItem;
-  if (typeof sections?.registerCard === "function" && typeof NavItem === "function") {
+  if (typeof sections?.registerCard === "function") {
     function SidebarCard({ target, open }) {
       useSyncExternalStore(subscribe, () => state.version);
+      const [preferredPath, setPreferredPath] = useState("");
       const recent = recentLinks();
       const channelKey = recent.map((r) => r.chat.channel).join(",");
       useEffect(() => watchActivity(recent.map((r) => r.chat.channel)), [channelKey]);
       if (!recent.length) return null;
       const now = nowSec();
-      const claimed = new Set();
+      const selectedPath = selectSidebarPath(recent, target, preferredPath);
+      const nameCounts = {};
+      for (const r of recent) {
+        const n = r.path.split("/").pop();
+        nameCounts[n] = (nameCounts[n] || 0) + 1;
+      }
       return h("div", { style: { display: "flex", flexDirection: "column", gap: 2 } },
         recent.map(({ path, chat }) => {
+          const parts = path.split("/");
+          const base = parts.pop() || path;
+          const label = nameCounts[base] > 1 && parts.length ? `${parts[parts.length - 1]}/${base}` : base;
           const agent = agentOf(chat.agent);
           const status = workOf(chat)?.state === "working" ? "Working" : ago(now - chat.at);
           const dest = chatTarget(chat) || { version: 1, kind: "plugin", pluginId: PLUGIN_ID };
-          const selected = sidebarRowSelected(chat, target, claimed);
+          const selected = path === selectedPath;
           const icon = agent?.picture
-            ? h("img", { src: agent.picture, alt: "", style: { width: 18, height: 18, borderRadius: "32%", objectFit: "cover" } })
+            ? h("img", { src: agent.picture, alt: "", style: { width: 18, height: 18, borderRadius: "32%", objectFit: "cover", flex: "none" } })
             : small("tabler-git-branch");
-          return h(NavItem, {
+          const onSelect = () => { setPreferredPath(path); open(dest); };
+          if (typeof NavItem === "function") {
+            return h(NavItem, {
+              key: path,
+              label,
+              icon,
+              trailing: h("span", { style: { fontSize: "0.75rem", color: selected ? "inherit" : "var(--text-metadata)" } }, status),
+              selected,
+              onClick: onSelect,
+            });
+          }
+          return h("button", {
             key: path,
-            label: path.split("/").pop(),
+            type: "button",
+            onClick: onSelect,
+            "aria-current": selected ? "page" : undefined,
+            style: {
+              display: "flex", alignItems: "center", gap: 8, width: "100%", height: 32, padding: "0 10px",
+              border: 0, borderRadius: 999, font: "inherit", fontSize: "0.875rem", cursor: "pointer", textAlign: "left",
+              background: selected ? "var(--affordance-selected)" : "transparent",
+              color: selected ? "var(--text-standard)" : "var(--text-subtle)",
+            },
+          },
             icon,
-            trailing: h("span", { style: { fontSize: "0.75rem", color: selected ? "inherit" : "var(--text-metadata)" } }, status),
-            selected,
-            onClick: () => open(dest),
-          });
+            h("span", { style: { flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, label),
+            h("span", { style: { fontSize: "0.75rem", color: selected ? "inherit" : "var(--text-metadata)", flex: "none" } }, status));
         }));
     }
     sections.registerCard({
@@ -2341,4 +2484,8 @@ const STYLE = `
 .wtp-ho-on{background:var(--affordance-selected)!important;color:var(--text-standard)!important;font-weight:500;border-color:var(--border-prominent,var(--border-standard))}
 .wtp-textarea{width:100%;border-radius:14px;border:1px solid var(--border-standard);background:var(--surface-inset);color:var(--text-standard);font:inherit;font-size:.8125rem;line-height:1.45;padding:10px 12px;resize:vertical;outline:none}
 .wtp-textarea:focus{background:var(--surface-panel);border-color:var(--border-focus,var(--text-standard))}
+.wtp-update-pill{height:30px;border:1px solid color-mix(in srgb,var(--text-categorical-blue) 35%,var(--border-standard));background:color-mix(in srgb,var(--text-categorical-blue) 12%,var(--surface-panel));color:var(--text-standard);border-radius:999px;padding:0 11px 0 9px;font:inherit;font-size:.8125rem;font-weight:500;display:inline-flex;align-items:center;gap:6px;cursor:pointer;flex:none}
+.wtp-update-pill:hover:not(:disabled){background:color-mix(in srgb,var(--text-categorical-blue) 20%,var(--surface-panel))}
+.wtp-update-pill:disabled{opacity:.6;cursor:default}
+.wtp-update-dot{width:7px;height:7px;border-radius:50%;background:var(--text-categorical-blue);flex:none}
 `;

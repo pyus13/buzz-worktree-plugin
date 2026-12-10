@@ -1,5 +1,5 @@
 // How Buzz's agent state and transcripts map worktrees to chats. Run: node test/links.mjs
-import { parseSessions, parseLinks, primaryChat, sidebarRowSelected } from "../plugin.js";
+import { parseSessions, parseLinks, primaryChat, selectSidebarPath } from "../plugin.js";
 
 const pk = (c) => c.repeat(64);
 const chat = "00000000-0000-4000-8000-000000000001";
@@ -25,26 +25,29 @@ const links = parseLinks([
   `L\t/x/projects/-Users-me--buzz/11111111-1111-1111-1111-111111111111.jsonl\t${wt}\t40`,
   `L\t/x/codex/sessions/2026/01/01/rollout-2026-01-01T00-00-00-33333333-3333-3333-3333-333333333333.jsonl\t${wt}\t1`,
   `L\t/x/state/local.cursor-acp%2Fcursor-acp.transcript.v1%3A${pk("d")}%3A${other}%2F${pk("f")}\t${wt}\t9`,
-  `L\t/x/state/local.antigravity-acp%2Fantigravity-acp.transcript.v1%3A${pk("e")}%3A${chat}\t${wt}\t12`,
+  `L\t/x/state/local.antigravity-acp%2Fantigravity-acp.transcript.v1%3A${pk("e")}%3A${chat}\t${wt}\t12\t${pk("9")}`,
   `L\t/x/projects/-Users-me--buzz/unknown.jsonl\t${wt}\t99`,
   "T\t1796000000\t/x/projects/-Users-me--buzz/11111111-1111-1111-1111-111111111111.jsonl",
 ].join("\n"), sessions);
 const list = links[wt] || [];
 check("the chat that did the most work comes first", list[0]?.channel === chat && list[0]?.kind === "claude" && list[0]?.actions === 40);
-check("Antigravity ACP transcript names its chat and harness", list.some((c) => c.kind === "antigravity" && c.channel === chat && c.agent === pk("e")));
+check("Antigravity ACP transcript names its chat, harness, and per-turn thread", list.some((c) => c.kind === "antigravity" && c.channel === chat && c.agent === pk("e") && c.thread === pk("9")));
 check("Cursor transcript names its chat and thread", list.some((c) => c.kind === "cursor" && c.channel === other && c.thread === pk("f")));
 check("a chat that only touched it once drops out", !list.some((c) => c.kind === "codex"));
 check("a transcript Buzz doesn't own is ignored", list.length === 3);
 check("last activity comes from the transcript time", list[0]?.at === 1796000000);
 check("primaryChat inherits a thread from another chat in the same channel", primaryChat([{ channel: chat, agent: pk("e") }, { channel: chat, agent: pk("a"), thread: pk("e") }])?.thread === pk("e"));
-const claimed = new Set();
+const sbItems = [
+  { path: "/a", chat: { channel: chat, thread: pk("e") } },
+  { path: "/b", chat: { channel: chat, thread: pk("e") } },
+  { path: "/c", chat: { channel: chat } },
+];
 const threadTarget = { kind: "conversation", channelId: chat, messageId: pk("e"), threadRootId: pk("e") };
 const chanTarget = { kind: "conversation", channelId: chat };
-check("sidebar selects only the matching thread row, not other threads or channel rows",
-  sidebarRowSelected({ channel: chat, thread: pk("e") }, threadTarget, new Set()) === true
-  && sidebarRowSelected({ channel: chat, thread: pk("f") }, threadTarget, new Set()) === false
-  && sidebarRowSelected({ channel: chat }, threadTarget, new Set()) === false);
-check("sidebar selects at most one channel-scoped row when viewing a channel root",
-  sidebarRowSelected({ channel: chat }, chanTarget, claimed) === true
-  && sidebarRowSelected({ channel: chat }, chanTarget, claimed) === false);
+check("sidebar selects at most one row, preferring the clicked row when multiple share a thread",
+  selectSidebarPath(sbItems, threadTarget) === "/a"
+  && selectSidebarPath(sbItems, threadTarget, "/b") === "/b");
+check("sidebar selects channel-scoped row only when viewing channel root",
+  selectSidebarPath(sbItems, chanTarget) === "/c"
+  && selectSidebarPath([{ path: "/c", chat: { channel: chat } }], threadTarget) === null);
 process.exitCode = failed ? 1 : 0;

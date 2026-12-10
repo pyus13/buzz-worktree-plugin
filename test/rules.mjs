@@ -22,7 +22,7 @@ t("open PR, approved", { ahead: 2, mtime: now - 3600, commitAt: now - 3600 }, { 
 t("open PR with local edits shows the edits", { ahead: 2 }, { status: { n: 2 }, pr: { state: "OPEN" } }, "dirty");
 t("agent working", {}, { status: { n: 0 }, pr: { state: "MERGED" }, work: { state: "working", at: now } }, "working");
 
-import { parsePrs, checkState, prSummary, parseScan, parseDiscover } from "../plugin.js";
+import { parsePrs, checkState, prSummary, parseScan, parseDiscover, pluginUpdateState } from "../plugin.js";
 const prs = parsePrs([
   JSON.stringify([{ number: 7, state: "OPEN", headRefName: "a", url: "https://github.com/o/r/pull/7", title: "Add thing", isDraft: false, reviewDecision: "APPROVED" },
     { number: 3, state: "CLOSED", headRefName: "a", url: "https://github.com/o/r/pull/3" }, { number: 9, state: "MERGED", headRefName: "b", url: "u9" }]),
@@ -52,3 +52,6 @@ const discovered = parseDiscover([
   "D\t/Users/me/work\t1",
 ].join("\n"));
 c("parseDiscover aggregates and ranks folders by worktree count", discovered.length === 3 && discovered[0].path === "/Users/me/Development" && discovered[0].repos === 2 && discovered[0].worktrees === 8 && discovered[2].path === "/Users/me/Projects" && discovered[2].repos === 2);
+
+const upd = pluginUpdateState({ status: "fresh", checkedAt: 1796000000000, candidates: [{ id: "pyus13.worktrees", token: "tok1" }], errors: [] }, "pyus13.worktrees");
+c("pluginUpdateState surfaces matching candidate and ignores unrelated errors", upd.available === true && upd.candidate?.token === "tok1" && upd.checkedAt === 1796000000 && pluginUpdateState(null, "pyus13.worktrees").status === "unavailable");

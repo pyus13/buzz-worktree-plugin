@@ -22,7 +22,7 @@ t("open PR, approved", { ahead: 2, mtime: now - 3600, commitAt: now - 3600 }, { 
 t("open PR with local edits shows the edits", { ahead: 2 }, { status: { n: 2 }, pr: { state: "OPEN" } }, "dirty");
 t("agent working", {}, { status: { n: 0 }, pr: { state: "MERGED" }, work: { state: "working", at: now } }, "working");
 
-import { parsePrs, checkState, prSummary, parseScan, parseDiscover, pluginUpdateState, toolOf } from "../plugin.js";
+import { parsePrs, checkState, prSummary, parseScan, parseDiscover, pluginUpdateState, toolOf, toolDetailLabel, parseAppIcon } from "../plugin.js";
 const prs = parsePrs([
   JSON.stringify([{ number: 7, state: "OPEN", headRefName: "a", url: "https://github.com/o/r/pull/7", title: "Add thing", isDraft: false, reviewDecision: "APPROVED" },
     { number: 3, state: "CLOSED", headRefName: "a", url: "https://github.com/o/r/pull/3" }, { number: 9, state: "MERGED", headRefName: "b", url: "u9" }]),
@@ -58,6 +58,7 @@ c("pluginUpdateState surfaces matching candidate and ignores unrelated errors", 
 
 c("toolOf detects external tool paths, Buzz chats, and omits manual folders",
   toolOf({ path: "/Users/me/conductor/workspaces/app/feat" }, [])?.id === "conductor"
+  && toolOf({ path: "/Users/me/conductor/workspaces/app/feat" }, [{ channel: "c", kind: "codex" }])?.id === "conductor"
   && toolOf({ path: "/Users/me/.codex/worktrees/1a2b/app" }, [])?.id === "codex"
   && toolOf({ path: "/Users/me/code/app/.claude/worktrees/fix" }, [])?.id === "claude"
   && toolOf({ path: "/Users/me/.cursor/worktrees/app/x" }, [])?.id === "cursor"
@@ -66,3 +67,16 @@ c("toolOf detects external tool paths, Buzz chats, and omits manual folders",
   && toolOf({ path: "/Users/me/code/app-wt/a" }, [{ channel: "c", kind: "codex" }])?.name === "Buzz · Codex"
   && toolOf({ path: "/Users/me/code/app-wt/a" }, [{ channel: "c", kind: "codex" }])?.row === false
   && toolOf({ path: "/Users/me/code/app-wt/manual" }, []) === null);
+
+c("toolDetailLabel marks external worktrees continued in Buzz after handoff",
+  toolDetailLabel(toolOf({ path: "/Users/me/conductor/workspaces/app/feat" }, []), []) === "Conductor"
+  && toolDetailLabel(toolOf({ path: "/Users/me/conductor/workspaces/app/feat" }, [{ channel: "c" }]), [{ channel: "c" }]) === "Conductor · continued in Buzz"
+  && toolDetailLabel(toolOf({ path: "/Users/me/code/app-wt/a" }, [{ channel: "c", kind: "codex" }]), [{ channel: "c", kind: "codex" }]) === "Buzz · Codex"
+  && toolDetailLabel(null, []) === "");
+
+c("parseAppIcon handles extracted icons, unchanged mtimes, missing apps, and invalid output",
+  parseAppIcon("I\t1700000000\tiVBORw0KGgo=")?.dataUrl === "data:image/png;base64,iVBORw0KGgo="
+  && parseAppIcon("I\t1700000000\tiVBORw0KGgo=")?.mtime === 1700000000
+  && parseAppIcon("M\t1700000000")?.unchanged === true
+  && parseAppIcon("") === null
+  && parseAppIcon("I\t1700000000\tnot valid!base64") === null);

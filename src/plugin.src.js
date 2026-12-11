@@ -40,6 +40,18 @@ const TERMINALS = [
   { id: "kitty", name: "Kitty", match: /^(kitty|Kitty)$/ },
   { id: "alacritty", name: "Alacritty", match: /^(Alacritty|alacritty)$/ },
 ];
+// External agent tools that can be opened from the Detail pane alongside a Buzz chat.
+const TOOL_APPS = [
+  { id: "conductor", name: "Conductor", match: /^Conductor$/, openPath: false },
+  { id: "cursor", name: "Cursor", match: /^(Cursor|cursor)$/, openPath: true },
+  { id: "windsurf", name: "Windsurf", match: /^(Windsurf|windsurf)$/, openPath: true },
+  { id: "antigravity", name: "Antigravity", match: /^Antigravity$/, openPath: true },
+  { id: "codex", name: "Codex", match: /^Codex$/, openPath: true },
+];
+// Tools whose icons are read from the user's installed macOS .app bundle rather than bundled.
+const RUNTIME_TOOL_ICONS = {
+  conductor: ["/Applications/Conductor.app", "~/Applications/Conductor.app"],
+};
 const HARNESS = { claude: "Claude Code", codex: "Codex", cursor: "Cursor", antigravity: "Antigravity", "claude-acp": "Claude" };
 
 // ---------- pure helpers (also used by the tests) ----------
@@ -355,6 +367,26 @@ export function toolOf(wt, chats) {
   return null;
 }
 
+/** Detail-pane label for a worktree's tool; notes Buzz continuation after handoff. */
+export function toolDetailLabel(tool, chats) {
+  if (!tool) return "";
+  if (tool.id !== "buzz" && Array.isArray(chats) && chats.length > 0) return `${tool.name} · continued in Buzz`;
+  return tool.name;
+}
+
+/** Parses helper `app-icon` output (`M\t<mtime>` if cached icon is current, `I\t<mtime>\t<base64>` if extracted). */
+export function parseAppIcon(text) {
+  for (const line of String(text || "").split("\n")) {
+    const f = line.split("\t");
+    if (f[0] === "M" && f[1]) return { mtime: Number(f[1]) || 0, unchanged: true };
+    if (f[0] === "I" && f[2]) {
+      const b64 = f[2].trim();
+      if (/^[A-Za-z0-9+/=]+$/.test(b64)) return { mtime: Number(f[1]) || 0, dataUrl: `data:image/png;base64,${b64}` };
+    }
+  }
+  return null;
+}
+
 const exact = (seconds) => seconds ? new Date(seconds * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
 const originOf = (relay) => { try { return `https://${new URL(String(relay).replace(/^wss:/, "https:")).host.toLowerCase()}`; } catch { return undefined; } };
 const slug = (path) => path.replace(/[/.]/g, "-");
@@ -373,8 +405,9 @@ export function apply(ctx) {
   const nowSec = () => Math.floor(Date.now() / 1000);
 
   // ----- saved state (small: a few hundred short entries) -----
-  let saved = { status: {}, size: {}, prs: {}, links: {}, linksAt: 0, lastApp: {}, repoOrder: [], closed: [], settings: {} };
+  let saved = { status: {}, size: {}, prs: {}, links: {}, linksAt: 0, lastApp: {}, repoOrder: [], closed: [], settings: {}, appIcons: {} };
   try { saved = { ...saved, ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") }; } catch { /* first run */ }
+  if (!saved.appIcons || typeof saved.appIcons !== "object") saved.appIcons = {};
   const settings = () => ({ roots: DEFAULT_ROOTS, staleDays: 14, keepBranches: true, view: "repo", sort: "modified", openNew: true, preferredEditor: "auto", preferredTerminal: "auto", ...saved.settings });
   let saveTimer;
   const save = () => {
@@ -404,7 +437,7 @@ export function apply(ctx) {
   };
 
   // ----- store: many small updates become at most ten redraws a second -----
-  const state = { phase: "idle", error: "", repos: [], allRepos: [], rootsStatus: {}, apps: null, terminals: null, scannedAt: 0, busy: 0, version: 0, sessions: null, toast: null, update: readUpdate(), updating: false, checkingUpdate: false };
+  const state = { phase: "idle", error: "", repos: [], allRepos: [], rootsStatus: {}, apps: null, terminals: null, toolApps: {}, scannedAt: 0, busy: 0, version: 0, sessions: null, toast: null, update: readUpdate(), updating: false, checkingUpdate: false };
   let toastTimer;
   const showToast = (text) => {
     clearTimeout(toastTimer);
@@ -555,6 +588,33 @@ export function apply(ctx) {
       save();
     });
   };
+  // Runtime app icons (e.g. Conductor): extracted from the installed .app only when
+  // matching worktrees exist, cached in localStorage, and re-read only if the app updated.
+  let appIconsChecked = false;
+  const queueAppIcons = (wts, force = false) => {
+    if (appIconsChecked && !force) return;
+    const needed = Object.entries(RUNTIME_TOOL_ICONS).filter(([id]) =>
+      wts.some((wt) => !wt.missing && toolOf(wt, saved.links[wt.path])?.id === id),
+    );
+    if (!needed.length) return;
+    appIconsChecked = true;
+    for (const [id, paths] of needed) {
+      enqueue(async () => {
+        const cached = saved.appIcons?.[id];
+        const mtime = cached?.dataUrl && cached?.mtime ? String(cached.mtime) : "0";
+        const res = await run(["app-icon", mtime, ...paths], { timeout: 15000 });
+        if (res.code !== 0) return;
+        const parsed = parseAppIcon(res.out);
+        if (!parsed) {
+          if (saved.appIcons?.[id]) { delete saved.appIcons[id]; save(); }
+          return;
+        }
+        if (parsed.unchanged) return;
+        saved.appIcons = { ...saved.appIcons, [id]: { mtime: parsed.mtime, dataUrl: parsed.dataUrl } };
+        save();
+      });
+    }
+  };
 
   const BRANCH_FACTS = ["known", "commitAt", "upstream", "gone", "aheadUpstream", "ahead", "behind"];
   /** `force` reads everything again; a quiet scan refreshes without a loading state. */
@@ -592,8 +652,12 @@ export function apply(ctx) {
           const names = apps.out.split("\n").filter(Boolean).map((p) => ({ path: p, name: p.split("/").pop().replace(/\.app$/, "") }));
           state.apps = APPS.map((a) => ({ ...a, app: names.find((n) => a.match.test(n.name))?.path })).filter((a) => a.app);
           state.terminals = TERMINALS.map((t) => ({ ...t, app: names.find((n) => t.match.test(n.name))?.path })).filter((t) => t.app);
+          state.toolApps = Object.fromEntries(
+            TOOL_APPS.map((t) => [t.id, { ...t, app: names.find((n) => t.match.test(n.name))?.path }]).filter(([, t]) => t.app),
+          );
         });
       }
+      queueAppIcons(allWts(), force);
       for (const repo of state.repos) {
         enqueue(async () => {
           const names = [...new Set(repo.wts.map((w) => w.branch).filter(Boolean))];
@@ -780,6 +844,7 @@ export function apply(ctx) {
     emit();
     return run(["open-app", app.app, wt.path]);
   };
+  const openTool = (toolApp, wt) => run(toolApp.openPath ? ["open-app", toolApp.app, wt.path] : ["open-app", toolApp.app]);
   const defaultApp = (repo) => {
     const apps = state.apps || [];
     const pref = settings().preferredEditor;
@@ -888,16 +953,20 @@ export function apply(ctx) {
       h(Icon, { name: merged ? "tabler-git-merge" : "tabler-git-pull-request", size: 15 }));
   };
   const ToolMark = ({ tool, decorative = false }) => {
-    if (!tool?.icon || !ICONS[tool.icon]) return null;
+    if (!tool) return null;
+    const svgIcon = tool.icon ? ICONS[tool.icon] : "";
+    const imgSrc = !svgIcon ? saved.appIcons?.[tool.id]?.dataUrl : "";
+    if (!svgIcon && !imgSrc) return null;
     const cls = ["wtp-tool", tool.ring && "wtp-tool-ring"].filter(Boolean).join(" ");
-    return h("span", {
+    const props = {
       className: cls,
       role: decorative ? undefined : "img",
       "aria-hidden": decorative ? true : undefined,
       "aria-label": decorative ? undefined : `Created in ${tool.name}`,
       title: decorative ? undefined : `Created in ${tool.name}`,
-      dangerouslySetInnerHTML: { __html: ICONS[tool.icon] },
-    });
+    };
+    if (svgIcon) return h("span", { ...props, dangerouslySetInnerHTML: { __html: svgIcon } });
+    return h("span", props, h("img", { src: imgSrc, alt: "" }));
   };
 
   const useStore = () => useSyncExternalStore(subscribe, () => state.version);
@@ -921,8 +990,9 @@ export function apply(ctx) {
           row.checking = !wt.missing && row.dirty === null;
           row.removable = row.state !== "working" && (wt.missing || row.dirty === 0);
           const chat = chats[0];
+          const toolIconKey = tool ? (ICONS[tool.icon] ? "svg" : (saved.appIcons?.[tool.id]?.mtime || (saved.appIcons?.[tool.id]?.dataUrl ? "img" : ""))) : "";
           row.sig = [wt.branch, wt.sha, row.state, row.label, row.checking, row.when, row.kb, row.pr?.number, row.pr?.state, row.pr?.checks, row.pr?.review,
-            tool?.id, tool?.name, chats.length, chat?.channel, chat?.name, chat?.agentInfo?.picture, chat?.work?.state, app?.id].join("|");
+            tool?.id, tool?.name, toolIconKey, chats.length, chat?.channel, chat?.name, chat?.agentInfo?.picture, chat?.work?.state, app?.id].join("|");
           rows.push(row);
         }
       }
@@ -1462,6 +1532,8 @@ export function apply(ctx) {
       : r.ready ? "Safe to remove"
       : r.unpushed ? "Branch stays, with its unpushed commits" : "Branch stays";
     const term = preferredTerminal();
+    const toolLabel = toolDetailLabel(r.tool, r.chats);
+    const toolApp = r.tool && r.tool.id !== "buzz" ? state.toolApps?.[r.tool.id] : null;
     const menuItems = [
       ...apps.filter((a) => a !== app).map((a) => ({ label: a.name, onSelect: () => void openIn(a, wt, repo) })),
       { label: term.name, onSelect: () => void terminal(wt) },
@@ -1476,7 +1548,7 @@ export function apply(ctx) {
         h(Icon, { name: "tabler-git-branch", size: 13 }), h("span", { className: "wtp-branch" }, wt.branch || `detached at ${wt.sha.slice(0, 7)}`),
         wt.branch && h(Icon, { name: copied === "branch" ? "tabler-check" : "tabler-copy", size: 13 })),
       h("div", { className: "wtp-facts" },
-        r.tool && h("span", null, h(ToolMark, { tool: r.tool, decorative: true }), r.tool.name),
+        r.tool && h("span", null, h(ToolMark, { tool: r.tool, decorative: true }), toolLabel),
         r.label && h("span", null, h("span", { className: "wtp-dot", "data-state": r.state }), r.label),
         r.last > 0 && h("span", { title: exact(r.last) }, `Modified ${r.when === "now" ? "just now" : `${r.when} ago`}`),
         r.kb != null && h("span", null, size(r.kb))),
@@ -1504,9 +1576,12 @@ export function apply(ctx) {
                 h("span", { className: "wtp-handoff-ic" }, h(Icon, { name: "tabler-message", size: 16 })),
                 h("span", { className: "wtp-card-text" },
                   h("span", null, "Hand off to Buzz"),
-                  h("span", { className: "wtp-meta" }, wt.path.includes("/conductor/") ? "Pick a channel & agent to take over from Conductor" : "Pick a channel & agent to take over this worktree")),
+                  h("span", { className: "wtp-meta" }, r.tool && r.tool.id !== "buzz" ? `Pick a channel & agent to continue from ${r.tool.name}` : "Pick a channel & agent to take over this worktree")),
                 h(Icon, { name: "tabler-chevron-right", size: 15 }))
-            : h("p", { className: "wtp-meta" }, "No Buzz chat has worked here.")),
+            : h("p", { className: "wtp-meta" }, "No Buzz chat has worked here."),
+        !wt.missing && toolApp && (r.chats.length > 0 || toolApp.id === "conductor") && h("div", { className: "wtp-chat-foot" },
+          h(Button, { size: "sm", variant: "subtle", onClick: () => void openTool(toolApp, wt) },
+            h("span", { className: "wtp-inline" }, h(ToolMark, { tool: r.tool, decorative: true }), `Open in ${toolApp.name}`)))),
       info && info.changes.length > 0 && h("section", null, h("h3", null, `Changes · ${info.changes.length}${info.changes.length >= 60 ? "+" : ""}`),
         h("div", { className: "wtp-files" }, info.changes.slice(0, 10).map((c) => h("div", { key: c.path, className: "wtp-file" },
           h("span", { className: "wtp-code", "data-code": c.code[0] }, c.code), h("span", { className: "wtp-branch", title: c.path }, c.path))),
@@ -1542,7 +1617,7 @@ export function apply(ctx) {
     const session = snap?.session;
     const origin = snap?.origin;
     const viewer = snap?.viewer;
-    const isConductor = wt.path.includes("/conductor/");
+    const sourceTool = r.tool && r.tool.id !== "buzz" ? r.tool.name : "";
 
     const channels = useMemo(() => {
       try {
@@ -1609,7 +1684,7 @@ export function apply(ctx) {
     const mentionPrefix = (list) => list.length ? `${list.map((a) => `@${a.name}`).join(" ")} ` : "";
     const buildDefaultPrompt = (list) => {
       const lines = [
-        `${mentionPrefix(list)}Please take over work on this ${isConductor ? "Conductor " : ""}worktree:`,
+        `${mentionPrefix(list)}Please take over work on this ${sourceTool ? `${sourceTool} ` : ""}worktree:`,
         `- Path: \`${wt.path}\``,
         `- Repo: \`${repo.name}\``,
         `- Branch: \`${wt.branch || (wt.sha ? `detached at ${wt.sha.slice(0, 7)}` : "unknown")}\``,
@@ -1691,10 +1766,11 @@ export function apply(ctx) {
         // Optimistically link this worktree to the chosen chat so it shows immediately.
         const list = [...(saved.links[wt.path] || [])];
         const now = nowSec();
+        const thread = threadIdOf(messageId);
         for (const agent of selectedAgents) {
-          const same = list.find((c) => c.channel === selectedChannel.id && c.agent === agent.pubkey);
+          const same = list.find((c) => c.channel === selectedChannel.id && (c.thread || "") === thread && c.agent === agent.pubkey);
           if (same) { same.at = now; same.actions = (same.actions || 1) + 5; }
-          else list.unshift({ agent: agent.pubkey, channel: selectedChannel.id, origin, at: now, actions: 10, kind: "handoff" });
+          else list.unshift({ agent: agent.pubkey, channel: selectedChannel.id, ...(thread ? { thread } : {}), origin, at: now, actions: 10, kind: "handoff" });
         }
         saved.links[wt.path] = list;
         save();
@@ -1738,7 +1814,7 @@ export function apply(ctx) {
         h("div", { className: "wtp-handoff-wt" },
           h("div", { className: "wtp-line", style: { minHeight: 0 } },
             h("b", null, wt.name),
-            h("span", { className: "wtp-tag" }, isConductor ? "Conductor" : "External"),
+            h("span", { className: "wtp-tag" }, sourceTool || "External"),
             h("span", { className: "wtp-grow" }),
             r.label && h("span", { className: "wtp-meta" }, r.label)),
           h("span", { className: "wtp-branch" }, `${repo.name} · ${wt.branch || (wt.sha ? `detached ${wt.sha.slice(0, 7)}` : tilde(wt.path))}`),
@@ -2392,7 +2468,8 @@ const STYLE = `
 .wtp-name-line{display:flex;align-items:center;gap:6px;min-width:0}
 .wtp-name b{flex:0 1 auto;min-width:0;font-weight:400;color:var(--text-standard);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wtp-tool{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex:none;color:var(--text-standard)}
-.wtp-tool svg{width:14px;height:14px;display:block}
+.wtp-tool svg,.wtp-tool img{width:14px;height:14px;display:block}
+.wtp-tool img{object-fit:cover}
 .wtp-tool-ring{border-radius:3.5px;overflow:hidden;box-shadow:0 0 0 .5px rgba(255,255,255,.28)}
 .wtp-row[data-state=working] .wtp-name b{font-weight:500}
 .wtp-row[data-state=stale] .wtp-name b,.wtp-row[data-state=missing] .wtp-name b,.wtp-row[data-state=stale] .wtp-tool,.wtp-row[data-state=missing] .wtp-tool{color:var(--text-metadata)}
@@ -2450,6 +2527,8 @@ const STYLE = `
 .wtp-open{display:flex;gap:6px;margin-top:16px;align-items:center;flex-wrap:wrap}
 .wtp-card{display:flex;align-items:center;gap:10px;width:100%;border:0;background:var(--surface-panel);border-radius:14px;padding:8px 12px 8px 10px;margin-bottom:6px;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .wtp-card:hover{box-shadow:0 0 0 1px var(--border-prominent,var(--border-standard))}
+.wtp-chat-foot{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.wtp-detail .wtp-btn.wtp-subtle{background:var(--surface-panel);box-shadow:inset 0 0 0 1px var(--border-standard)}
 .wtp-card>.wtp-i:last-child{color:var(--text-metadata)}
 .wtp-card-text{flex:1;min-width:0;display:flex;flex-direction:column}
 .wtp-card-text>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

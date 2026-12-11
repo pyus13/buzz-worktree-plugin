@@ -28,9 +28,9 @@ writeFileSync(join(out, "plugin.js"), source.replace('"__ICONS__"', JSON.stringi
 
 // Buzz allows at most 16 declared arguments of at most 1024 bytes each, so the
 // helper goes in as parts that the shell joins again before running it.
-// Comment-only lines are dropped to keep the manifest small.
+// Comment-only lines and indentation are dropped to keep the manifest compact while keeping src/helper.sh readable.
 const helper = readFileSync(join(here, "src", "helper.sh"), "utf8")
-  .split("\n").filter((line) => !/^\s*#/.test(line)).join("\n");
+  .split("\n").map((line) => line.replace(/^[ \t]+/, "")).filter((line) => line && !line.startsWith("#")).join("\n");
 const parts = [];
 let part = "";
 for (const line of helper.split(/(?<=\n)/)) {

@@ -204,6 +204,31 @@ apps)
   fi
   true
   ;;
+app-icon)
+  # app-icon <cached-mtime> <app1> [app2...]: extracts a 42px PNG icon from a macOS .app bundle.
+  [ "$OS" = Darwin ] || exit 0
+  want=$1; shift
+  for raw in "$@"; do
+    a=$(expand "$raw")
+    [ -d "$a" ] || continue
+    mt=$(stat -f %m "$a/Contents/Info.plist" 2>/dev/null || stat -f %m "$a" 2>/dev/null)
+    if [ -n "$mt" ] && [ "$mt" = "$want" ]; then printf 'M\t%s\n' "$mt"; exit 0; fi
+    ic=$(defaults read "$a/Contents/Info" CFBundleIconFile 2>/dev/null)
+    case "$ic" in *.icns) ;; ?*) ic="$ic.icns" ;; esac
+    f="$a/Contents/Resources/$ic"
+    if [ ! -f "$f" ]; then
+      f=''
+      for c in "$a"/Contents/Resources/*.icns; do [ -f "$c" ] && { f=$c; break; }; done
+    fi
+    [ -f "$f" ] || exit 0
+    t="/tmp/.buzz-wt-ic.$$.png"
+    if sips -s format png -Z 42 "$f" --out "$t" >/dev/null 2>&1 && [ -s "$t" ]; then
+      printf 'I\t%s\t%s\n' "$mt" "$(base64 < "$t" | tr -d '\n\r')"
+    fi
+    rm -f "$t"
+    exit 0
+  done
+  ;;
 detail)
   # Recent commits and changed files of one worktree.
   cd "$1" || exit 3
@@ -267,7 +292,7 @@ links)
   rm -f "$t"
   ;;
 open-app)
-  if [ "$OS" = Darwin ]; then open -a "$1" "$2"; else "$1" "$2" >/dev/null 2>&1 & fi
+  if [ "$OS" = Darwin ]; then open -a "$1" ${2:+"$2"}; else "$1" ${2:+"$2"} >/dev/null 2>&1 & fi
   ;;
 reveal)
   if [ "$OS" = Darwin ]; then open "$1"; else xdg-open "$1" >/dev/null 2>&1 & fi

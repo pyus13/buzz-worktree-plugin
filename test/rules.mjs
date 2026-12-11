@@ -22,7 +22,7 @@ t("open PR, approved", { ahead: 2, mtime: now - 3600, commitAt: now - 3600 }, { 
 t("open PR with local edits shows the edits", { ahead: 2 }, { status: { n: 2 }, pr: { state: "OPEN" } }, "dirty");
 t("agent working", {}, { status: { n: 0 }, pr: { state: "MERGED" }, work: { state: "working", at: now } }, "working");
 
-import { parsePrs, checkState, prSummary, parseScan, parseDiscover, pluginUpdateState } from "../plugin.js";
+import { parsePrs, checkState, prSummary, parseScan, parseDiscover, pluginUpdateState, toolOf } from "../plugin.js";
 const prs = parsePrs([
   JSON.stringify([{ number: 7, state: "OPEN", headRefName: "a", url: "https://github.com/o/r/pull/7", title: "Add thing", isDraft: false, reviewDecision: "APPROVED" },
     { number: 3, state: "CLOSED", headRefName: "a", url: "https://github.com/o/r/pull/3" }, { number: 9, state: "MERGED", headRefName: "b", url: "u9" }]),
@@ -55,3 +55,14 @@ c("parseDiscover aggregates and ranks folders by worktree count", discovered.len
 
 const upd = pluginUpdateState({ status: "fresh", checkedAt: 1796000000000, candidates: [{ id: "pyus13.worktrees", token: "tok1" }], errors: [] }, "pyus13.worktrees");
 c("pluginUpdateState surfaces matching candidate and ignores unrelated errors", upd.available === true && upd.candidate?.token === "tok1" && upd.checkedAt === 1796000000 && pluginUpdateState(null, "pyus13.worktrees").status === "unavailable");
+
+c("toolOf detects external tool paths, Buzz chats, and omits manual folders",
+  toolOf({ path: "/Users/me/conductor/workspaces/app/feat" }, [])?.id === "conductor"
+  && toolOf({ path: "/Users/me/.codex/worktrees/1a2b/app" }, [])?.id === "codex"
+  && toolOf({ path: "/Users/me/code/app/.claude/worktrees/fix" }, [])?.id === "claude"
+  && toolOf({ path: "/Users/me/.cursor/worktrees/app/x" }, [])?.id === "cursor"
+  && toolOf({ path: "/Users/me/.gemini/antigravity/worktrees/app/y" }, [])?.id === "antigravity"
+  && toolOf({ path: "/Users/me/.windsurf/worktrees/app/z" }, [])?.id === "windsurf"
+  && toolOf({ path: "/Users/me/code/app-wt/a" }, [{ channel: "c", kind: "codex" }])?.name === "Buzz · Codex"
+  && toolOf({ path: "/Users/me/code/app-wt/a" }, [{ channel: "c", kind: "codex" }])?.row === false
+  && toolOf({ path: "/Users/me/code/app-wt/manual" }, []) === null);

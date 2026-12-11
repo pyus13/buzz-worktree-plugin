@@ -330,6 +330,31 @@ export function pluginUpdateState(snapshot, pluginId) {
   return { status, available: !!candidate, candidate, error, checkedAt };
 }
 
+/** Detects which tool created a worktree from known folder paths or Buzz chat links. */
+export function toolOf(wt, chats) {
+  const p = String(wt?.path || "").replace(/\\/g, "/");
+  if (/(?:^|\/)(?:conductor\/workspaces|\.conductor)\//.test(p))
+    return { id: "conductor", name: "Conductor", icon: "tool-conductor", row: true, ring: true };
+  if (/(?:^|\/)\.codex\/worktrees\//.test(p))
+    return { id: "codex", name: "Codex", icon: "tool-codex", row: true };
+  if (/(?:^|\/)(?:\.claude\/worktrees|claude-worktrees)\//.test(p))
+    return { id: "claude", name: "Claude Code", icon: "tool-claude", row: true };
+  if (/(?:^|\/)\.cursor\/worktrees\//.test(p))
+    return { id: "cursor", name: "Cursor", icon: "tool-cursor", row: true, mono: true };
+  if (/(?:^|\/)(?:\.gemini\/antigravity\/worktrees|\.antigravity\/worktrees)\//.test(p))
+    return { id: "antigravity", name: "Antigravity", icon: "tool-antigravity", row: true };
+  if (/(?:^|\/)\.windsurf\/worktrees\//.test(p))
+    return { id: "windsurf", name: "Windsurf", icon: "tool-windsurf", row: true, mono: true };
+  if (/(?:^|\/)\.superset\/worktrees\//.test(p))
+    return { id: "superset", name: "Superset", icon: "", row: false };
+  const primary = primaryChat(chats);
+  if (/(?:^|\/)\.buzz\//.test(p) || primary) {
+    const harness = primary?.kind ? (HARNESS[primary.kind] || "") : "";
+    return { id: "buzz", name: harness ? `Buzz · ${harness}` : "Buzz", icon: "tool-buzz", row: false, mono: true };
+  }
+  return null;
+}
+
 const exact = (seconds) => seconds ? new Date(seconds * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
 const originOf = (relay) => { try { return `https://${new URL(String(relay).replace(/^wss:/, "https:")).host.toLowerCase()}`; } catch { return undefined; } };
 const slug = (path) => path.replace(/[/.]/g, "-");
@@ -862,6 +887,18 @@ export function apply(ctx) {
     return h("span", { className: "wtp-pr", style: { color: tone }, title: [`#${pr.number} ${pr.title}`.trim(), prSummary(pr)].filter(Boolean).join(" — ") },
       h(Icon, { name: merged ? "tabler-git-merge" : "tabler-git-pull-request", size: 15 }));
   };
+  const ToolMark = ({ tool, decorative = false }) => {
+    if (!tool?.icon || !ICONS[tool.icon]) return null;
+    const cls = ["wtp-tool", tool.ring && "wtp-tool-ring"].filter(Boolean).join(" ");
+    return h("span", {
+      className: cls,
+      role: decorative ? undefined : "img",
+      "aria-hidden": decorative ? true : undefined,
+      "aria-label": decorative ? undefined : `Created in ${tool.name}`,
+      title: decorative ? undefined : `Created in ${tool.name}`,
+      dangerouslySetInnerHTML: { __html: ICONS[tool.icon] },
+    });
+  };
 
   const useStore = () => useSyncExternalStore(subscribe, () => state.version);
   /** Every worktree with what is known about it now. `sig` changes only when what a row shows changes. */
@@ -876,15 +913,16 @@ export function apply(ctx) {
         const app = defaultApp(repo);
         for (const wt of repo.wts) {
           const chats = (saved.links[wt.path] || []).map(describe);
+          const tool = toolOf(wt, chats);
           const work = chats.find((c) => c.work?.state === "working")?.work || chats[0]?.work;
           const facts = { status: saved.status[wt.path], pr: prs?.byBranch?.[wt.branch], work };
-          const row = { wt, repo, chats, app, kb: saved.size[wt.path]?.kb ?? null, ...derive(wt, facts, now, stale) };
+          const row = { wt, repo, chats, tool, app, kb: saved.size[wt.path]?.kb ?? null, ...derive(wt, facts, now, stale) };
           row.when = row.last ? ago(now - row.last) : "";
           row.checking = !wt.missing && row.dirty === null;
           row.removable = row.state !== "working" && (wt.missing || row.dirty === 0);
           const chat = chats[0];
           row.sig = [wt.branch, wt.sha, row.state, row.label, row.checking, row.when, row.kb, row.pr?.number, row.pr?.state, row.pr?.checks, row.pr?.review,
-            chats.length, chat?.channel, chat?.name, chat?.agentInfo?.picture, chat?.work?.state, app?.id].join("|");
+            tool?.id, tool?.name, chats.length, chat?.channel, chat?.name, chat?.agentInfo?.picture, chat?.work?.state, app?.id].join("|");
           rows.push(row);
         }
       }
@@ -1012,6 +1050,7 @@ export function apply(ctx) {
     const q = query.trim().toLowerCase();
     const matches = (r) => pass(r) && (!q || r.wt.name.toLowerCase().includes(q) || r.wt.branch.toLowerCase().includes(q) || r.repo.name.toLowerCase().includes(q)
       || r.wt.path.toLowerCase().includes(q)
+      || (r.tool && (r.tool.name.toLowerCase().includes(q) || r.tool.id.includes(q)))
       || (r.pr && (`#${r.pr.number}`.includes(q) || r.pr.title.toLowerCase().includes(q))) || r.chats.some((c) => c.name.toLowerCase().includes(q) || (c.agentInfo?.name || "").toLowerCase().includes(q)));
     const narrowed = filter !== "all" || !!q;
     const dir = s.dir || NATURAL[s.sort] || "desc";
@@ -1343,7 +1382,9 @@ export function apply(ctx) {
         h("span", { className: "wtp-cb wtp-rowcb", role: "checkbox", "aria-checked": picked, "aria-label": `Select ${r.wt.name}`, tabIndex: -1,
           onClick: (e) => { e.stopPropagation(); onPick(r.wt.path, e.shiftKey); } }, picked && h(Icon, { name: "tabler-check", size: 12 }))),
       h("span", { className: "wtp-c-name wtp-name" },
-        h("b", null, r.wt.name),
+        h("span", { className: "wtp-name-line" },
+          h("b", null, r.wt.name),
+          r.tool?.row && h(ToolMark, { tool: r.tool })),
         h("span", { className: "wtp-branch" }, [flat ? r.repo.name : "", r.wt.branch || (r.wt.sha ? `detached ${r.wt.sha.slice(0, 7)}` : "")].filter(Boolean).join(" · "))),
       h("span", { className: "wtp-c-chat" },
         chat
@@ -1435,6 +1476,7 @@ export function apply(ctx) {
         h(Icon, { name: "tabler-git-branch", size: 13 }), h("span", { className: "wtp-branch" }, wt.branch || `detached at ${wt.sha.slice(0, 7)}`),
         wt.branch && h(Icon, { name: copied === "branch" ? "tabler-check" : "tabler-copy", size: 13 })),
       h("div", { className: "wtp-facts" },
+        r.tool && h("span", null, h(ToolMark, { tool: r.tool, decorative: true }), r.tool.name),
         r.label && h("span", null, h("span", { className: "wtp-dot", "data-state": r.state }), r.label),
         r.last > 0 && h("span", { title: exact(r.last) }, `Modified ${r.when === "now" ? "just now" : `${r.when} ago`}`),
         r.kb != null && h("span", null, size(r.kb))),
@@ -2347,9 +2389,13 @@ const STYLE = `
 .wtp-cols .wtp-c-name{display:flex;justify-content:flex-start;flex:1 1 280px}
 .wtp-c-size{flex:0 0 64px;text-align:right;color:var(--text-metadata);font-size:.8125rem;font-variant-numeric:tabular-nums}
 .wtp-name{display:flex;flex-direction:column;justify-content:center;line-height:1.25}
-.wtp-name b{font-weight:400;color:var(--text-standard);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtp-name-line{display:flex;align-items:center;gap:6px;min-width:0}
+.wtp-name b{flex:0 1 auto;min-width:0;font-weight:400;color:var(--text-standard);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtp-tool{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex:none;color:var(--text-standard)}
+.wtp-tool svg{width:14px;height:14px;display:block}
+.wtp-tool-ring{border-radius:3.5px;overflow:hidden;box-shadow:0 0 0 .5px rgba(255,255,255,.28)}
 .wtp-row[data-state=working] .wtp-name b{font-weight:500}
-.wtp-row[data-state=stale] .wtp-name b,.wtp-row[data-state=missing] .wtp-name b{color:var(--text-metadata)}
+.wtp-row[data-state=stale] .wtp-name b,.wtp-row[data-state=missing] .wtp-name b,.wtp-row[data-state=stale] .wtp-tool,.wtp-row[data-state=missing] .wtp-tool{color:var(--text-metadata)}
 .wtp-branch{font-family:var(--font-mono,ui-monospace,monospace);font-size:.6875rem;color:var(--text-metadata);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .wtp-chat{display:inline-flex;align-items:center;gap:8px;max-width:100%;border:0;background:none;font:inherit;font-size:.8125rem;color:var(--text-subtle);padding:3px 10px 3px 3px;border-radius:999px;cursor:pointer;min-width:0}
 .wtp-chat>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

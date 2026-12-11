@@ -22,7 +22,7 @@ t("open PR, approved", { ahead: 2, mtime: now - 3600, commitAt: now - 3600 }, { 
 t("open PR with local edits shows the edits", { ahead: 2 }, { status: { n: 2 }, pr: { state: "OPEN" } }, "dirty");
 t("agent working", {}, { status: { n: 0 }, pr: { state: "MERGED" }, work: { state: "working", at: now } }, "working");
 
-import { parsePrs, checkState, prSummary, parseScan, parseDiscover, pluginUpdateState, toolOf, toolDetailLabel, parseAppIcon } from "../plugin.js";
+import { parsePrs, checkState, prSummary, parseScan, parseDiscover, pluginUpdateState, toolOf, toolDetailLabel, parseAppIcon, parseConductorIds, toolOpenAction } from "../plugin.js";
 const prs = parsePrs([
   JSON.stringify([{ number: 7, state: "OPEN", headRefName: "a", url: "https://github.com/o/r/pull/7", title: "Add thing", isDraft: false, reviewDecision: "APPROVED" },
     { number: 3, state: "CLOSED", headRefName: "a", url: "https://github.com/o/r/pull/3" }, { number: 9, state: "MERGED", headRefName: "b", url: "u9" }]),
@@ -80,3 +80,37 @@ c("parseAppIcon handles extracted icons, unchanged mtimes, missing apps, and inv
   && parseAppIcon("M\t1700000000")?.unchanged === true
   && parseAppIcon("") === null
   && parseAppIcon("I\t1700000000\tnot valid!base64") === null);
+
+const cids = parseConductorIds([
+  "M\t1700000100",
+  "C\tws-1\t/Users/me/conductor/workspaces/app/one/",
+  "C\tws-dup-a\t/Users/me/conductor/workspaces/app/dup",
+  "C\tws-dup-b\t/Users/me/conductor/workspaces/app/dup",
+  "C\tbad id!\t/Users/me/conductor/workspaces/app/bad",
+].join("\n"));
+c("parseConductorIds maps unique ready paths, drops duplicates/invalid IDs, and handles unchanged hits",
+  cids?.mtime === 1700000100
+  && cids.byPath["/Users/me/conductor/workspaces/app/one"] === "ws-1"
+  && !("byPath" in (parseConductorIds("U\t1700000100") || {}))
+  && parseConductorIds("U\t1700000100")?.unchanged === true
+  && !("/Users/me/conductor/workspaces/app/dup" in cids.byPath)
+  && !("/Users/me/conductor/workspaces/app/bad" in cids.byPath)
+  && parseConductorIds("") === null);
+
+const condTool = toolOf({ path: "/Users/me/conductor/workspaces/app/one" }, []);
+const agTool = toolOf({ path: "/Users/me/.gemini/antigravity/worktrees/app/y" }, []);
+const condApps = { conductor: { id: "conductor", name: "Conductor", app: "/Applications/Conductor.app", openPath: false } };
+const actMatched = toolOpenAction(condTool, { path: "/Users/me/conductor/workspaces/app/one" }, condApps, cids.byPath);
+const actFallback = toolOpenAction(condTool, { path: "/Users/me/conductor/workspaces/app/archived" }, condApps, cids.byPath);
+const actAgIde = toolOpenAction(agTool, { path: "/Users/me/.gemini/antigravity/worktrees/app/y" }, { antigravity: { id: "antigravity", name: "Antigravity IDE", app: "/Applications/Antigravity IDE.app", openPath: true } }, {});
+const actAgApp = toolOpenAction(agTool, { path: "/Users/me/.gemini/antigravity/worktrees/app/y" }, { antigravity: { id: "antigravity", name: "Antigravity", app: "/Applications/Antigravity.app", openPath: false } }, {});
+c("toolOpenAction uses exact deep-link or folder path when available, and honest focus-only labels otherwise",
+  actMatched?.label === "Open in Conductor"
+  && actMatched.args[2] === "conductor://workspace?id=ws-1"
+  && actFallback?.label === "Open Conductor"
+  && actFallback.args.length === 2
+  && actAgIde?.label === "Open in Antigravity IDE"
+  && actAgIde.args[2] === "/Users/me/.gemini/antigravity/worktrees/app/y"
+  && actAgApp?.label === "Open Antigravity"
+  && actAgApp.args.length === 2
+  && toolOpenAction(condTool, { path: "/Users/me/conductor/workspaces/app/one", missing: true }, condApps, cids.byPath) === null);

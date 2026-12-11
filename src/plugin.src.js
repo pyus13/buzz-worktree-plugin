@@ -22,7 +22,7 @@ const APPS = [
   { id: "vscode-insiders", name: "VS Code Insiders", match: /^Visual Studio Code - Insiders$/, icon: "app-vscode" },
   { id: "cursor", name: "Cursor", match: /^(Cursor|cursor)$/, icon: "app-cursor", mono: true },
   { id: "windsurf", name: "Windsurf", match: /^(Windsurf|windsurf)$/, icon: "tabler-terminal-2", mono: true },
-  { id: "antigravity", name: "Antigravity", match: /^Antigravity$/, icon: "tabler-terminal-2", mono: true },
+  { id: "antigravity", name: "Antigravity IDE", match: /^Antigravity IDE$/, icon: "tool-antigravity" },
   { id: "xcode", name: "Xcode", match: /^Xcode$/, icon: "app-xcode" },
   { id: "intellij", name: "IntelliJ IDEA", match: /^(IntelliJ IDEA|idea$)/, icon: "app-intellij" },
   { id: "webstorm", name: "WebStorm", match: /^WebStorm/, icon: "tabler-terminal-2", mono: true },
@@ -41,11 +41,13 @@ const TERMINALS = [
   { id: "alacritty", name: "Alacritty", match: /^(Alacritty|alacritty)$/ },
 ];
 // External agent tools that can be opened from the Detail pane alongside a Buzz chat.
+// Ordered by preference per `id`: folder-capable apps come before focus-only apps.
 const TOOL_APPS = [
   { id: "conductor", name: "Conductor", match: /^Conductor$/, openPath: false },
   { id: "cursor", name: "Cursor", match: /^(Cursor|cursor)$/, openPath: true },
   { id: "windsurf", name: "Windsurf", match: /^(Windsurf|windsurf)$/, openPath: true },
-  { id: "antigravity", name: "Antigravity", match: /^Antigravity$/, openPath: true },
+  { id: "antigravity", name: "Antigravity IDE", match: /^Antigravity IDE$/, openPath: true },
+  { id: "antigravity", name: "Antigravity", match: /^Antigravity$/, openPath: false },
   { id: "codex", name: "Codex", match: /^Codex$/, openPath: true },
 ];
 // Tools whose icons are read from the user's installed macOS .app bundle rather than bundled.
@@ -387,6 +389,65 @@ export function parseAppIcon(text) {
   return null;
 }
 
+/** Parses helper `conductor-ids` output (`U\t<mtime>` if unchanged, `M\t<mtime>` + `C\t<id>\t<path>` rows if refreshed).
+ *  Duplicate paths are dropped so ambiguous matches fall back safely to focusing Conductor. */
+export function parseConductorIds(text) {
+  let mtime = 0;
+  let fresh = false;
+  const byPath = {};
+  const ambiguous = new Set();
+  for (const line of String(text || "").split("\n")) {
+    const f = line.split("\t");
+    if (f[0] === "U" && f[1]) return { mtime: Number(f[1]) || 0, unchanged: true };
+    if (f[0] === "M") { mtime = Number(f[1]) || 0; fresh = true; }
+    else if (f[0] === "C" && f[1] && f[2]) {
+      const id = f[1].trim();
+      const path = f[2].replace(/\/+$/, "");
+      if (!path || !/^[A-Za-z0-9._-]+$/.test(id)) continue;
+      if (ambiguous.has(path)) continue;
+      if (path in byPath && byPath[path] !== id) { delete byPath[path]; ambiguous.add(path); }
+      else byPath[path] = id;
+    }
+  }
+  return fresh ? { mtime, unchanged: false, byPath } : null;
+}
+
+/** Resolves the Detail-pane return action for an external tool worktree.
+ *  Uses "Open in <Tool>" only when the exact worktree/workspace can be targeted;
+ *  falls back to "Open <Tool>" when only bringing the app forward. */
+export function toolOpenAction(tool, wt, toolApps, conductorIds) {
+  if (!tool || tool.id === "buzz" || !wt?.path || wt.missing) return null;
+  const app = toolApps?.[tool.id];
+  if (!app?.app) return null;
+  if (tool.id === "conductor") {
+    const id = conductorIds?.[String(wt.path).replace(/\/+$/, "")];
+    if (id) {
+      return {
+        label: "Open in Conductor",
+        title: "Open this workspace in Conductor",
+        args: ["open-app", app.app, `conductor://workspace?id=${encodeURIComponent(id)}`],
+      };
+    }
+    return {
+      label: "Open Conductor",
+      title: "Brings Conductor to the front",
+      args: ["open-app", app.app],
+    };
+  }
+  if (app.openPath) {
+    return {
+      label: `Open in ${app.name}`,
+      title: `Open this worktree in ${app.name}`,
+      args: ["open-app", app.app, wt.path],
+    };
+  }
+  return {
+    label: `Open ${app.name}`,
+    title: `Brings ${app.name} to the front`,
+    args: ["open-app", app.app],
+  };
+}
+
 const exact = (seconds) => seconds ? new Date(seconds * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
 const originOf = (relay) => { try { return `https://${new URL(String(relay).replace(/^wss:/, "https:")).host.toLowerCase()}`; } catch { return undefined; } };
 const slug = (path) => path.replace(/[/.]/g, "-");
@@ -437,7 +498,7 @@ export function apply(ctx) {
   };
 
   // ----- store: many small updates become at most ten redraws a second -----
-  const state = { phase: "idle", error: "", repos: [], allRepos: [], rootsStatus: {}, apps: null, terminals: null, toolApps: {}, scannedAt: 0, busy: 0, version: 0, sessions: null, toast: null, update: readUpdate(), updating: false, checkingUpdate: false };
+  const state = { phase: "idle", error: "", repos: [], allRepos: [], rootsStatus: {}, apps: null, terminals: null, toolApps: {}, conductorIds: {}, conductorDbMtime: 0, scannedAt: 0, busy: 0, version: 0, sessions: null, toast: null, update: readUpdate(), updating: false, checkingUpdate: false };
   let toastTimer;
   const showToast = (text) => {
     clearTimeout(toastTimer);
@@ -615,6 +676,20 @@ export function apply(ctx) {
       });
     }
   };
+  // Ready Conductor workspace IDs for exact `conductor://workspace?id=...` deep links.
+  const queueConductorIds = (wts, force = false) => {
+    if (!wts.some((wt) => !wt.missing && toolOf(wt, saved.links[wt.path])?.id === "conductor")) return;
+    enqueue(async () => {
+      const mtime = force ? "0" : String(state.conductorDbMtime || 0);
+      const res = await run(["conductor-ids", mtime], { timeout: 15000 });
+      if (res.code !== 0) return;
+      const parsed = parseConductorIds(res.out);
+      if (!parsed) { state.conductorIds = {}; state.conductorDbMtime = 0; return; }
+      if (parsed.unchanged) return;
+      state.conductorIds = parsed.byPath;
+      state.conductorDbMtime = parsed.mtime;
+    });
+  };
 
   const BRANCH_FACTS = ["known", "commitAt", "upstream", "gone", "aheadUpstream", "ahead", "behind"];
   /** `force` reads everything again; a quiet scan refreshes without a loading state. */
@@ -652,12 +727,17 @@ export function apply(ctx) {
           const names = apps.out.split("\n").filter(Boolean).map((p) => ({ path: p, name: p.split("/").pop().replace(/\.app$/, "") }));
           state.apps = APPS.map((a) => ({ ...a, app: names.find((n) => a.match.test(n.name))?.path })).filter((a) => a.app);
           state.terminals = TERMINALS.map((t) => ({ ...t, app: names.find((n) => t.match.test(n.name))?.path })).filter((t) => t.app);
-          state.toolApps = Object.fromEntries(
-            TOOL_APPS.map((t) => [t.id, { ...t, app: names.find((n) => t.match.test(n.name))?.path }]).filter(([, t]) => t.app),
-          );
+          const toolApps = {};
+          for (const t of TOOL_APPS) {
+            if (toolApps[t.id]) continue;
+            const hit = names.find((n) => t.match.test(n.name))?.path;
+            if (hit) toolApps[t.id] = { ...t, app: hit };
+          }
+          state.toolApps = toolApps;
         });
       }
       queueAppIcons(allWts(), force);
+      queueConductorIds(allWts(), force);
       for (const repo of state.repos) {
         enqueue(async () => {
           const names = [...new Set(repo.wts.map((w) => w.branch).filter(Boolean))];
@@ -844,7 +924,6 @@ export function apply(ctx) {
     emit();
     return run(["open-app", app.app, wt.path]);
   };
-  const openTool = (toolApp, wt) => run(toolApp.openPath ? ["open-app", toolApp.app, wt.path] : ["open-app", toolApp.app]);
   const defaultApp = (repo) => {
     const apps = state.apps || [];
     const pref = settings().preferredEditor;
@@ -924,8 +1003,8 @@ export function apply(ctx) {
   const AppIcon = ({ app, size: px = 18 }) => h("span", { className: app.mono ? "wtp-i wtp-mono" : "wtp-i", style: { fontSize: px }, "aria-hidden": true, dangerouslySetInnerHTML: svg(app.icon) });
   const IconButton = ({ icon, label, onClick, disabled, children, tone }) =>
     h("button", { type: "button", className: tone ? `wtp-ib wtp-ib-${tone}` : "wtp-ib", "aria-label": label, title: label, disabled, onClick: (e) => { e.stopPropagation(); onClick?.(e); } }, children || h(Icon, { name: icon }));
-  const Button = hostUi?.Button || (({ children, onClick, variant, disabled, loading }) =>
-    h("button", { type: "button", className: `wtp-btn wtp-${variant || "subtle"}`, disabled: disabled || loading, onClick }, children));
+  const Button = hostUi?.Button || (({ children, onClick, variant, disabled, loading, title }) =>
+    h("button", { type: "button", className: `wtp-btn wtp-${variant || "subtle"}`, disabled: disabled || loading, title, onClick }, children));
   const Dialog = hostUi?.Dialog || (({ open, onOpenChange, title, description, children, actions }) =>
     !open ? null : h("div", { className: "wtp-scrim", onClick: () => onOpenChange(false) },
       h("div", { className: "wtp-dialog", role: "dialog", "aria-modal": true, onClick: (e) => e.stopPropagation() },
@@ -1533,7 +1612,7 @@ export function apply(ctx) {
       : r.unpushed ? "Branch stays, with its unpushed commits" : "Branch stays";
     const term = preferredTerminal();
     const toolLabel = toolDetailLabel(r.tool, r.chats);
-    const toolApp = r.tool && r.tool.id !== "buzz" ? state.toolApps?.[r.tool.id] : null;
+    const toolAction = toolOpenAction(r.tool, wt, state.toolApps, state.conductorIds);
     const menuItems = [
       ...apps.filter((a) => a !== app).map((a) => ({ label: a.name, onSelect: () => void openIn(a, wt, repo) })),
       { label: term.name, onSelect: () => void terminal(wt) },
@@ -1579,9 +1658,9 @@ export function apply(ctx) {
                   h("span", { className: "wtp-meta" }, r.tool && r.tool.id !== "buzz" ? `Pick a channel & agent to continue from ${r.tool.name}` : "Pick a channel & agent to take over this worktree")),
                 h(Icon, { name: "tabler-chevron-right", size: 15 }))
             : h("p", { className: "wtp-meta" }, "No Buzz chat has worked here."),
-        !wt.missing && toolApp && (r.chats.length > 0 || toolApp.id === "conductor") && h("div", { className: "wtp-chat-foot" },
-          h(Button, { size: "sm", variant: "subtle", onClick: () => void openTool(toolApp, wt) },
-            h("span", { className: "wtp-inline" }, h(ToolMark, { tool: r.tool, decorative: true }), `Open in ${toolApp.name}`)))),
+        !wt.missing && toolAction && (r.chats.length > 0 || r.tool?.id === "conductor") && h("div", { className: "wtp-chat-foot" },
+          h(Button, { size: "sm", variant: "subtle", title: toolAction.title, onClick: () => void run(toolAction.args) },
+            h("span", { className: "wtp-inline", title: toolAction.title }, h(ToolMark, { tool: r.tool, decorative: true }), toolAction.label)))),
       info && info.changes.length > 0 && h("section", null, h("h3", null, `Changes · ${info.changes.length}${info.changes.length >= 60 ? "+" : ""}`),
         h("div", { className: "wtp-files" }, info.changes.slice(0, 10).map((c) => h("div", { key: c.path, className: "wtp-file" },
           h("span", { className: "wtp-code", "data-code": c.code[0] }, c.code), h("span", { className: "wtp-branch", title: c.path }, c.path))),

@@ -229,6 +229,17 @@ app-icon)
     exit 0
   done
   ;;
+conductor-ids)
+  # conductor-ids <cached-mtime>: maps ready Conductor workspace paths to deep-link IDs (read-only).
+  [ "$OS" = Darwin ] || exit 0
+  db="$HOME/Library/Application Support/com.conductor.app/conductor.db"
+  [ -f "$db" ] && command -v sqlite3 >/dev/null 2>&1 || exit 0
+  mt=$(stat -f %m "$db" "$db-wal" 2>/dev/null | sort -n | tail -1)
+  if [ -n "$mt" ] && [ "$mt" = "$1" ]; then printf 'U\t%s\n' "$mt"; exit 0; fi
+  printf 'M\t%s\n' "$mt"
+  sqlite3 -readonly -noheader -separator "$TAB" -cmd '.timeout 500' "$db" "SELECT 'C', id, workspace_path FROM workspaces WHERE state = 'ready' AND COALESCE(DEPRECATED_archived, 0) = 0 AND id IS NOT NULL AND id != '' AND workspace_path IS NOT NULL AND workspace_path != '';" 2>/dev/null
+  true
+  ;;
 detail)
   # Recent commits and changed files of one worktree.
   cd "$1" || exit 3

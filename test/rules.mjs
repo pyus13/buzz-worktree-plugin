@@ -22,7 +22,7 @@ t("open PR, approved", { ahead: 2, mtime: now - 3600, commitAt: now - 3600 }, { 
 t("open PR with local edits shows the edits", { ahead: 2 }, { status: { n: 2 }, pr: { state: "OPEN" } }, "dirty");
 t("agent working", {}, { status: { n: 0 }, pr: { state: "MERGED" }, work: { state: "working", at: now } }, "working");
 
-import { parsePrs, checkState, prSummary, parseScan, parseDiscover, pluginUpdateState, toolOf, toolDetailLabel, parseAppIcon, parseConductorIds, toolOpenAction } from "../plugin.js";
+import { parsePrs, checkState, prSummary, parseScan, parseDiscover, pluginUpdateState, toolOf, toolDetailLabel, parseAppIcon, parseConductorIds, parseApps, toolOpenAction } from "../plugin.js";
 const prs = parsePrs([
   JSON.stringify([{ number: 7, state: "OPEN", headRefName: "a", url: "https://github.com/o/r/pull/7", title: "Add thing", isDraft: false, reviewDecision: "APPROVED" },
     { number: 3, state: "CLOSED", headRefName: "a", url: "https://github.com/o/r/pull/3" }, { number: 9, state: "MERGED", headRefName: "b", url: "u9" }]),
@@ -97,20 +97,47 @@ c("parseConductorIds maps unique ready paths, drops duplicates/invalid IDs, and 
   && !("/Users/me/conductor/workspaces/app/bad" in cids.byPath)
   && parseConductorIds("") === null);
 
+const detected = parseApps([
+  "/Applications/ChatGPT.app\tcom.openai.codex",
+  "/Applications/Claude.app\tcom.anthropic.claudefordesktop",
+  "/Applications/Conductor.app\tcom.conductor.app",
+  "/Applications/Antigravity.app\tcom.google.antigravity",
+  "/Applications/Antigravity IDE.app\tcom.google.antigravity-ide",
+  "/Applications/Other Fork.app\tcom.todesktop.230313mzl4w4u92",
+  "/Applications/Visual Studio Code.app",
+].join("\n"));
+c("parseApps matches by macOS bundle ID and falls back cleanly to app filename",
+  detected.toolApps.codex?.app === "/Applications/ChatGPT.app"
+  && detected.toolApps.claude?.app === "/Applications/Claude.app"
+  && detected.toolApps.conductor?.app === "/Applications/Conductor.app"
+  && detected.toolApps.antigravity?.app === "/Applications/Antigravity IDE.app"
+  && detected.toolApps.antigravity?.openPath === true
+  && !detected.toolApps.cursor
+  && detected.apps.some((a) => a.id === "vscode" && a.app === "/Applications/Visual Studio Code.app")
+  && detected.apps.some((a) => a.id === "antigravity" && a.app === "/Applications/Antigravity IDE.app"));
+
 const condTool = toolOf({ path: "/Users/me/conductor/workspaces/app/one" }, []);
+const claudeTool = toolOf({ path: "/Users/me/code/Orbit Demo & 42/.claude/worktrees/fix" }, []);
+const codexTool = toolOf({ path: "/Users/me/.codex/worktrees/1a2b/Lumen Demo & 73" }, []);
 const agTool = toolOf({ path: "/Users/me/.gemini/antigravity/worktrees/app/y" }, []);
-const condApps = { conductor: { id: "conductor", name: "Conductor", app: "/Applications/Conductor.app", openPath: false } };
-const actMatched = toolOpenAction(condTool, { path: "/Users/me/conductor/workspaces/app/one" }, condApps, cids.byPath);
-const actFallback = toolOpenAction(condTool, { path: "/Users/me/conductor/workspaces/app/archived" }, condApps, cids.byPath);
-const actAgIde = toolOpenAction(agTool, { path: "/Users/me/.gemini/antigravity/worktrees/app/y" }, { antigravity: { id: "antigravity", name: "Antigravity IDE", app: "/Applications/Antigravity IDE.app", openPath: true } }, {});
+const actMatched = toolOpenAction(condTool, { path: "/Users/me/conductor/workspaces/app/one" }, detected.toolApps, cids.byPath);
+const actFallback = toolOpenAction(condTool, { path: "/Users/me/conductor/workspaces/app/archived" }, detected.toolApps, cids.byPath);
+const actClaude = toolOpenAction(claudeTool, { path: "/Users/me/code/Orbit Demo & 42/.claude/worktrees/fix" }, detected.toolApps, {});
+const actCodex = toolOpenAction(codexTool, { path: "/Users/me/.codex/worktrees/1a2b/Lumen Demo & 73" }, detected.toolApps, {});
+const actAgIde = toolOpenAction(agTool, { path: "/Users/me/.gemini/antigravity/worktrees/app/y" }, detected.toolApps, {});
 const actAgApp = toolOpenAction(agTool, { path: "/Users/me/.gemini/antigravity/worktrees/app/y" }, { antigravity: { id: "antigravity", name: "Antigravity", app: "/Applications/Antigravity.app", openPath: false } }, {});
-c("toolOpenAction uses exact deep-link or folder path when available, and honest focus-only labels otherwise",
+c("toolOpenAction uses exact deep-link or folder path when available, and honest labels otherwise",
   actMatched?.label === "Open in Conductor"
   && actMatched.args[2] === "conductor://workspace?id=ws-1"
   && actFallback?.label === "Open Conductor"
   && actFallback.args.length === 2
+  && actClaude?.label === "New Claude Code session here"
+  && actClaude.args[2] === "claude://code/new?folder=%2FUsers%2Fme%2Fcode%2FOrbit%20Demo%20%26%2042%2F.claude%2Fworktrees%2Ffix&source=services"
+  && actCodex?.label === "Open folder in Codex"
+  && actCodex.args[1] === "/Applications/ChatGPT.app"
+  && actCodex.args[2] === "/Users/me/.codex/worktrees/1a2b/Lumen Demo & 73"
   && actAgIde?.label === "Open in Antigravity IDE"
   && actAgIde.args[2] === "/Users/me/.gemini/antigravity/worktrees/app/y"
   && actAgApp?.label === "Open Antigravity"
   && actAgApp.args.length === 2
-  && toolOpenAction(condTool, { path: "/Users/me/conductor/workspaces/app/one", missing: true }, condApps, cids.byPath) === null);
+  && toolOpenAction(condTool, { path: "/Users/me/conductor/workspaces/app/one", missing: true }, detected.toolApps, cids.byPath) === null);

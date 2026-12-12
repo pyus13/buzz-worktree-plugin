@@ -21,8 +21,8 @@ const APPS = [
   { id: "vscode", name: "VS Code", match: /^(Visual Studio Code|code)$/, icon: "app-vscode" },
   { id: "vscode-insiders", name: "VS Code Insiders", match: /^Visual Studio Code - Insiders$/, icon: "app-vscode" },
   { id: "cursor", name: "Cursor", match: /^(Cursor|cursor)$/, icon: "app-cursor", mono: true },
-  { id: "windsurf", name: "Windsurf", match: /^(Windsurf|windsurf)$/, icon: "tabler-terminal-2", mono: true },
-  { id: "antigravity", name: "Antigravity IDE", match: /^Antigravity IDE$/, icon: "tool-antigravity" },
+  { id: "windsurf", name: "Windsurf", match: /^(Windsurf|windsurf)$/, bundleIds: ["com.exafunction.windsurf"], icon: "tabler-terminal-2", mono: true },
+  { id: "antigravity", name: "Antigravity IDE", match: /^Antigravity IDE$/, bundleIds: ["com.google.antigravity-ide"], icon: "tool-antigravity" },
   { id: "xcode", name: "Xcode", match: /^Xcode$/, icon: "app-xcode" },
   { id: "intellij", name: "IntelliJ IDEA", match: /^(IntelliJ IDEA|idea$)/, icon: "app-intellij" },
   { id: "webstorm", name: "WebStorm", match: /^WebStorm/, icon: "tabler-terminal-2", mono: true },
@@ -42,13 +42,15 @@ const TERMINALS = [
 ];
 // External agent tools that can be opened from the Detail pane alongside a Buzz chat.
 // Ordered by preference per `id`: folder-capable apps come before focus-only apps.
+// `bundleIds` match macOS CFBundleIdentifier reliably even when the .app filename differs (e.g. ChatGPT.app -> com.openai.codex).
 const TOOL_APPS = [
-  { id: "conductor", name: "Conductor", match: /^Conductor$/, openPath: false },
+  { id: "conductor", name: "Conductor", match: /^Conductor$/, bundleIds: ["com.conductor.app"], mode: "conductor" },
+  { id: "claude", name: "Claude Code", match: /^Claude$/, bundleIds: ["com.anthropic.claudefordesktop"], mode: "claude-folder" },
+  { id: "codex", name: "Codex", match: /^Codex$/, bundleIds: ["com.openai.codex"], mode: "codex-folder" },
   { id: "cursor", name: "Cursor", match: /^(Cursor|cursor)$/, openPath: true },
-  { id: "windsurf", name: "Windsurf", match: /^(Windsurf|windsurf)$/, openPath: true },
-  { id: "antigravity", name: "Antigravity IDE", match: /^Antigravity IDE$/, openPath: true },
-  { id: "antigravity", name: "Antigravity", match: /^Antigravity$/, openPath: false },
-  { id: "codex", name: "Codex", match: /^Codex$/, openPath: true },
+  { id: "windsurf", name: "Windsurf", match: /^(Windsurf|windsurf)$/, bundleIds: ["com.exafunction.windsurf"], openPath: true },
+  { id: "antigravity", name: "Antigravity IDE", match: /^Antigravity IDE$/, bundleIds: ["com.google.antigravity-ide"], openPath: true },
+  { id: "antigravity", name: "Antigravity", match: /^Antigravity$/, bundleIds: ["com.google.antigravity"], openPath: false },
 ];
 // Tools whose icons are read from the user's installed macOS .app bundle rather than bundled.
 const RUNTIME_TOOL_ICONS = {
@@ -412,36 +414,82 @@ export function parseConductorIds(text) {
   return fresh ? { mtime, unchanged: false, byPath } : null;
 }
 
+/** Parses helper `apps` output (`<path>\t<bundleId>` on macOS, `<binary>` on Linux). */
+export function parseApps(text) {
+  const entries = String(text || "").split("\n").filter(Boolean).map((line) => {
+    const [path, bundleId = ""] = line.split("\t");
+    return { path, name: path.split("/").pop().replace(/\.app$/, ""), bundleId: bundleId.trim() };
+  });
+  const findApp = (spec) =>
+    (spec.bundleIds?.length ? entries.find((e) => e.bundleId && spec.bundleIds.includes(e.bundleId)) : null)
+    || entries.find((e) => spec.match.test(e.name));
+  const apps = APPS.map((a) => ({ ...a, app: findApp(a)?.path })).filter((a) => a.app);
+  const terminals = TERMINALS.map((t) => ({ ...t, app: findApp(t)?.path })).filter((t) => t.app);
+  const toolApps = {};
+  for (const t of TOOL_APPS) {
+    if (toolApps[t.id]) continue;
+    const hit = findApp(t)?.path;
+    if (hit) toolApps[t.id] = { ...t, app: hit };
+  }
+  return { apps, terminals, toolApps };
+}
+
 /** Resolves the Detail-pane return action for an external tool worktree.
- *  Uses "Open in <Tool>" only when the exact worktree/workspace can be targeted;
- *  falls back to "Open <Tool>" when only bringing the app forward. */
+ *  Uses exact deep-link or folder wording only when the worktree/workspace is targeted;
+ *  falls back to honest focus-only or new-session wording otherwise. */
 export function toolOpenAction(tool, wt, toolApps, conductorIds) {
   if (!tool || tool.id === "buzz" || !wt?.path || wt.missing) return null;
   const app = toolApps?.[tool.id];
   if (!app?.app) return null;
-  if (tool.id === "conductor") {
+  if (app.mode === "conductor" || tool.id === "conductor") {
     const id = conductorIds?.[String(wt.path).replace(/\/+$/, "")];
     if (id) {
       return {
+        app: app.app,
+        appName: app.name,
         label: "Open in Conductor",
         title: "Open this workspace in Conductor",
         args: ["open-app", app.app, `conductor://workspace?id=${encodeURIComponent(id)}`],
       };
     }
     return {
+      app: app.app,
+      appName: app.name,
       label: "Open Conductor",
       title: "Brings Conductor to the front",
       args: ["open-app", app.app],
     };
   }
+  if (app.mode === "claude-folder") {
+    return {
+      app: app.app,
+      appName: app.name,
+      label: "New Claude Code session here",
+      title: "Start a new Claude Code session in this worktree",
+      args: ["open-app", app.app, `claude://code/new?folder=${encodeURIComponent(wt.path)}&source=services`],
+    };
+  }
+  if (app.mode === "codex-folder") {
+    return {
+      app: app.app,
+      appName: app.name,
+      label: "Open folder in Codex",
+      title: "Open this worktree folder in Codex for new work",
+      args: ["open-app", app.app, wt.path],
+    };
+  }
   if (app.openPath) {
     return {
+      app: app.app,
+      appName: app.name,
       label: `Open in ${app.name}`,
       title: `Open this worktree in ${app.name}`,
       args: ["open-app", app.app, wt.path],
     };
   }
   return {
+    app: app.app,
+    appName: app.name,
     label: `Open ${app.name}`,
     title: `Brings ${app.name} to the front`,
     args: ["open-app", app.app],
@@ -723,17 +771,11 @@ export function apply(ctx) {
       emit();
       if (!state.apps) {
         enqueue(async () => {
-          const apps = await run(["apps"]);
-          const names = apps.out.split("\n").filter(Boolean).map((p) => ({ path: p, name: p.split("/").pop().replace(/\.app$/, "") }));
-          state.apps = APPS.map((a) => ({ ...a, app: names.find((n) => a.match.test(n.name))?.path })).filter((a) => a.app);
-          state.terminals = TERMINALS.map((t) => ({ ...t, app: names.find((n) => t.match.test(n.name))?.path })).filter((t) => t.app);
-          const toolApps = {};
-          for (const t of TOOL_APPS) {
-            if (toolApps[t.id]) continue;
-            const hit = names.find((n) => t.match.test(n.name))?.path;
-            if (hit) toolApps[t.id] = { ...t, app: hit };
-          }
-          state.toolApps = toolApps;
+          const res = await run(["apps"]);
+          const detected = parseApps(res.out);
+          state.apps = detected.apps;
+          state.terminals = detected.terminals;
+          state.toolApps = detected.toolApps;
         });
       }
       queueAppIcons(allWts(), force);
@@ -914,15 +956,34 @@ export function apply(ctx) {
       ...(thread ? { messageId: thread, threadRootId: thread } : {}),
     };
   };
-  const openChat = (chat) => { const target = chat && chatTarget(chat); if (target) void ctx.navigation.open(target); };
+  const openChat = async (chat) => {
+    const target = chat && chatTarget(chat);
+    if (!target) { showToast("Couldn’t open chat"); return; }
+    try {
+      const res = await ctx.navigation.open(target);
+      if (res && res.status && res.status !== "opened" && res.status !== "ok") showToast("Couldn’t open chat");
+    } catch {
+      showToast("Couldn’t open chat");
+    }
+  };
 
   // ----- actions -----
+  const runOpen = async (args, label) => {
+    try {
+      const res = await run(args, { timeout: 15000 });
+      if (res.code !== 0) showToast(`Couldn’t open ${label}`);
+      return res;
+    } catch {
+      showToast(`Couldn’t open ${label}`);
+      return { code: 1, out: "" };
+    }
+  };
   const openIn = (app, wt, repo) => {
     saved.lastApp[repo.common] = app.id;
     saved.lastApp["*"] = app.id;
     save();
     emit();
-    return run(["open-app", app.app, wt.path]);
+    return runOpen(["open-app", app.app, wt.path], app.name);
   };
   const defaultApp = (repo) => {
     const apps = state.apps || [];
@@ -942,9 +1003,9 @@ export function apply(ctx) {
     }
     return terms.find((t) => t.id === "terminal") || terms[0] || { id: "terminal", name: "Terminal", app: "Terminal" };
   };
-  const terminal = (wt) => run(["open-app", preferredTerminal().app, wt.path]);
-  const finder = (wt) => run(["reveal", wt.path]);
-  const openUrl = (url) => run(["reveal", url]);
+  const terminal = (wt) => { const term = preferredTerminal(); return runOpen(["open-app", term.app, wt.path], term.name); };
+  const finder = (wt) => runOpen(["reveal", wt.path], "Finder");
+  const openUrl = (url) => runOpen(["reveal", url], "link");
   const cleanRoot = (p) => tilde(String(p || "").trim()).replace(/(.+)\/+$/, "$1");
   const effectiveRoots = () => {
     if (Array.isArray(saved.settings.roots)) return saved.settings.roots;
@@ -1658,8 +1719,8 @@ export function apply(ctx) {
                   h("span", { className: "wtp-meta" }, r.tool && r.tool.id !== "buzz" ? `Pick a channel & agent to continue from ${r.tool.name}` : "Pick a channel & agent to take over this worktree")),
                 h(Icon, { name: "tabler-chevron-right", size: 15 }))
             : h("p", { className: "wtp-meta" }, "No Buzz chat has worked here."),
-        !wt.missing && toolAction && (r.chats.length > 0 || r.tool?.id === "conductor") && h("div", { className: "wtp-chat-foot" },
-          h(Button, { size: "sm", variant: "subtle", title: toolAction.title, onClick: () => void run(toolAction.args) },
+        !wt.missing && toolAction && (r.chats.length > 0 || !apps.some((a) => a.app === toolAction.app)) && h("div", { className: "wtp-chat-foot" },
+          h(Button, { size: "sm", variant: "subtle", title: toolAction.title, onClick: () => void runOpen(toolAction.args, toolAction.appName) },
             h("span", { className: "wtp-inline", title: toolAction.title }, h(ToolMark, { tool: r.tool, decorative: true }), toolAction.label)))),
       info && info.changes.length > 0 && h("section", null, h("h3", null, `Changes · ${info.changes.length}${info.changes.length >= 60 ? "+" : ""}`),
         h("div", { className: "wtp-files" }, info.changes.slice(0, 10).map((c) => h("div", { key: c.path, className: "wtp-file" },
@@ -1859,12 +1920,16 @@ export function apply(ctx) {
         showToast(`Handed off to ${who} in ${chanTitle}`);
         onClose();
         if (viewer && origin) {
-          void ctx.navigation.open({
+          void Promise.resolve(ctx.navigation.open({
             version: 1,
             kind: "conversation",
             scope: { viewer, communityOrigin: origin },
             channelId: selectedChannel.id,
             ...(typeof messageId === "string" && /^[0-9a-f]{64}$/.test(messageId) ? { messageId } : {}),
+          })).then((res) => {
+            if (res && res.status && res.status !== "opened" && res.status !== "ok") showToast("Handed off, but couldn’t open chat");
+          }).catch(() => {
+            showToast("Handed off, but couldn’t open chat");
           });
         }
       } catch (err) {

@@ -195,7 +195,9 @@ free)
 apps)
   if [ "$OS" = Darwin ]; then
     for a in /Applications/*.app /Applications/*/*.app "$HOME"/Applications/*.app "$HOME"/Applications/*/*.app /System/Applications/Utilities/Terminal.app; do
-      [ -d "$a" ] && printf '%s\n' "$a"
+      [ -d "$a" ] || continue
+      b=$(plutil -extract CFBundleIdentifier raw -o - "$a/Contents/Info.plist" 2>/dev/null)
+      printf '%s\t%s\n' "$a" "$b"
     done
   else
     for b in code cursor zed windsurf subl idea studio ghostty kitty wezterm alacritty; do

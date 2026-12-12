@@ -241,6 +241,35 @@ export function parseLinks(text, sessions) {
   return byPath;
 }
 
+/** Merges parsed transcript links into saved links.
+ *  Preserves optimistic `kind: "handoff"` links across full rescans (`incremental = false`)
+ *  and upgrades them in place once a real transcript entry arrives for the same chat. */
+export function mergeLinks(existing, found, incremental) {
+  const merged = {};
+  for (const [path, list] of Object.entries(existing || {})) {
+    const keep = incremental ? list : list.filter((c) => c.kind === "handoff");
+    if (keep.length) merged[path] = keep.map((c) => ({ ...c }));
+  }
+  for (const [path, chats] of Object.entries(found || {})) {
+    const list = merged[path] || [];
+    for (const chat of chats) {
+      const same = list.find((c) => c.channel === chat.channel && c.agent === chat.agent
+        && ((c.thread || "") === (chat.thread || "") || (c.kind === "handoff" && (!chat.thread || !c.thread))));
+      if (same) {
+        same.at = Math.max(same.at || 0, chat.at || 0);
+        same.actions = same.kind === "handoff" ? Math.max(same.actions || 1, chat.actions || 1) : (same.actions || 1) + (chat.actions || 1);
+        if (same.kind === "handoff" && chat.kind) same.kind = chat.kind;
+        if (!same.thread && chat.thread) same.thread = chat.thread;
+        if (!same.origin && chat.origin) same.origin = chat.origin;
+      } else {
+        list.push({ ...chat });
+      }
+    }
+    merged[path] = rankChats(list);
+  }
+  return merged;
+}
+
 /** Picks the primary chat for a worktree, inheriting a thread ID from another chat in the same channel if the top session is channel-scoped. */
 export function primaryChat(chats) {
   const top = chats?.[0];
@@ -685,16 +714,7 @@ export function apply(ctx) {
       const res = await run(["links", String(since), ...dirs], { timeout: 900000, input: `${paths.join("\n")}\n` });
       if (res.code !== 0 && !res.out) return;
       const found = parseLinks(res.out, state.sessions);
-      const merged = since ? { ...saved.links } : {};
-      for (const [path, chats] of Object.entries(found)) {
-        const list = [...(merged[path] || [])];
-        for (const chat of chats) {
-          const same = list.find((c) => c.channel === chat.channel && (c.thread || "") === (chat.thread || "") && c.agent === chat.agent);
-          if (same) { same.at = Math.max(same.at, chat.at); same.actions = (same.actions || 1) + chat.actions; } else list.push(chat);
-        }
-        merged[path] = rankChats(list);
-      }
-      saved.links = merged;
+      saved.links = mergeLinks(saved.links, found, !!since);
       saved.linksAt = now;
       saved.linksVersion = 4;
       save();

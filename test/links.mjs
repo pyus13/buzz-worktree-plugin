@@ -1,5 +1,5 @@
 // How Buzz's agent state and transcripts map worktrees to chats. Run: node test/links.mjs
-import { parseSessions, parseLinks, primaryChat, selectSidebarPath } from "../plugin.js";
+import { parseSessions, parseLinks, mergeLinks, primaryChat, selectSidebarPath } from "../plugin.js";
 
 const pk = (c) => c.repeat(64);
 const chat = "00000000-0000-4000-8000-000000000001";
@@ -50,4 +50,19 @@ check("sidebar selects at most one row, preferring the clicked row when multiple
 check("sidebar selects channel-scoped row only when viewing channel root",
   selectSidebarPath(sbItems, chanTarget) === "/c"
   && selectSidebarPath([{ path: "/c", chat: { channel: chat } }], threadTarget) === null);
+
+const handoffLinks = {
+  [wt]: [{ agent: pk("a"), channel: chat, thread: pk("e"), at: 1796000010, actions: 10, kind: "handoff" }],
+  "/Users/me/code/other": [{ agent: pk("b"), channel: other, at: 1796000001, actions: 5, kind: "claude" }],
+};
+const afterFullScan = mergeLinks(handoffLinks, {}, false);
+const afterReply = mergeLinks(afterFullScan, { [wt]: [{ agent: pk("a"), channel: chat, at: 1796000099, actions: 12, kind: "claude" }] }, false);
+check("mergeLinks preserves handoff links across full rescans and upgrades them when the real transcript arrives",
+  afterFullScan[wt]?.length === 1
+  && afterFullScan[wt][0].kind === "handoff"
+  && !afterFullScan["/Users/me/code/other"]
+  && afterReply[wt]?.length === 1
+  && afterReply[wt][0].kind === "claude"
+  && afterReply[wt][0].thread === pk("e")
+  && afterReply[wt][0].at === 1796000099);
 process.exitCode = failed ? 1 : 0;

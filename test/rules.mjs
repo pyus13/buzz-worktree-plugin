@@ -22,7 +22,7 @@ t("open PR, approved", { ahead: 2, mtime: now - 3600, commitAt: now - 3600 }, { 
 t("open PR with local edits shows the edits", { ahead: 2 }, { status: { n: 2 }, pr: { state: "OPEN" } }, "dirty");
 t("agent working", {}, { status: { n: 0 }, pr: { state: "MERGED" }, work: { state: "working", at: now } }, "working");
 
-import { parsePrs, checkState, prSummary, parseScan, parseDiscover, pluginUpdateState, toolOf, toolDetailLabel, parseAppIcon, parseConductorIds, parseApps, toolOpenAction } from "../plugin.js";
+import { parsePrs, checkState, prSummary, parseScan, parseDiscover, pluginUpdateState, toolOf, toolDetailLabel, parseAppIcon, parseConductorIds, parseApps, toolOpenAction, isNavFailure } from "../plugin.js";
 const prs = parsePrs([
   JSON.stringify([{ number: 7, state: "OPEN", headRefName: "a", url: "https://github.com/o/r/pull/7", title: "Add thing", isDraft: false, reviewDecision: "APPROVED" },
     { number: 3, state: "CLOSED", headRefName: "a", url: "https://github.com/o/r/pull/3" }, { number: 9, state: "MERGED", headRefName: "b", url: "u9" }]),
@@ -141,3 +141,11 @@ c("toolOpenAction uses exact deep-link or folder path when available, and honest
   && actAgApp?.label === "Open Antigravity"
   && actAgApp.args.length === 2
   && toolOpenAction(condTool, { path: "/Users/me/conductor/workspaces/app/one", missing: true }, detected.toolApps, cids.byPath) === null);
+
+c("isNavFailure flags only explicit failed status, ignoring superseded/cancelled jumps",
+  isNavFailure({ status: "failed" }) === true
+  && isNavFailure({ status: "opened" }) === false
+  && isNavFailure({ status: "superseded" }) === false
+  && isNavFailure({ status: "cancelled" }) === false
+  && isNavFailure(null) === false
+  && isNavFailure(undefined) === false);

@@ -496,6 +496,9 @@ export function toolOpenAction(tool, wt, toolApps, conductorIds) {
   };
 }
 
+/** True only when Buzz navigation explicitly failed; superseded/cancelled jumps are benign. */
+export const isNavFailure = (res) => res?.status === "failed";
+
 const exact = (seconds) => seconds ? new Date(seconds * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
 const originOf = (relay) => { try { return `https://${new URL(String(relay).replace(/^wss:/, "https:")).host.toLowerCase()}`; } catch { return undefined; } };
 const slug = (path) => path.replace(/[/.]/g, "-");
@@ -961,7 +964,7 @@ export function apply(ctx) {
     if (!target) { showToast("Couldn’t open chat"); return; }
     try {
       const res = await ctx.navigation.open(target);
-      if (res && res.status && res.status !== "opened" && res.status !== "ok") showToast("Couldn’t open chat");
+      if (isNavFailure(res)) showToast("Couldn’t open chat");
     } catch {
       showToast("Couldn’t open chat");
     }
@@ -1927,7 +1930,7 @@ export function apply(ctx) {
             channelId: selectedChannel.id,
             ...(typeof messageId === "string" && /^[0-9a-f]{64}$/.test(messageId) ? { messageId } : {}),
           })).then((res) => {
-            if (res && res.status && res.status !== "opened" && res.status !== "ok") showToast("Handed off, but couldn’t open chat");
+            if (isNavFailure(res)) showToast("Handed off, but couldn’t open chat");
           }).catch(() => {
             showToast("Handed off, but couldn’t open chat");
           });

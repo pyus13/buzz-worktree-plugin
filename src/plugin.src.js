@@ -340,7 +340,7 @@ export function matchesSearch(r, query) {
 // Recent and older partition the inventory. Needs you and Not in Buzz are shortcuts.
 export function activityOf(r) {
   const live = r.state === "working" || r.state === "running";
-  const needs = r.state === "error" || (r.pr?.state === "OPEN" &&
+  const needs = r.state === "error" || r.chats.some(c => c.work?.state === "error") || (r.pr?.state === "OPEN" &&
     (r.pr.checks === "failing" || ["APPROVED", "CHANGES_REQUESTED"].includes(r.pr.review)));
   const recent = live || needs || (!r.wt.missing && (!r.merged || r.dirty > 0) && r.last > 0 && !r.stale);
   return { recent, needs, outside: recent && !r.wt.missing && !r.chats.length, older: !recent, priority: live ? 0 : needs ? 1 : 2 };
@@ -365,10 +365,12 @@ export function derive(wt, facts, now, staleDays) {
   const merged = pr?.state === "MERGED" && !!wt.oid && pr.head === wt.oid;
   const unpushed = !wt.branch ? status?.remoteless ?? null : !wt.known ? null
     : !wt.upstream || wt.gone ? (merged ? 0 : wt.ahead) : wt.aheadUpstream;
-  const base = { days, last, dirty, unpushed, pr: pr || null, merged, ready: false, stale: days !== null && days >= staleDays };
+  const working = work?.state === "working" || work?.state === "waiting";
+  const stale = !working && !facts.running && days !== null && days >= staleDays;
+  const base = { days, last, dirty, unpushed, pr: pr || null, merged, ready: false, stale };
   const keep = (state, label, reason = label) => ({ ...base, state, label, reason });
   if (wt.missing) return keep("missing", "Folder missing", "Locate the folder before changing its Git record.");
-  if (work?.state === "working" || work?.state === "waiting") return keep("working", "Agent active", "A linked agent is still working.");
+  if (working) return keep("working", "Agent active", "A linked agent is still working.");
   if (facts.running) return keep("running", "In use", "A process is working in this folder.");
   if (work?.state === "error") return keep("error", "Agent error", "Check the linked chat first.");
   if (wt.locked) return keep("locked", "Locked", "Git has locked this worktree.");
@@ -815,7 +817,7 @@ export function apply(ctx) {
       // Keep what is already known about each branch, so nothing flickers while it is rechecked.
       const old = new Map(allWts().map((w) => [w.path, w]));
       for (const repo of repos) {
-        repo.def = state.repos.find((r) => r.common === repo.common)?.def || repo.def;
+        if (!state.repos.some(r => r.common === repo.common && r.def === repo.def)) continue;
         for (const wt of repo.wts) {
           const before = old.get(wt.path);
           if (before && before.branch === wt.branch) for (const key of BRANCH_FACTS) if (before[key] !== undefined) wt[key] = before[key];
@@ -848,13 +850,19 @@ export function apply(ctx) {
         enqueue(async () => {
           const names = [...new Set(repo.wts.map((w) => w.branch).filter(Boolean))];
           if (!names.length) return;
-          const res = await run(["branches", repo.common, repo.def, ...names]).catch(() => ({ out: "" }));
-          const { def, branches } = parseBranches(res.out);
+          // Buzz allows 256 arguments including the command, repository and default ref.
+          const batches = [];
+          for (let i = 0; i < names.length; i += 253) {
+            const res = await run(["branches", repo.common, repo.def, ...names.slice(i, i + 253)]).catch(() => null);
+            if (mine !== generation) return;
+            if (res?.code === 0) batches.push(res.out);
+          }
+          const { def, branches } = parseBranches(batches.join("\n"));
           repo.def = def;
           for (const wt of repo.wts) {
             const b = branches.get(wt.branch);
             if (b) Object.assign(wt, b, { known: true });
-            else wt.known = false;
+            else for (const key of BRANCH_FACTS) delete wt[key];
           }
         });
       }
@@ -1199,7 +1207,7 @@ export function apply(ctx) {
         for (const wt of repo.wts) {
           const chats = (saved.links[wt.path] || []).map(describe);
           const tool = toolOf(wt, chats);
-          const work = chats.find((c) => c.work?.state === "working")?.work || chats[0]?.work;
+          const work = chats.find(c => c.work?.state === "working")?.work || chats.find(c => c.work?.state === "error")?.work;
           const hit = saved.status[wt.path];
           const linkedAt = Math.max(0, ...chats.map(c => c.at || 0));
           const facts = { status: hit?.sig === signature(wt) ? hit : null, pr: prs?.byBranch?.[wt.branch], work, tool,
@@ -1751,7 +1759,16 @@ export function apply(ctx) {
       ),
       dialog === "settings" && h(Settings, { onClose: () => setDialog(null) }),
       dialog === "shortcuts" && h(Shortcuts, { onClose: () => setDialog(null) }),
-      dialog === "new" && h(NewWorktree, { repos: state.allRepos.length ? state.allRepos : repos, preferred: detail?.repo, onClose: () => setDialog(null), onCreated: (path) => { reset(); saved.closed = []; setExpanded(new Set(state.repos.map(r => r.common))); setSelected(path); showToast(`Created ${path.split("/").pop()}`); } }),
+      dialog === "new" && h(NewWorktree, { repos: state.allRepos.length ? state.allRepos : repos,
+        preferred: detail?.repo || repos.find(r => r.common === project), onClose: () => setDialog(null),
+        onCreated: wt => {
+          reset();
+          if (overview) setScope("all");
+          saved.closed = saved.closed.filter(key => key !== wt.common);
+          setExpanded(old => new Set(old).add(wt.common));
+          setSelected(wt.path);
+          showToast(`Created ${wt.name}`);
+        } }),
       dialog?.handoff && h(HandoffDialog, { r: dialog.handoff, onClose: () => setDialog(null) }),
       state.toast && h("div", { key: state.toast.id, className: "wtp-toast", role: "status", "aria-live": "polite" }, state.toast.text));
   }
@@ -1984,7 +2001,8 @@ export function apply(ctx) {
       const paths = names.map(n => n.slice(8));
       setInspection({ running: Number(count.slice(4)), hasIgnored: !!paths.length, ignored: paths.length ? paths.slice(0, 3).join(", ") + (paths.length > 3 ? " and more" : "") : "None found" });
     });
-    const chat = primaryChat(r.chats);
+    // Navigation can infer a nearby thread. A request must use this agent's exact link.
+    const chat = r.chats[0];
     const step = (key, icon, text, sub, click, label, end) => h("button",
       { key, type: "button", className: "wtp-step", onClick: click, title: label, "aria-label": label + " " + text },
       h("span", { className: "wtp-step-icon" }, icon),
@@ -1993,6 +2011,7 @@ export function apply(ctx) {
     const copyStep = (label, icon, text, sub, value) => step(label, h(Icon, { name: icon }), text, sub, () => copy(label, value), "Copy " + label, copied === label ? "tabler-check" : "");
     const [asking, setAsking] = useState(null);
     const blocked = !r.canReview || inspection?.running || inspection?.hasIgnored;
+    const canFree = !managed && !busy && !wt.missing && !wt.locked && (wt.oid || wt.sha) && !["working", "running"].includes(r.state);
     const fact = (label, value, warn) => h("div", { className: warn ? "wtp-blocker" : "" }, h("dt", null, label), h("dd", null, value));
     return h("aside", { className: "wtp-detail", "aria-label": r.title, tabIndex: -1,
       ref: el => { if (el && !el.dataset.opened) { el.dataset.opened = "true"; el.focus({ preventScroll: true }); } } },
@@ -2065,13 +2084,13 @@ export function apply(ctx) {
           h(Button, { size: "sm", variant: "subtle", loading: busy === "push", disabled: !!busy || r.state === "working", onClick: push }, "Push branch")),
         !managed && h("div", { className: "wtp-line" }, "Build files", h("span", { className: "wtp-grow" }),
           h("span", { className: "wtp-meta" }, build === false ? "Unavailable" : build === null ? "…" : buildKb ? size(buildKb) : "None"),
-          buildKb > 0 && h("button", { type: "button", className: "wtp-selbtn wtp-danger", disabled: !!busy || !wt.oid || wt.locked || ["working", "running"].includes(r.state), onClick: () => setConfirmFree(true) }, busy === "free" ? "Freeing…" : "Review…"))),
+          buildKb > 0 && h("button", { type: "button", className: "wtp-selbtn wtp-danger", disabled: !canFree, onClick: () => setConfirmFree(true) }, busy === "free" ? "Freeing…" : "Review…"))),
       confirmFree && h(Dialog, {
         open: true, size: "compact", onOpenChange: (open) => { if (!open) setConfirmFree(false); },
         title: `Free ${size(buildKb)}?`,
         description: "Permanently deletes the ignored folders below, including any local files inside. Review their contents before continuing.",
         actions: [h(Button, { key: "c", variant: "subtle", onClick: () => setConfirmFree(false) }, "Cancel"),
-          h(Button, { key: "f", variant: "destructive", disabled: r.state === "working" || wt.locked || !!busy, onClick: () => { setConfirmFree(false); free(); } }, "Delete build files")],
+          h(Button, { key: "f", variant: "destructive", disabled: !canFree, onClick: () => { setConfirmFree(false); free(); } }, "Delete build files")],
       }, h("div", { className: "wtp-cands" }, build.map((d) => h("div", { key: d.path, className: "wtp-line" },
         h("span", { className: "wtp-branch" }, d.path.replace(/^\.\//, "")), h("span", { className: "wtp-grow" }), h("span", { className: "wtp-meta" }, size(d.kb)))))));
   }
@@ -2456,7 +2475,7 @@ export function apply(ctx) {
       await rescan();
       const made = allWts().find((w) => w.branch === branch.trim() && w.common === repo.common);
       if (!made) { setWorking(false); setError("Created. Refresh Worktrees to locate it."); return; }
-      onCreated(made.path);
+      onCreated(made);
       if (openAfter && app) void openIn(app, made, repo);
       onClose();
     };
@@ -2486,7 +2505,7 @@ export function apply(ctx) {
 
   function Cleanup({ rows, targets, direct, scoped, onClose }) {
     // Freeze the scope, never the safety facts. A refresh can revoke a choice but cannot add one.
-    const identity = r => JSON.stringify([...worktreeArgs(r), r.wt.missing, r.ready]);
+    const identity = r => JSON.stringify([...reviewArgs(r), r.ready]);
     const [scope] = useState(() => new Map(targets.map(r => [r.wt.path, identity(r)])));
     const [picked, setPicked] = useState(new Set());
     const [checks, setChecks] = useState(null);
@@ -2515,17 +2534,18 @@ export function apply(ctx) {
       if (next.has(path)) next.delete(path); else next.add(path);
       return next;
     });
-    const verify = async (r, copy) => {
+    const verify = async (r, action) => {
       if (state.phase !== "ready" || !allWts().some(w => w.path === r.wt.path && w.branch === r.wt.branch &&
           (w.oid || w.sha) === (r.wt.oid || r.wt.sha) && !w.locked && w.missing === r.wt.missing))
         return { error: "The worktree changed. Refresh and review it again." };
       if ((saved.links[r.wt.path] || []).some(chat => ["working", "waiting", "error"].includes(workOf(chat)?.state)))
         return { error: "A linked agent needs attention." };
       try {
-        const args = reviewArgs(r);
-        const res = await run(copy ? ["remove", ...args, copy, deletable && !keep ? "delete" : "keep"] : ["check", ...args], { timeout: 120000 });
+        const args = [action, ...reviewArgs(r)];
+        if (action === "remove") args.push(checks.get(r.wt.path).copy, deletable && !keep ? "delete" : "keep");
+        const res = await run(args, { timeout: 120000 });
         if (res.code !== 0) return { error: errorLine(res.out) };
-        if (copy) return { removed: true, deleted: res.out.trim() === "branch-deleted" };
+        if (action === "remove") return { removed: true, deleted: res.out.trim() === "branch-deleted" };
         const [ok, oid, flag] = res.out.trim().split(" ");
         return ok === "OK" && oid === (r.wt.oid || r.wt.sha) && (r.wt.missing ? flag === "missing" : ["yes", "no"].includes(flag))
           ? { copy: flag } : { error: "Could not verify this worktree." };
@@ -2536,26 +2556,28 @@ export function apply(ctx) {
       const results = new Map();
       for (const r of chosen) {
         setBusy(`Checking ${results.size + 1} of ${chosen.length}…`);
-        results.set(r.wt.path, await verify(r));
+        results.set(r.wt.path, await verify(r, "check"));
       }
       setKeep(true); setChecks(results); setBusy("");
     };
+    const restoreArgs = entry => [entry.repo, entry.path, entry.branch, entry.oid, entry.deleted ? "recreate" : "keep"];
     const remove = async () => {
       if (!valid) return;
       const results = [];
       for (const r of checked) {
         setBusy(`Removing ${results.length + 1} of ${checked.length}…`);
-        const result = await verify(r, checks.get(r.wt.path).copy);
-        const entry = { title: r.title, path: r.wt.path, args: worktreeArgs(r) };
-        if (result.removed) {
-          if (result.deleted) entry.args.push("recreate");
+        const result = await verify(r, "remove");
+        const entry = { title: r.title, path: r.wt.path, repo: r.repo.main, branch: r.wt.branch, oid: r.wt.oid || r.wt.sha, ...result };
+        if (entry.removed) {
           entry.nickname = saved.names[entry.path];
           entry.links = saved.links[entry.path];
-          saved.removed = [entry, ...saved.removed.filter(x => x.path !== entry.path)].slice(0, 30);
+          // Keep the existing on-disk format. The open results include the entire batch.
+          const record = { title: entry.title, path: entry.path, nickname: entry.nickname, links: entry.links, args: restoreArgs(entry) };
+          saved.removed = [record, ...saved.removed.filter(x => x.path !== entry.path)].slice(0, 30);
           delete saved.names[entry.path];
           save();
         }
-        results.push({ ...entry, ...result });
+        results.push(entry);
       }
       setOutcomes(results); setChecks(null); setPicked(new Set());
       await rescan(); setBusy("");
@@ -2563,9 +2585,10 @@ export function apply(ctx) {
     const restore = async entry => {
       setBusy("Restoring…"); setNotice("");
       try {
-        const res = await run(["restore", ...entry.args], { timeout: 120000 });
+        const res = await run(["restore", ...restoreArgs(entry)], { timeout: 120000 });
         if (res.code !== 0) { setNotice(errorLine(res.out)); return; }
         saved.removed = saved.removed.filter(x => x.path !== entry.path);
+        setOutcomes(items => items?.map(x => x === entry ? { ...x, restored: true } : x) || null);
         if (entry.nickname) saved.names[entry.path] = entry.nickname;
         if (entry.links) saved.links[entry.path] = entry.links;
         save(); setNotice(`Restored ${entry.path}`);
@@ -2582,7 +2605,8 @@ export function apply(ctx) {
           r.checking && state.busy ? "Still checking…" : enabled ? (r.ready ? (r.merged ? "Merged in #" + r.pr.number : "In default branch") : reviewReason(r)) : r.ready ? "Refresh and review again." : r.reason)),
       h("span", { className: "wtp-c-size" }, size(r.kb)),
       !enabled && h(Button, { size: "sm", variant: "subtle", disabled: !!busy, onClick: () => onClose(r) }, "Review"));
-    const entries = outcomes || saved.removed;
+    const entries = outcomes || saved.removed.map(({ args: [repo, path, branch, oid, mode], ...entry }) =>
+      ({ ...entry, repo, path, branch, oid, deleted: mode === "recreate" }));
     const back = () => { if (!busy && !checks) onClose(); };
     return h("div", { className: "wtp-review", onKeyDown: e => { if (e.key === "Escape" && !checks) back(); } },
       h("div", { className: "wtp-review-head" },
@@ -2597,9 +2621,9 @@ export function apply(ctx) {
         notice && h("p", { role: "status" }, notice),
         outcomes || history ? entries.map(entry => h("div", { className: "wtp-review-row", key: entry.path },
           h("span", { className: "wtp-review-copy" }, h("b", null, entry.title), h("span", { className: "wtp-branch" }, entry.path),
-            h("span", { className: "wtp-meta" }, entry.error || (!saved.removed.some(x => x.path === entry.path) ? "Restored"
-              : entry.args[4] === "recreate" ? "Removed · restore will recreate the local branch" : entry.args[2] ? "Removed · branch kept" : "Removed · commit kept"))),
-          !entry.error && saved.removed.some(x => x.path === entry.path) && h(Button, { variant: "subtle", size: "sm", disabled: !!busy, onClick: () => restore(entry) }, "Restore worktree")))
+            h("span", { className: "wtp-meta" }, entry.error || (entry.restored ? "Restored"
+              : entry.deleted ? "Removed · restore will recreate the local branch" : entry.branch ? "Removed · branch kept" : "Removed · commit kept"))),
+          !entry.error && !entry.restored && h(Button, { variant: "subtle", size: "sm", disabled: !!busy, onClick: () => restore(entry) }, "Restore worktree")))
           : h(React.Fragment, null,
             h("div", { className: "wtp-line" }, h("h3", null, direct ? "Selected for review" : "Finished"),
               candidates.length > 1 && h(Button, { size: "sm", variant: "ghost", disabled: !!busy,
@@ -3337,11 +3361,11 @@ label.wtp-review-row:hover{background:var(--surface-inset);border-radius:12px}
 }
 @container worklist (width < 38rem){
  .wtp-overview:not(.wtp-table) .wtp-row{grid-template-columns:24px minmax(0,1fr) 6rem 2rem}
- .wtp-lane{grid-template-columns:9.75rem minmax(0,1fr)}
- :is(.wtp-lane,.wtp-project) .wtp-c-status{display:none}
- .wtp-overview :is(.wtp-lane,.wtp-project) .wtp-row:has(.wtp-chat):not(:hover,:focus-within):has(.wtp-c-status:not(:empty)){grid-template-columns:24px minmax(0,1fr) auto 2rem}
- :is(.wtp-lane,.wtp-project) .wtp-row:has(.wtp-chat):not(:hover,:focus-within) .wtp-c-status:not(:empty){display:block}
- :is(.wtp-lane,.wtp-project) .wtp-row:not(:hover,:focus-within):has(.wtp-c-status:not(:empty)) .wtp-place:has(.wtp-chat){position:absolute;right:36px;opacity:0;pointer-events:none}
+ :is(.wtp-lane,.wtp-project) .wtp-row:has(.wtp-c-status:not(:empty)){grid-template-rows:1.5rem 1.375rem;row-gap:0}
+ :is(.wtp-lane,.wtp-project) .wtp-row:has(.wtp-c-status:not(:empty)) .wtp-name{min-height:1.5rem}
+ :is(.wtp-lane,.wtp-project) .wtp-row :is(.wtp-place,.wtp-lead,.wtp-row-menu){grid-row:1/-1}
+ :is(.wtp-lane,.wtp-project) .wtp-row .wtp-c-status{grid-area:2/2;align-self:start}
+ :is(.wtp-lane,.wtp-project) .wtp-c-status:empty{display:none}
  .wtp-table .wtp-row,.wtp-columns{grid-template-columns:24px minmax(0,1fr) 6rem 3.5rem 2rem;row-gap:0}
  .wtp-table .wtp-row{grid-template-rows:1.5rem 1.375rem}
  .wtp-table .wtp-row>*{grid-row:1/3}

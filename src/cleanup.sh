@@ -2,9 +2,17 @@
 # check/remove/restore <repository> <path> <branch> <oid> <merged-oid> <default-ref>
 # free <repository> <path> <branch> <oid> <build directories...>
 stop() { printf '%s\n' "$1"; exit 5; }
+export LC_ALL=C GIT_OPTIONAL_LOCKS=0
+if [ "$1" != restore ]; then
+  cwd=$(lsof -nP -a -d cwd -Fn 2>/dev/null) || stop "Could not check for running processes."
+  # In the C locale lsof escapes non-ASCII bytes and doubles literal backslashes.
+  cwd=$(printf '%s\n' "$cwd" | /usr/bin/perl -ne '
+    next unless m{^n/};
+    s/\\\\|\\x([0-9a-fA-F]{2})/defined($1) ? chr(hex($1)) : "\\"/ge;
+    print') || stop "Could not read process paths."
+fi
 # Return only matching worktree roots. Never send unrelated working directories to the page.
 if [ "$1" = running ]; then
-  cwd=$(lsof -nP -a -d cwd -Fn 2>/dev/null) || exit 5
   { cat; printf '%s\n' "$cwd"; } | awk '
     /^\// { roots[$0] = 1 }
     /^n\// {
@@ -18,12 +26,10 @@ if [ "$1" = running ]; then
 fi
 action=$1 root=$2 path=$3 branch=$4 oid=$5
 shift 5 || exit 2
-export LC_ALL=C GIT_OPTIONAL_LOCKS=0
 cd -P "$root" || stop "Repository unavailable."
 root=$PWD
 if [ "$action" != restore ]; then
-  cwd=$(lsof -nP -a -d cwd -Fn 2>/dev/null) || stop "Could not check for running processes."
-  running=$(printf '%s\n' "$cwd" | awk -v dir="n$path" '$0==dir || index($0,dir"/")==1 {n++} END {print n+0}') || stop "Could not count processes."
+  running=$(printf '%s\n' "$cwd" | DIR="n$path" awk 'BEGIN {dir=ENVIRON["DIR"]} $0==dir || index($0,dir"/")==1 {n++} END {print n+0}') || stop "Could not count processes."
   if [ "$action" = inspect ]; then
     files=$(git -C "$path" status --porcelain=v1 --untracked-files=normal --ignored=matching --ignore-submodules=none) || stop "Could not verify files."
     printf 'CWD %s\n' "$running"
@@ -43,7 +49,7 @@ if [ -n "$branch" ]; then
     exit 0
   fi
   [ "$head" = "$oid" ] || stop "The branch has moved. Refresh Worktrees."
-else
+elif [ "$action" != free ]; then
   git for-each-ref --contains="$oid" --count=1 --format='%(refname)' refs/heads refs/remotes | grep -q . || stop "Create a branch for this commit first."
 fi
 if [ "$action" = restore ]; then
@@ -78,7 +84,10 @@ for op in rebase-merge rebase-apply MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD BISE
 done
 # A nested worktree can be invisible to git status even with --ignored.
 isolated() {
-  nested=$(find "$1" -mindepth "$2" -name .git -prune -print) || stop "Some folders could not be inspected."
+  # Bare repositories keep HEAD, objects and refs directly in their root.
+  nested=$(find "$1" -mindepth "$2" \( -name .git -prune -o -name HEAD -exec sh -c '
+    dir=${1%/*}
+    [ -d "$dir/objects" ] && [ -d "$dir/refs" ]' sh {} \; \) -print) || stop "Some folders could not be inspected."
   [ -z "$nested" ] || stop "Contains another worktree or repository. Move it first."
 }
 if [ "$action" = free ]; then
@@ -86,8 +95,9 @@ if [ "$action" = free ]; then
   for d in "$@"; do
     case "$d" in ./*) ;; *) exit 2 ;; esac
     case "$d" in *..*|*'/.git/'*) exit 2 ;; esac
-    case "${d##*/}" in node_modules|build|.gradle|target|.dart_tool|Pods|.next|dist|DerivedData) ;; *) exit 2 ;; esac
+    case "${d##*/}" in __BUILD_PATTERN__) ;; *) exit 2 ;; esac
     [ "$(cd -P "$d" && pwd)" = "$path/${d#./}" ] || stop "The build path changed."
+    [ "$(git -C "$d" rev-parse --show-toplevel)" = "$path" ] || stop "The build folder belongs to another repository."
     git check-ignore -q -- "$d" || stop "This folder is no longer ignored."
     tracked=$(git --literal-pathspecs ls-files -- "$d") || stop "Could not check tracked files."
     [ -z "$tracked" ] || stop "This folder contains tracked files."
@@ -104,8 +114,12 @@ if [ "$1" = missing ]; then
   git worktree remove -- "$path" 2>&1 || stop "Git kept this record."
   exit 0
 fi
+same_default() {
+  case "$1" in origin/*) ;; *) return 1 ;; esac
+  [ "$(git symbolic-ref -q refs/remotes/origin/HEAD)" = "refs/remotes/$1" ]
+}
 if [ "$oid" != "$1" ] && [ "$1" != manual ]; then
-  case "$2" in origin/*) ;; *) stop "Default branch unknown." ;; esac
+  same_default "$2" || stop "Default branch changed or unavailable. Refresh Worktrees."
   git merge-base --is-ancestor "$oid" "refs/remotes/$2" || stop "Commit not found on the default branch."
 fi
 # Skip the root's own .git file.
@@ -130,8 +144,7 @@ if [ "$action" = check ]; then printf 'OK %s %s\n' "$oid" "$copy"; exit 0; fi
 cd "$root" || stop "Repository unavailable."
 git worktree remove -- "$path" 2>&1 || stop "Git refused removal. Refresh and review the folder."
 # Never delete the default branch, an unmerged commit, or a branch that moved.
-if [ "$4" = delete ] && [ -n "$branch" ]; then
-  case "$2" in origin/*) ;; *) exit 0 ;; esac
+if [ "$4" = delete ] && [ -n "$branch" ] && same_default "$2"; then
   if [ "$branch" != "${2#origin/}" ] && [ "$(git rev-parse --verify "refs/heads/$branch")" = "$oid" ] &&
      git merge-base --is-ancestor "$oid" "refs/remotes/$2" && git branch -d -- "$branch" >/dev/null 2>&1; then
     echo branch-deleted

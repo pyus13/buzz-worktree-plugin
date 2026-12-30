@@ -26,11 +26,16 @@ const source = readFileSync(join(here, "src", "plugin.src.js"), "utf8");
 if (!source.includes('"__ICONS__"')) throw new Error("Icon placeholder missing");
 writeFileSync(join(out, "plugin.js"), source.replace('"__ICONS__"', JSON.stringify(icons)));
 
+// Discovery and deletion must agree on the allowed build directories.
+const buildDirs = ["node_modules", "build", ".gradle", "target", ".dart_tool", "Pods", ".next", "dist", "DerivedData"];
+
 // Buzz allows at most 16 declared arguments of at most 1024 bytes each, so the
 // helper goes in as parts that the shell joins again before running it.
 // Comment-only lines and indentation are dropped to keep the manifest compact while keeping src/helper.sh readable.
 function processFor(id, file) {
   const helper = readFileSync(join(here, "src", file), "utf8")
+    .replace("__BUILD_NAMES__", buildDirs.map(name => "-name " + name).join(" -o "))
+    .replace("__BUILD_PATTERN__", buildDirs.join("|"))
     .split("\n").map((line) => line.replace(/^[ \t]+/, "")).filter((line) => line && !line.startsWith("#")).join("\n");
   const parts = [];
   let part = "";

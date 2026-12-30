@@ -130,11 +130,7 @@ branches)
   c=$1 def=$2
   shift 2
   background
-  if [ -z "$def" ]; then
-    for b in main master develop trunk; do
-      if git --git-dir="$c" rev-parse -q --verify "refs/remotes/origin/$b" >/dev/null 2>&1; then def="origin/$b"; break; fi
-    done
-  fi
+  [ -n "$def" ] || def=$(git --git-dir="$c" symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null)
   printf 'D\t%s\n' "$def"
   if [ -n "$def" ]; then
     git --git-dir="$c" for-each-ref --format="B%09%(refname:short)%09%(committerdate:unix)%09%(upstream:short)%09%(upstream:track,nobracket)%09%(ahead-behind:$def)%09%(objectname)" $(for b in "$@"; do printf 'refs/heads/%s ' "$b"; done) 2>/dev/null
@@ -176,8 +172,7 @@ build)
   background
   list=$(mktemp) || exit 5
   trap 'rm -f "$list"' EXIT
-  find . -maxdepth 4 -type d \( -name node_modules -o -name build -o -name .gradle -o -name target \
-    -o -name .dart_tool -o -name Pods -o -name .next -o -name dist -o -name DerivedData \) -prune -print 2>/dev/null > "$list"
+  find . -maxdepth 4 -type d \( __BUILD_NAMES__ \) -prune -print 2>/dev/null > "$list"
   if [ -s "$list" ]; then
     git check-ignore --stdin < "$list" 2>/dev/null | tr '\n' '\0' | xargs -0 du -sk 2>/dev/null
   fi

@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const dir = realpathSync(mkdtempSync(join(tmpdir(), "worktrees-review-")));
-const repo = join(dir, "main"), wt = join(dir, "Release & notes");
+const repo = join(dir, "main"), wt = join(dir, "Café & 東京");
 const branch = "piyush/release";
 const processes = JSON.parse(readFileSync(new URL("../manifest.json", import.meta.url))).host.processes;
 const git = (...args) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8" }).trim();
@@ -19,10 +19,11 @@ try {
   git("-c", "commit.gpgsign=false", "commit", "-qm", "Fixture");
   const oid = git("rev-parse", "HEAD");
   git("update-ref", "refs/remotes/origin/main", oid);
+  git("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main");
   git("worktree", "add", "-q", "-b", branch, wt);
-  const run = (action, expected, args = ["", "origin/main", "no"], hash = oid, status = 5) => {
+  const run = (action, expected, args = ["", "origin/main", "no"], hash = oid, status = 5, ref = branch) => {
     const spec = processes.find(p => p.id === "cleanup");
-    const r = spawnSync(spec.program, [...spec.args, action, repo, wt, branch, hash, ...args], { encoding: "utf8" });
+    const r = spawnSync(spec.program, [...spec.args, action, repo, wt, ref, hash, ...args], { encoding: "utf8" });
     assert.match(r.stdout, expected, r.stdout + r.stderr);
     assert.equal(r.status, status, r.stdout + r.stderr);
     console.log("ok", action, expected);
@@ -36,6 +37,7 @@ try {
     const active = execFileSync(spec.program, [...spec.args, "running"], { input: [wt, wt.slice(0, -1), ""].join("\n"), encoding: "utf8" });
     assert.equal(active.trim(), wt);
     console.log("ok process snapshot returns matching roots only");
+    succeeds("inspect", /^CWD [1-9]/);
     run("remove", /process is using/);
   } finally { process.chdir(original); }
   data(".env", "private");
@@ -56,8 +58,21 @@ try {
   rmSync(join(wt, "build/nested/untracked"));
   git("worktree", "remove", join(wt, "build/nested"));
   mkdirSync(join(wt, "build"), { recursive: true });
+  const cache = join(wt, "build/cache.git");
+  git("clone", "-q", "--bare", repo, cache);
+  run("free", /another worktree/, ["./build"]);
+  assert.equal(git("--git-dir=" + cache, "rev-parse", "HEAD"), oid);
+  rmSync(cache, { recursive: true });
   data("build/out", "generated");
   succeeds("free", /Removing/, ["./build"]);
+  git("-C", wt, "switch", "-q", "--detach");
+  git("-C", wt, "-c", "commit.gpgsign=false", "commit", "--allow-empty", "-qm", "Detached work");
+  const detached = git("-C", wt, "rev-parse", "HEAD");
+  mkdirSync(join(wt, "build"));
+  data("build/out", "generated");
+  run("free", /Removing/, ["./build"], detached, 0, "");
+  run("remove", /Create a branch/, ["manual"], detached, 5, "");
+  git("-C", wt, "switch", "-q", branch);
   git("worktree", "lock", wt);
   run("remove", /Locked/);
   git("worktree", "unlock", wt);
@@ -71,7 +86,16 @@ try {
   succeeds("restore", /Preparing/);
   run("restore", /already in use/);
   assert.equal(git("-C", wt, "rev-parse", "HEAD"), oid);
-  succeeds("remove", /branch-deleted/, ["", "origin/main", "no", "delete"]);
+  const deletion = ["", "origin/main", "no", "delete"];
+  git("update-ref", "refs/remotes/origin/" + branch, oid);
+  git("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/" + branch);
+  run("remove", /Default branch changed/, deletion);
+  // A verified merge can still allow folder removal, but must keep the new default.
+  succeeds("remove", /^$/, [oid, ...deletion.slice(1)]);
+  assert.equal(git("rev-parse", branch), oid);
+  succeeds("restore", /Preparing/);
+  git("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main");
+  succeeds("remove", /branch-deleted/, deletion);
   assert(!git("branch", "--list", branch));
   succeeds("restore", /Preparing/, ["recreate"]);
   assert.equal(git("-C", wt, "rev-parse", "HEAD"), oid);

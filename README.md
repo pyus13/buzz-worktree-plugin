@@ -55,7 +55,7 @@ For a missing folder, check for a moved worktree or a disconnected drive first. 
 
 Ignored files block removal except a root `local.properties` that matches a regular file in the main folder byte for byte. The confirmation calls out that copy before deleting it. Clearing ignored build folders is separate and permanent, including any local files inside them. Inspect their contents first.
 
-**Recently removed** keeps up to 30 records locally. **Restore worktree** requires the original path to be free and the commit to be available. A retained branch must still point at that commit. If Worktrees deleted a merged branch, restore can recreate it there. Restore cannot recover ignored files or build folders.
+The results page offers **Restore worktree** for every successful removal in the current batch. **Recently removed** keeps the last 30 records locally. Restore requires the original path to be free and the commit to be available. A retained branch must still point at that commit. If Worktrees deleted a merged branch, restore can recreate it there. Restore cannot recover ignored files or build folders.
 
 ## Screenshots
 

@@ -167,11 +167,13 @@ c("an index refresh alone keeps old work out of recent and delays removal", rece
 c("a recent edit outside Buzz counts", recent({status: {n: 1, changedAt: now - 1}}).last === now - 1);
 c("the activity window includes day nine and ends at ten days", !recent({linkedAt: now - 9 * 86400}).stale && recent({linkedAt: now - 10 * 86400}).stale);
 c("a visible process blocks review", recent({running: true}).state === "running" && !recent({running: true}).ready);
+c("live work never matches Inactive", !recent({running: true}).stale && !recent({work: {state: "working"}}).stale);
 
 import { activityOf, previewCounts } from "../plugin.js";
 const activity = patch => activityOf({ wt: {}, chats: [], last: old, stale: true, ...patch });
 c("stale work moves to Older", activity({}).older && !activity({}).outside);
 c("visible processes and working agents stay recent", activity({state: "running"}).recent && activity({state: "working"}).recent);
+c("an error in another linked chat still needs attention", activity({state: "running", chats: [{}, {work: {state: "error"}}]}).needs);
 c("failing open PRs remain visible", activity({pr: { state: "OPEN", checks: "failing" }}).needs);
 c("unlinked local work is available for handoff", activity({stale: false}).outside && !activity({stale: false, chats: [{}]}).outside);
 c("merged work with a fresh edit stays recent", activity({stale: false, merged: true, dirty: 2}).recent && activity({stale: false, merged: true, dirty: 0}).older);

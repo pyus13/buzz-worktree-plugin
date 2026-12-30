@@ -1,7 +1,7 @@
 # Worktrees helper. Buzz runs it as `sh -c <this> wt <command> <args...>`.
 # Starting a process is slow on some machines, so discovery reads git's own files
 # with shell built-ins, and the commands that need git take many paths at once.
-# Nothing here writes to a repository except remove, push, prune and free.
+# Nothing here writes to a repository except add and push.
 cmd=$1
 shift
 
@@ -137,9 +137,9 @@ branches)
   fi
   printf 'D\t%s\n' "$def"
   if [ -n "$def" ]; then
-    git --git-dir="$c" for-each-ref --format="B%09%(refname:short)%09%(committerdate:unix)%09%(upstream:short)%09%(upstream:track,nobracket)%09%(ahead-behind:$def)" $(for b in "$@"; do printf 'refs/heads/%s ' "$b"; done) 2>/dev/null
+    git --git-dir="$c" for-each-ref --format="B%09%(refname:short)%09%(committerdate:unix)%09%(upstream:short)%09%(upstream:track,nobracket)%09%(ahead-behind:$def)%09%(objectname)" $(for b in "$@"; do printf 'refs/heads/%s ' "$b"; done) 2>/dev/null
   else
-    git --git-dir="$c" for-each-ref --format='B%09%(refname:short)%09%(committerdate:unix)%09%(upstream:short)%09%(upstream:track,nobracket)%09' $(for b in "$@"; do printf 'refs/heads/%s ' "$b"; done) 2>/dev/null
+    git --git-dir="$c" for-each-ref --format='B%09%(refname:short)%09%(committerdate:unix)%09%(upstream:short)%09%(upstream:track,nobracket)%09%09%(objectname)' $(for b in "$@"; do printf 'refs/heads/%s ' "$b"; done) 2>/dev/null
   fi
   ;;
 status)
@@ -174,23 +174,13 @@ build)
   # Ignored build and dependency folders inside a worktree, with their KB.
   cd "$1" || exit 3
   background
+  list=$(mktemp) || exit 5
+  trap 'rm -f "$list"' EXIT
   find . -maxdepth 4 -type d \( -name node_modules -o -name build -o -name .gradle -o -name target \
-    -o -name .dart_tool -o -name Pods -o -name .next -o -name dist -o -name DerivedData \) -prune -print 2>/dev/null > /tmp/.buzz-worktrees-build.$$
-  if [ -s /tmp/.buzz-worktrees-build.$$ ]; then
-    git check-ignore --stdin < /tmp/.buzz-worktrees-build.$$ 2>/dev/null | tr '\n' '\0' | xargs -0 du -sk 2>/dev/null
+    -o -name .dart_tool -o -name Pods -o -name .next -o -name dist -o -name DerivedData \) -prune -print 2>/dev/null > "$list"
+  if [ -s "$list" ]; then
+    git check-ignore --stdin < "$list" 2>/dev/null | tr '\n' '\0' | xargs -0 du -sk 2>/dev/null
   fi
-  rm -f /tmp/.buzz-worktrees-build.$$
-  ;;
-free)
-  # Deletes only git-ignored folders inside the worktree, given as ./paths.
-  cd "$1" || exit 3
-  shift
-  for p in "$@"; do
-    case "$p" in ./*) ;; *) exit 2 ;; esac
-    case "$p" in *..*) exit 2 ;; esac
-    git check-ignore -q "$p" || exit 4
-  done
-  rm -rf -- "$@"
   ;;
 apps)
   if [ "$OS" = Darwin ]; then
@@ -310,13 +300,6 @@ open-app)
 reveal)
   if [ "$OS" = Darwin ]; then open "$1"; else xdg-open "$1" >/dev/null 2>&1 & fi
   ;;
-remove)
-  # repo, worktree, branch, delete-branch (1 or 0). Never forces: git refuses
-  # a worktree with uncommitted or untracked files.
-  cd "$1" || exit 3
-  if [ -d "$2" ]; then git worktree remove "$2" 2>&1 || exit 5; else git worktree prune 2>&1 || exit 5; fi
-  if [ "$4" = 1 ] && [ -n "$3" ]; then git branch -d "$3" >/dev/null 2>&1 || echo 'branch-kept'; fi
-  ;;
 add)
   # repo, new folder, branch. A new branch starts from the freshly fetched
   # default branch and tracks nothing, so its commits count as unpushed.
@@ -324,6 +307,7 @@ add)
   p=$(expand "$2")
   [ -e "$p" ] && { echo "That folder already exists"; exit 5; }
   mkdir -p "$(dirname "$p")" || exit 5
+  git check-ref-format --branch "$3" >/dev/null 2>&1 || { echo "Enter a valid branch name"; exit 5; }
   if git show-ref --verify --quiet "refs/heads/$3"; then
     git worktree add "$p" "$3" 2>&1 || exit 5
   else
@@ -331,10 +315,6 @@ add)
     [ -n "$base" ] && git fetch --quiet origin "${base#origin/}" >/dev/null 2>&1
     git worktree add --no-track -b "$3" "$p" $base 2>&1 || exit 5
   fi
-  ;;
-prune)
-  cd "$1" || exit 3
-  git worktree prune 2>&1
   ;;
 push)
   cd "$1" || exit 3
@@ -354,7 +334,7 @@ prs)
       *) continue ;;
     esac
     slug=${slug%.git}
-    o=$(gh pr list --repo "$slug" --state all --author @me --limit 300 --json number,state,headRefName,url,title,isDraft,reviewDecision 2>/dev/null </dev/null) || continue
+    o=$(gh pr list --repo "$slug" --state all --author @me --limit 300 --json number,state,headRefName,headRefOid,url,title,isDraft,reviewDecision 2>/dev/null </dev/null) || continue
     printf '%s\n' "$o"
     # K <pr url> <its checks' results>, only when there is an open PR to check.
     case "$o" in *'"state":"OPEN"'*)

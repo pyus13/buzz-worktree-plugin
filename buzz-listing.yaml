@@ -1,11 +1,12 @@
-tagline: "See every git worktree on your machine, its status, PRs, size, and Buzz agent."
+tagline: "Find Git worktrees by project, branch, pull request or Buzz chat."
 description: |
   Manage all of your git worktrees right inside Buzz.
 
-  - See every worktree across your repositories with branch, status, PR checks, disk size, and linked Buzz chat
-  - Hand off external worktrees (Conductor, terminal, Cursor, etc.) to any Buzz channel and team of agents in one click
-  - Open worktrees in your favorite editor or terminal, inspect recent commits and changes, push branches, and safely free build artifacts or remove finished worktrees
-  - Pick folders natively or auto-detect git repositories on your machine; scanning and chat matching run locally
+  - See all worktrees together by project or in one sortable list, including older branches and work from other tools
+  - Keep favorite repositories at the top and search by task, tool or chat
+  - Hand off external worktrees (Conductor, terminal, Cursor, etc.) to any Buzz channel and team of agents after reviewing the message
+  - Open worktrees in your favorite editor or terminal, inspect recent commits and changes, push branches, and review finished worktrees before removing them
+  - Pick folders natively or auto-detect git repositories on your machine. Scanning and chat matching run locally
 category: developer-tools-and-integrations
 tags:
   - code
@@ -16,13 +17,13 @@ demo:
   poster: assets/poster.png
   screenshots:
     - src: assets/screenshots/1-worktrees.png
-      caption: "Every worktree by repository, with its chat, status, PR and size"
+      caption: "Find a worktree by task, repository, branch or linked chat"
     - src: assets/screenshots/2-detail.png
-      caption: "Details, changes and recent commits; open it in your editor"
+      caption: "See the folder, branch, pull request and removal checks"
     - src: assets/screenshots/3-hand-off.png
       caption: "Hand a worktree from another tool to a Buzz channel and agents"
     - src: assets/screenshots/4-clean-up.png
-      caption: "Clean up only the worktrees with nothing to lose"
+      caption: "Check files and running processes before removing a worktree"
     - src: assets/screenshots/5-folders-and-settings.png
       caption: "Choose folders or detect them automatically"
     - src: assets/screenshots/6-dark.png

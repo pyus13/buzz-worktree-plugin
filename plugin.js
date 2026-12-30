@@ -11,7 +11,7 @@ export const inject = ["react", "pages", "host", "agents", "navigation", "relay"
 const PLUGIN_ID = "pyus13.worktrees";
 const STORE_KEY = "pyus13.worktrees.v2";
 const VIEW_KEY = "pyus13.worktrees.view.v1";
-const ICONS = {"app-androidstudio":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><path fill=\"#073042\" d=\"M51.3 17.7H23.2C17.6 17.7 13 22.3 13 28c-.2 5.5 4.2 10.1 9.7 10.3h28.9l-.3-20.6z\"/><path fill=\"#4285F4\" d=\"M115 109.3H23.2c-5.7 0-10.2-4.6-10.2-10.3V27.9c0 5.7 4.6 10.3 10.2 10.4h76.9s15-1.3 15 10v61z\"/><path fill=\"#3870B2\" d=\"M72.2 72.9C76.3 69.8 77.1 64 74 60c-1.7-2.2-4.3-3.6-7.1-3.7h.3c.5-.1 1.1-.1 1.6 0v-5.7c0-.7-.3-1.3-.9-1.6-.9-.5-2-.2-2.5.7-.2.3-.3.6-.2 1v5.8c-5 .8-8.5 5.5-7.7 10.6v.1c.4 2.4 1.7 4.6 3.7 6l-16.9 36.2h11l7.8-16.6c.9-2 3.3-2.9 5.4-1.9.8.4 1.5 1.1 1.9 1.9l8.1 16.6h11.2L72.2 72.9zm-5.7-1.6c-3.2 0-5.7-2.6-5.7-5.8 0-3.2 2.6-5.7 5.8-5.6 1.5 0 2.8.6 3.9 1.6 2.3 2.2 2.3 5.8.1 8.1-1 1-2.5 1.7-4.1 1.7z\"/><path fill=\"#FFF\" d=\"M45.2 22.7h39.4v7.2H45.2v-7.2z\"/><path fill=\"#073042\" d=\"M63.5 59.8c3.1 0 5.7 2.6 5.6 5.8 0 3.1-2.6 5.7-5.8 5.6-3.1 0-5.6-2.6-5.6-5.7 0-1.5.6-2.9 1.7-4s2.6-1.7 4.1-1.7zm2.2-3.3v-6c0-.7-.3-1.3-.9-1.6-.9-.5-2-.2-2.5.7-.2.3-.3.6-.2 1v5.8c-5 .8-8.5 5.5-7.7 10.6v.1c.4 2.4 1.7 4.6 3.7 6l-21.3 45.7c-.8 1.6-.7 3.6.4 5.1 1.6 2.3 4.7 2.9 7 1.3.8-.5 1.4-1.3 1.8-2.1l14.2-30.4c.9-2 3.3-2.9 5.4-1.9.8.4 1.5 1.1 1.9 1.9L82 122.8c1.2 2.5 4.2 3.5 6.7 2.3 2.5-1.2 3.5-4.2 2.3-6.7L69.1 72.9c4-3.2 4.7-9.1 1.5-13.1-1.2-1.6-2.9-2.7-4.9-3.3\"/><path fill=\"#3DDC84\" d=\"M78.8 29.1c-1.5 0-2.7-1.1-2.7-2.6 0-.7.3-1.5.8-2 1.1-1 2.7-1 3.8 0 .5.5.8 1.2.8 1.9-.1 1.5-1.2 2.6-2.7 2.7M49.2 29c-1.5 0-2.7-1.2-2.7-2.6 0-.7.3-1.4.8-1.9.9-1.1 2.6-1.3 3.7-.4h.1c1.1 1 1.2 2.7.2 3.8l-.3.4c-.5.5-1.2.8-1.9.8m30.5-16.2l5.3-9.2c.3-.5.1-1.1-.3-1.5-.5-.2-1-.1-1.3.3L77.8 12C69 8.1 59 8.1 50.3 12l-5.4-9.4c-.2-.3-.6-.6-1-.6s-.8.2-1 .6c-.2.3-.2.8 0 1.1l5.4 9.2C38.9 18 32.8 27.6 31.9 38.2h64.2c-.8-10.7-7-20.2-16.4-25.3\"/><path fill=\"#073042\" d=\"M105.6 58.1h-4.2c-.2.1-.4.3-.4.6v66.5c0 .3.2.5.5.5h4.4c5.1 0 9.2-4.2 9.2-9.2V48.8c0 5.1-4.1 9.2-9.2 9.2h-.3z\"/></svg>","app-cursor":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23\"/></svg>","app-intellij":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"> <defs> <linearGradient id=\"a\" gradientUnits=\"userSpaceOnUse\" x1=\"11.16\" y1=\"59.21\" x2=\"58.94\" y2=\"56.78\" gradientTransform=\"rotate(.104) scale(1.21905)\"> <stop offset=\".09\" stop-color=\"#fc801d\"/> <stop offset=\".23\" stop-color=\"#b07f61\"/> <stop offset=\".41\" stop-color=\"#577db3\"/> <stop offset=\".53\" stop-color=\"#1e7ce6\"/> <stop offset=\".59\" stop-color=\"#087cfa\"/> </linearGradient> <linearGradient id=\"b\" gradientUnits=\"userSpaceOnUse\" x1=\"89.05\" y1=\"54.12\" x2=\"73.12\" y2=\"6.52\" gradientTransform=\"rotate(.104) scale(1.21905)\"> <stop offset=\"0\" stop-color=\"#fe2857\"/> <stop offset=\".08\" stop-color=\"#cb3979\"/> <stop offset=\".16\" stop-color=\"#9e4997\"/> <stop offset=\".25\" stop-color=\"#7557b2\"/> <stop offset=\".34\" stop-color=\"#5362c8\"/> <stop offset=\".44\" stop-color=\"#386cda\"/> <stop offset=\".54\" stop-color=\"#2373e8\"/> <stop offset=\".66\" stop-color=\"#1478f2\"/> <stop offset=\".79\" stop-color=\"#0b7bf8\"/> <stop offset=\"1\" stop-color=\"#087cfa\"/> </linearGradient> <linearGradient id=\"c\" gradientUnits=\"userSpaceOnUse\" x1=\"18.72\" y1=\"26.61\" x2=\"78.8\" y2=\"125.99\" gradientTransform=\"rotate(.104) scale(1.21905)\"> <stop offset=\"0\" stop-color=\"#fe2857\"/> <stop offset=\".08\" stop-color=\"#fe295f\"/> <stop offset=\".21\" stop-color=\"#ff2d76\"/> <stop offset=\".3\" stop-color=\"#ff318c\"/> <stop offset=\".38\" stop-color=\"#ea3896\"/> <stop offset=\".55\" stop-color=\"#b248ae\"/> <stop offset=\".79\" stop-color=\"#5a63d6\"/> <stop offset=\"1\" stop-color=\"#087cfa\"/> </linearGradient> </defs> <path fill=\"url(#a)\" d=\"M23.492 88.027 6.277 74.434 16.41 55.676l15.223 5.094Zm0 0\"/> <path fill=\"#087cfa\" d=\"m121.988 36.68-2.105 67.78L74.8 122.517l-24.55-15.849Zm0 0\"/> <path fill=\"url(#b)\" d=\"M121.988 36.68 99.68 58.44 71.035 23.297l14.14-15.899Zm0 0\"/> <path fill=\"url(#c)\" d=\"m50.25 106.668-35.852 12.957 7.508-26.293 9.727-32.562L4.96 51.848 21.906 5.484l38.301 4.524L99.68 58.44Zm0 0\"/> <path fill=\"#000\" d=\"M27.43 27.43h73.14v73.14H27.43Zm0 0\"/> <path fill=\"#fff\" d=\"M36.547 86.746h27.43v4.574h-27.43Zm13.691-45.152v-4.996h-13.64v4.996h3.824v17.261h-3.824v5h13.64v-5h-3.816V41.594Zm13.078 22.648a10.802 10.802 0 0 1-5.351-1.219 12.299 12.299 0 0 1-3.559-2.875l3.766-4.207c.687.778 1.484 1.45 2.367 2a4.849 4.849 0 0 0 2.621.73 3.46 3.46 0 0 0 2.668-1.058 5.07 5.07 0 0 0 .977-3.449V36.57h6.093v17.86a12.384 12.384 0 0 1-.668 4.254 7.919 7.919 0 0 1-4.964 4.879 12.097 12.097 0 0 1-4.036.632\"/> </svg>","app-vscode":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><mask id=\"a\" width=\"128\" height=\"128\" x=\"0\" y=\"0\" maskUnits=\"userSpaceOnUse\" style=\"mask-type:alpha\"><path fill=\"#fff\" fill-rule=\"evenodd\" d=\"M90.767 127.126a7.968 7.968 0 0 0 6.35-.244l26.353-12.681a8 8 0 0 0 4.53-7.209V21.009a8 8 0 0 0-4.53-7.21L97.117 1.12a7.97 7.97 0 0 0-9.093 1.548l-50.45 46.026L15.6 32.013a5.328 5.328 0 0 0-6.807.302l-7.048 6.411a5.335 5.335 0 0 0-.006 7.888L20.796 64 1.74 81.387a5.336 5.336 0 0 0 .006 7.887l7.048 6.411a5.327 5.327 0 0 0 6.807.303l21.974-16.68 50.45 46.025a7.96 7.96 0 0 0 2.743 1.793Zm5.252-92.183L57.74 64l38.28 29.058V34.943Z\" clip-rule=\"evenodd\"/></mask><g mask=\"url(#a)\"><path fill=\"#0065A9\" d=\"M123.471 13.82 97.097 1.12A7.973 7.973 0 0 0 88 2.668L1.662 81.387a5.333 5.333 0 0 0 .006 7.887l7.052 6.411a5.333 5.333 0 0 0 6.811.303l103.971-78.875c3.488-2.646 8.498-.158 8.498 4.22v-.306a8.001 8.001 0 0 0-4.529-7.208Z\"/><g filter=\"url(#b)\"><path fill=\"#007ACC\" d=\"m123.471 114.181-26.374 12.698A7.973 7.973 0 0 1 88 125.333L1.662 46.613a5.333 5.333 0 0 1 .006-7.887l7.052-6.411a5.333 5.333 0 0 1 6.811-.303l103.971 78.874c3.488 2.647 8.498.159 8.498-4.219v.306a8.001 8.001 0 0 1-4.529 7.208Z\"/></g><g filter=\"url(#c)\"><path fill=\"#1F9CF0\" d=\"M97.098 126.882A7.977 7.977 0 0 1 88 125.333c2.952 2.952 8 .861 8-3.314V5.98c0-4.175-5.048-6.266-8-3.313a7.977 7.977 0 0 1 9.098-1.549L123.467 13.8A8 8 0 0 1 128 21.01v85.982a8 8 0 0 1-4.533 7.21l-26.369 12.681Z\"/></g><path fill=\"url(#d)\" fill-rule=\"evenodd\" d=\"M90.69 127.126a7.968 7.968 0 0 0 6.349-.244l26.353-12.681a8 8 0 0 0 4.53-7.21V21.009a8 8 0 0 0-4.53-7.21L97.039 1.12a7.97 7.97 0 0 0-9.093 1.548l-50.45 46.026-21.974-16.68a5.328 5.328 0 0 0-6.807.302l-7.048 6.411a5.336 5.336 0 0 0-.006 7.888L20.718 64 1.662 81.386a5.335 5.335 0 0 0 .006 7.888l7.048 6.411a5.328 5.328 0 0 0 6.807.303l21.975-16.681 50.45 46.026a7.959 7.959 0 0 0 2.742 1.793Zm5.252-92.184L57.662 64l38.28 29.057V34.943Z\" clip-rule=\"evenodd\" opacity=\"0.25\" style=\"mix-blend-mode:overlay\"/></g><defs><filter id=\"b\" width=\"144.744\" height=\"113.408\" x=\"-8.41115\" y=\"22.5944\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feColorMatrix in=\"SourceAlpha\" result=\"hardAlpha\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0\"/><feOffset/><feGaussianBlur stdDeviation=\"4.16667\"/><feColorMatrix values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0\"/><feBlend in2=\"BackgroundImageFix\" mode=\"overlay\" result=\"effect1_dropShadow_1_36\"/><feBlend in=\"SourceGraphic\" in2=\"effect1_dropShadow_1_36\" result=\"shape\"/></filter><filter id=\"c\" width=\"56.6667\" height=\"144.007\" x=\"79.6667\" y=\"-8.0035\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feColorMatrix in=\"SourceAlpha\" result=\"hardAlpha\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0\"/><feOffset/><feGaussianBlur stdDeviation=\"4.16667\"/><feColorMatrix values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0\"/><feBlend in2=\"BackgroundImageFix\" mode=\"overlay\" result=\"effect1_dropShadow_1_36\"/><feBlend in=\"SourceGraphic\" in2=\"effect1_dropShadow_1_36\" result=\"shape\"/></filter><linearGradient id=\"d\" x1=\"63.9222\" x2=\"63.9222\" y1=\"0.329902\" y2=\"127.67\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></linearGradient></defs></svg>","app-xcode":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><linearGradient id=\"xcode-original-a\" gradientUnits=\"userSpaceOnUse\" x1=\"63.947\" y1=\"114.165\" x2=\"63.947\" y2=\"13.784\"><stop offset=\"0\" stop-color=\"#1578e4\"/><stop offset=\"1\" stop-color=\"#00c3f2\"/></linearGradient><path d=\"M35.7 13.8h56.5c12.1 0 21.9 9.8 21.9 21.9v56.5c0 12.1-9.8 21.9-21.9 21.9H35.7c-12.1 0-21.9-9.8-21.9-21.9V35.7c0-12.1 9.8-21.9 21.9-21.9z\" fill=\"url(#xcode-original-a)\"/><path fill=\"#FFF\" d=\"M90.5 19.2H37.4c-10.1 0-18.3 8.2-18.3 18.3v53.1c0 10.1 8.2 18.3 18.3 18.3h53.1c10.1 0 18.3-8.2 18.3-18.3V37.4c0-10.1-8.2-18.2-18.3-18.2zm16.8 71.6c0 9.2-7.4 16.6-16.6 16.6H37.2c-9.1 0-16.6-7.4-16.6-16.6V37.2c0-9.2 7.4-16.6 16.6-16.6h53.6c9.1 0 16.6 7.4 16.6 16.6v53.6z\"/><path d=\"M64.1 22.8c-22.6 0-41 18.4-41 41s18.4 41 41 41c22.7 0 41-18.4 41-41s-18.4-41-41-41zm0 81.4c-22.3 0-40.4-18.1-40.4-40.4s18.1-40.4 40.4-40.4c22.3 0 40.4 18.1 40.4 40.4s-18.1 40.4-40.4 40.4z\" fill=\"#69c5f3\"/><path d=\"M64.1 31.2c-18.1 0-32.7 14.6-32.7 32.7S46 96.5 64.1 96.5s32.7-14.6 32.7-32.7-14.7-32.6-32.7-32.6zm0 64.6c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.4 32-32 32z\" fill=\"#68c5f4\"/><path fill=\"#FFF\" d=\"M32.8 71.3h62.4c2.6 0 4.6 2.1 4.6 4.6 0 2.6-2.1 4.6-4.6 4.6H32.8c-2.6 0-4.6-2.1-4.6-4.6-.1-2.5 2-4.6 4.6-4.6z\"/><path d=\"M32.6 72.2h62.6c2 0 3.7 1.6 3.7 3.7v.1c0 2-1.6 3.7-3.7 3.7H32.6c-2 0-3.7-1.6-3.7-3.7v-.2c.1-2 1.7-3.6 3.7-3.6z\" fill=\"#0a93e9\"/><path d=\"M31.1 79.3h65.7l.5-.3H30.6l.5.3z\" fill=\"#1694ea\"/><path d=\"M29.6 78.1h68.6l.2-.3h-69l.2.3z\" fill=\"#319dec\"/><path d=\"M29 76.2h69.9v-.4H29v.4z\" fill=\"#65b1ee\"/><path d=\"M29.7 73.7h68.6l.1.2.1.2h-69l.1-.2.1-.2z\" fill=\"#8ec6f3\"/><path d=\"M31.2 72.5h65.6l.3.1.3.2H30.6l.3-.2.3-.1z\" fill=\"#95caf3\"/><linearGradient id=\"xcode-original-b\" gradientUnits=\"userSpaceOnUse\" x1=\"94.037\" y1=\"79.666\" x2=\"94.037\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M93.4 72.2h-.5s1.7 1.2 1.7 3.9c0 2.5-1.7 3.6-1.7 3.6h.5s1.7-.8 1.7-3.6c0-3-1.7-3.9-1.7-3.9z\" fill=\"url(#xcode-original-b)\"/><linearGradient id=\"xcode-original-c\" gradientUnits=\"userSpaceOnUse\" x1=\"89.042\" y1=\"79.666\" x2=\"89.042\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M88.6 72.2h-.5s1.5 1.4 1.5 3.9c0 2.2-1.5 3.6-1.5 3.6h.5s1.5-1.1 1.5-3.6c-.1-2.7-1.5-3.9-1.5-3.9z\" fill=\"url(#xcode-original-c)\"/><linearGradient id=\"xcode-original-d\" gradientUnits=\"userSpaceOnUse\" x1=\"63.947\" y1=\"79.666\" x2=\"63.947\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M63.7 72.2h.5v7.5h-.5v-7.5z\" fill=\"url(#xcode-original-d)\"/><linearGradient id=\"xcode-original-e\" gradientUnits=\"userSpaceOnUse\" x1=\"58.952\" y1=\"79.666\" x2=\"58.952\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M58.8 72.2h.5s-.2 1.9-.2 3.9c0 1.8.2 3.6.2 3.6h-.5s-.2-1.8-.2-3.6c0-2 .2-3.9.2-3.9z\" fill=\"url(#xcode-original-e)\"/><linearGradient id=\"xcode-original-f\" gradientUnits=\"userSpaceOnUse\" x1=\"53.958\" y1=\"79.666\" x2=\"53.958\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M54 72.2h.5s-.5 1.9-.5 3.9c0 1.8.5 3.6.5 3.6H54s-.5-1.8-.5-3.6c0-2 .5-3.9.5-3.9z\" fill=\"url(#xcode-original-f)\"/><linearGradient id=\"xcode-original-g\" gradientUnits=\"userSpaceOnUse\" x1=\"48.963\" y1=\"79.666\" x2=\"48.963\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M49.1 72.2h.5s-.7 1.9-.7 3.9c0 1.8.7 3.6.7 3.6h-.5s-.7-1.8-.7-3.6c0-2 .7-3.9.7-3.9z\" fill=\"url(#xcode-original-g)\"/><linearGradient id=\"xcode-original-h\" gradientUnits=\"userSpaceOnUse\" x1=\"43.968\" y1=\"79.666\" x2=\"43.968\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M44.2 72.2h.5s-1 1.6-1 3.9c0 2 1 3.6 1 3.6h-.5s-1-1.6-1-3.6c0-2.3 1-3.9 1-3.9z\" fill=\"url(#xcode-original-h)\"/><linearGradient id=\"xcode-original-i\" gradientUnits=\"userSpaceOnUse\" x1=\"38.852\" y1=\"79.666\" x2=\"38.852\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M39.3 72.2h.5s-1.5 1.4-1.5 3.9c0 2.2 1.5 3.6 1.5 3.6h-.5s-1.5-1.1-1.5-3.6c.1-2.7 1.5-3.9 1.5-3.9z\" fill=\"url(#xcode-original-i)\"/><linearGradient id=\"xcode-original-j\" gradientUnits=\"userSpaceOnUse\" x1=\"33.857\" y1=\"79.666\" x2=\"33.857\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M34.5 72.2h.5s-1.7 1.2-1.7 3.9c0 2.5 1.7 3.6 1.7 3.6h-.5s-1.7-.8-1.7-3.6c0-3 1.7-3.9 1.7-3.9z\" fill=\"url(#xcode-original-j)\"/><path fill=\"#FFF\" d=\"M62 34.1l31.2 54c1.3 2.2.5 5-1.7 6.3-2.2 1.3-5 .5-6.3-1.7L54 38.7c-1.3-2.2-.5-5 1.7-6.3 2.2-1.3 5-.5 6.3 1.7z\"/><linearGradient id=\"xcode-original-k\" gradientUnits=\"userSpaceOnUse\" x1=\"73.58\" y1=\"94.25\" x2=\"73.58\" y2=\"32.642\"><stop offset=\"0\" stop-color=\"#1285e7\"/><stop offset=\"1\" stop-color=\"#00b5ef\"/></linearGradient><path d=\"M61.2 34.5l31.3 54.2c1 1.7.4 4-1.3 5l-.2.1c-1.7 1-4 .4-5-1.3L54.7 38.2c-1-1.7-.4-4 1.3-5l.1-.1c1.8-1 4.1-.4 5.1 1.4z\" fill=\"url(#xcode-original-k)\"/><linearGradient id=\"xcode-original-l\" gradientUnits=\"userSpaceOnUse\" x1=\"87.464\" y1=\"93.978\" x2=\"54.081\" y2=\"36.156\"><stop offset=\"0\" stop-color=\"#2b90e7\"/><stop offset=\"1\" stop-color=\"#00b6ef\"/></linearGradient><path d=\"M54.2 36.7L87 93.6l.2.1.2.1.2.1-33.4-57.8v.6z\" fill=\"url(#xcode-original-l)\"/><linearGradient id=\"xcode-original-m\" gradientUnits=\"userSpaceOnUse\" x1=\"89.073\" y1=\"94.327\" x2=\"54.583\" y2=\"34.589\"><stop offset=\"0\" stop-color=\"#3795ea\"/><stop offset=\"1\" stop-color=\"#49c4f2\"/></linearGradient><path d=\"M54.5 34.8l34.3 59.4h.4L54.7 34.5l-.1.2-.1.1z\" fill=\"url(#xcode-original-m)\"/><linearGradient id=\"xcode-original-n\" gradientUnits=\"userSpaceOnUse\" x1=\"91.026\" y1=\"93.735\" x2=\"56.072\" y2=\"33.193\"><stop offset=\"0\" stop-color=\"#3696ea\"/><stop offset=\"1\" stop-color=\"#90d9f6\"/></linearGradient><path d=\"M55.9 33.3l35 60.5.3-.2-35-60.5-.3.2z\" fill=\"url(#xcode-original-n)\"/><linearGradient id=\"xcode-original-o\" gradientUnits=\"userSpaceOnUse\" x1=\"92.582\" y1=\"92.332\" x2=\"58.065\" y2=\"32.547\"><stop offset=\"0\" stop-color=\"#3097ea\"/><stop offset=\"1\" stop-color=\"#b5e5f9\"/></linearGradient><path d=\"M58.4 32.7L92.6 92l-.1.2-.1.2-34.5-59.8h.2l.3.1z\" fill=\"url(#xcode-original-o)\"/><linearGradient id=\"xcode-original-p\" gradientUnits=\"userSpaceOnUse\" x1=\"93.083\" y1=\"90.686\" x2=\"59.741\" y2=\"32.936\"><stop offset=\"0\" stop-color=\"#3a98ea\"/><stop offset=\"1\" stop-color=\"#bce7fa\"/></linearGradient><path d=\"M60.2 33.3L93 90.1v.6L59.6 33l.2.1.2.1.2.1z\" fill=\"url(#xcode-original-p)\"/><path fill=\"#3c98ea\" d=\"M91.5 86.9l-.2-.4s-.2 2-2.4 3.4c-2.1 1.3-4 .4-4 .4l.2.4s1.6 1.1 4-.4c2.4-1.4 2.4-3.4 2.4-3.4zM89 82.7l-.2-.4s-.5 2-2.6 3.2c-1.9 1.2-3.8.6-3.8.6l.2.4s1.7.7 3.9-.6c2.2-1.3 2.5-3.2 2.5-3.2z\"/><path d=\"M86.6 78.5l-.2-.4s-.9 1.7-2.8 2.8c-1.7 1-3.6 1-3.6 1l.2.4s1.8 0 3.6-1c1.9-1.1 2.8-2.8 2.8-2.8z\" fill=\"#4ca4ed\"/><path d=\"M84.2 74.3l-.2-.4s-1.3 1.7-3 2.6c-1.6.9-3.5 1.2-3.5 1.2l.2.4s1.9-.3 3.5-1.2c1.6-.9 3-2.6 3-2.6z\" fill=\"#4da7ee\"/><linearGradient id=\"xcode-original-q\" gradientUnits=\"userSpaceOnUse\" x1=\"67.981\" y1=\"61.226\" x2=\"74.457\" y2=\"57.487\"><stop offset=\"0\" stop-color=\"#00a4ec\"/><stop offset=\"1\" stop-color=\"#b9dff6\"/></linearGradient><path d=\"M74.3 57.3l.2.4s-1.7.8-3.4 1.7c-1.6.9-3 2.1-3 2.1l-.2-.4s1.5-1.2 3-2.1c1.7-.9 3.4-1.7 3.4-1.7z\" fill=\"url(#xcode-original-q)\"/><linearGradient id=\"xcode-original-r\" gradientUnits=\"userSpaceOnUse\" x1=\"65.487\" y1=\"56.906\" x2=\"71.962\" y2=\"53.167\"><stop offset=\"0\" stop-color=\"#00a4ec\"/><stop offset=\"1\" stop-color=\"#b9dff6\"/></linearGradient><path d=\"M71.9 53.1l.2.4s-1.9.6-3.5 1.6c-1.6.9-2.9 2.3-2.9 2.3l-.2-.4s1.3-1.4 2.9-2.3c1.6-1.1 3.5-1.6 3.5-1.6z\" fill=\"url(#xcode-original-r)\"/><path d=\"M67.4 49.8c1.3-.4 2.3-.6 2.3-.6l-.2-.4s-.9.1-1.9.5c-.6.2-.7.7-.2.5z\" fill=\"#9dd4f7\"/><linearGradient id=\"xcode-original-s\" gradientUnits=\"userSpaceOnUse\" x1=\"57.93\" y1=\"43.819\" x2=\"64.364\" y2=\"40.105\"><stop offset=\"0\" stop-color=\"#00b4ef\"/><stop offset=\"1\" stop-color=\"#c3e9fa\"/></linearGradient><path d=\"M64.6 40.5l.2.4s-1.9-.5-4.1.7c-1.9 1.2-2.3 3.1-2.3 3.1l-.2-.4s.2-1.7 2.3-3c2.2-1.4 4.1-.8 4.1-.8z\" fill=\"url(#xcode-original-s)\"/><linearGradient id=\"xcode-original-t\" gradientUnits=\"userSpaceOnUse\" x1=\"55.424\" y1=\"39.477\" x2=\"61.9\" y2=\"35.738\"><stop offset=\"0\" stop-color=\"#00b4ef\"/><stop offset=\"1\" stop-color=\"#c3e9fa\"/></linearGradient><path d=\"M62.2 36.2l.3.4s-2-.8-4.3.5C56 38.5 56 40.4 56 40.4l-.3-.4s-.2-1.7 2.2-3.2c2.5-1.5 4.3-.6 4.3-.6z\" fill=\"url(#xcode-original-t)\"/><path fill=\"#FFF\" d=\"M55.5 71.3c8.7-15 18.7-32.4 18.7-32.4 1.3-2.2.5-5-1.7-6.3-2.2-1.3-5-.5-6.3 1.7 0 0-12.2 21.2-21.4 37h10.7zm-5.4 9.2C45.9 87.7 43 92.9 43 92.9c-1.3 2.2-4.1 3-6.3 1.7s-3-4.1-1.7-6.3c0 0 1.7-3.1 4.4-7.7 3.4-.1 9.6-.1 10.7-.1z\"/><linearGradient id=\"xcode-original-u\" gradientUnits=\"userSpaceOnUse\" x1=\"54.566\" y1=\"94.401\" x2=\"54.566\" y2=\"32.794\"><stop offset=\"0\" stop-color=\"#1285e7\"/><stop offset=\"1\" stop-color=\"#00b5ef\"/></linearGradient><path d=\"M54.4 71.3c8.8-15.2 19-32.9 19-32.9 1-1.7.4-4-1.3-5l-.1-.1c-1.7-1-4-.4-5 1.3 0 0-12 20.8-21.2 36.7h8.6zm-5.3 9.2c-4 7-6.9 12-6.9 12-1 1.7-3.2 2.3-5 1.3H37c-1.7-1-2.3-3.2-1.3-5 0 0 1.9-3.3 4.8-8.3h8.6z\" fill=\"url(#xcode-original-u)\"/><linearGradient id=\"xcode-original-v\" gradientUnits=\"userSpaceOnUse\" x1=\"40.681\" y1=\"94.131\" x2=\"74.064\" y2=\"36.311\"><stop offset=\"0\" stop-color=\"#3194e9\"/><stop offset=\"1\" stop-color=\"#71cff4\"/></linearGradient><path d=\"M54.1 71.3L74 36.9v-.6s-11 19.1-20.2 35h.3zm-5.4 9.2l-7.6 13.2-.3.2-.3.1s3.4-5.9 7.8-13.5h.4z\" fill=\"url(#xcode-original-v)\"/><linearGradient id=\"xcode-original-w\" gradientUnits=\"userSpaceOnUse\" x1=\"39.063\" y1=\"94.482\" x2=\"73.557\" y2=\"34.736\"><stop offset=\"0\" stop-color=\"#5aa6ec\"/><stop offset=\"1\" stop-color=\"#a2def8\"/></linearGradient><path d=\"M52.6 71.3l21-36.3-.1-.2-.1-.2S61.9 54.5 52.3 71.2l.3.1zm-5.3 9.2l-8 13.8h-.4s3.4-5.9 8-13.9c.2.1.4.1.4.1z\" fill=\"url(#xcode-original-w)\"/><linearGradient id=\"xcode-original-x\" gradientUnits=\"userSpaceOnUse\" x1=\"37.118\" y1=\"93.885\" x2=\"72.072\" y2=\"33.343\"><stop offset=\"0\" stop-color=\"#66abee\"/><stop offset=\"1\" stop-color=\"#bee8fa\"/></linearGradient><path d=\"M50.4 71.3c9.9-17.1 21.8-37.8 21.8-37.8l-.3-.2-22 38h.5zM45 80.6C40.6 88.3 37.3 94 37.3 94l-.3-.2s3.2-5.6 7.6-13.2c.2-.1.1-.1.4 0z\" fill=\"url(#xcode-original-x)\"/><linearGradient id=\"xcode-original-y\" gradientUnits=\"userSpaceOnUse\" x1=\"35.568\" y1=\"92.482\" x2=\"70.085\" y2=\"32.697\"><stop offset=\"0\" stop-color=\"#7bb6f0\"/><stop offset=\"1\" stop-color=\"#b1e3f9\"/></linearGradient><path d=\"M48 71.3c9.9-17.1 22.2-38.5 22.2-38.5h-.4S57.5 54.1 47.6 71.3h.4zm-5.8 9.2c-4 6.9-6.7 11.6-6.7 11.6l.1.2.1.2s2.9-5 7-12h-.5z\" fill=\"url(#xcode-original-y)\"/><linearGradient id=\"xcode-original-z\" gradientUnits=\"userSpaceOnUse\" x1=\"35.056\" y1=\"90.872\" x2=\"68.415\" y2=\"33.092\"><stop offset=\"0\" stop-color=\"#5aa6ec\"/><stop offset=\"1\" stop-color=\"#afe3f9\"/></linearGradient><path d=\"M46.5 71.3l22-38.1-.2.1-.2.1-.1.1S55.8 54.6 46.2 71.3h.3zm-5.3 9.2c-3.5 6.1-6 10.4-6 10.4v-.8s2.2-3.8 5.6-9.7c.2.1.2.1.4.1z\" fill=\"url(#xcode-original-z)\"/><linearGradient id=\"xcode-original-A\" gradientUnits=\"userSpaceOnUse\" x1=\"66.362\" y1=\"35.689\" x2=\"72.838\" y2=\"39.428\"><stop offset=\"0\" stop-color=\"#c1e7fa\"/><stop offset=\"1\" stop-color=\"#89d4f5\"/></linearGradient><path d=\"M66 36.2l-.2.4s1.8-.9 4.2.4c2.2 1.2 2.3 3.3 2.3 3.3l.2-.4s.2-1.9-2.3-3.3-4.2-.4-4.2-.4z\" fill=\"url(#xcode-original-A)\"/><linearGradient id=\"xcode-original-B\" gradientUnits=\"userSpaceOnUse\" x1=\"63.856\" y1=\"40.03\" x2=\"70.332\" y2=\"43.768\"><stop offset=\"0\" stop-color=\"#c1e7fa\"/><stop offset=\"1\" stop-color=\"#89d4f5\"/></linearGradient><path d=\"M63.6 40.5l-.2.4s2-.6 4.1.6c2 1.1 2.4 3 2.4 3l.2-.4s-.2-1.8-2.4-3c-2.3-1.3-4.1-.6-4.1-.6z\" fill=\"url(#xcode-original-B)\"/><linearGradient id=\"xcode-original-C\" gradientUnits=\"userSpaceOnUse\" x1=\"61.273\" y1=\"44.505\" x2=\"67.748\" y2=\"48.243\"><stop offset=\"0\" stop-color=\"#c1e7fa\"/><stop offset=\"1\" stop-color=\"#89d4f5\"/></linearGradient><path d=\"M61.1 44.7l-.2.4s1.8-.1 3.8 1.1c1.8 1 2.7 2.6 2.7 2.6l.2-.4s-.9-1.6-2.7-2.6c-1.9-1.1-3.8-1.1-3.8-1.1z\" fill=\"url(#xcode-original-C)\"/><linearGradient id=\"xcode-original-D\" gradientUnits=\"userSpaceOnUse\" x1=\"58.761\" y1=\"48.855\" x2=\"65.236\" y2=\"52.594\"><stop offset=\"0\" stop-color=\"#b0dff8\"/><stop offset=\"1\" stop-color=\"#52bdf2\"/></linearGradient><path d=\"M58.7 49l-.2.4s2 .3 3.7 1.3c1.6.9 2.8 2.4 2.8 2.4l.2-.4s-1.2-1.5-2.8-2.4c-1.7-1-3.7-1.3-3.7-1.3z\" fill=\"url(#xcode-original-D)\"/><linearGradient id=\"xcode-original-E\" gradientUnits=\"userSpaceOnUse\" x1=\"56.25\" y1=\"53.204\" x2=\"62.727\" y2=\"56.943\"><stop offset=\"0\" stop-color=\"#b4def8\"/><stop offset=\"1\" stop-color=\"#4eb5f0\"/></linearGradient><path d=\"M56.2 53.2l-.2.4s1.9.5 3.6 1.5c1.6.9 2.9 2.2 2.9 2.2l.2-.4s-1.3-1.3-2.9-2.2c-1.6-.9-3.6-1.5-3.6-1.5z\" fill=\"url(#xcode-original-E)\"/><linearGradient id=\"xcode-original-F\" gradientUnits=\"userSpaceOnUse\" x1=\"53.74\" y1=\"57.553\" x2=\"60.215\" y2=\"61.291\"><stop offset=\"0\" stop-color=\"#b4def8\"/><stop offset=\"1\" stop-color=\"#4eb5f0\"/></linearGradient><path d=\"M53.8 57.4l-.3.4s1.8.7 3.5 1.7c1.6.9 3 2 3 2l.2-.4s-1.4-1.1-3-2c-1.6-.9-3.4-1.7-3.4-1.7z\" fill=\"url(#xcode-original-F)\"/><linearGradient id=\"xcode-original-G\" gradientUnits=\"userSpaceOnUse\" x1=\"51.239\" y1=\"61.886\" x2=\"57.713\" y2=\"65.624\"><stop offset=\"0\" stop-color=\"#b5ddf8\"/><stop offset=\"1\" stop-color=\"#46aeee\"/></linearGradient><path d=\"M51.1 62.1l.2-.4 6.5 3.7-.2.4-6.5-3.7z\" fill=\"url(#xcode-original-G)\"/><linearGradient id=\"xcode-original-H\" gradientUnits=\"userSpaceOnUse\" x1=\"48.735\" y1=\"66.22\" x2=\"55.211\" y2=\"69.959\"><stop offset=\"0\" stop-color=\"#96cef4\"/><stop offset=\"1\" stop-color=\"#46aaee\"/></linearGradient><path d=\"M48.7 66.4l.2-.4s1.6 1.2 3.3 2.1c1.6.9 3.2 1.6 3.2 1.6l-.2.3s-1.7-.7-3.3-1.6c-1.7-.9-3.2-2-3.2-2z\" fill=\"url(#xcode-original-H)\"/><path d=\"M47.1 71.3c-.5-.4-.8-.7-.8-.7l.2-.4s.6.5 1.4 1.1h-.8z\" fill=\"#73b9f1\"/><linearGradient id=\"xcode-original-I\" gradientUnits=\"userSpaceOnUse\" x1=\"42.719\" y1=\"80.135\" x2=\"47.681\" y2=\"83\"><stop offset=\"0\" stop-color=\"#8fc1f2\"/><stop offset=\"1\" stop-color=\"#3193ea\"/></linearGradient><path d=\"M43.2 80.5c.4.3.8.6 1.3.9 1.8 1 3.6.9 3.6.9l-.2.4s-1.8.1-3.6-.9c-.7-.4-1.3-.9-1.7-1.3h.6z\" fill=\"url(#xcode-original-I)\"/><linearGradient id=\"xcode-original-J\" gradientUnits=\"userSpaceOnUse\" x1=\"38.634\" y1=\"83.717\" x2=\"45.11\" y2=\"87.456\"><stop offset=\"0\" stop-color=\"#8fc1f2\"/><stop offset=\"1\" stop-color=\"#3193ea\"/></linearGradient><path d=\"M38.9 83.3l.2-.4s.5 2 2.7 3.2c2 1.1 3.8.5 3.8.5l-.2.4s-1.6.7-3.8-.5c-2.3-1.3-2.7-3.2-2.7-3.2z\" fill=\"url(#xcode-original-J)\"/><linearGradient id=\"xcode-original-K\" gradientUnits=\"userSpaceOnUse\" x1=\"36.124\" y1=\"88.063\" x2=\"42.599\" y2=\"91.802\"><stop offset=\"0\" stop-color=\"#8fc1f2\"/><stop offset=\"1\" stop-color=\"#3193ea\"/></linearGradient><path d=\"M36.4 87.6l.2-.4s.2 2.1 2.6 3.4c2.2 1.2 3.9.3 3.9.3l-.3.4s-1.5 1.1-3.9-.3c-2.5-1.4-2.5-3.4-2.5-3.4z\" fill=\"url(#xcode-original-K)\"/><linearGradient id=\"xcode-original-L\" gradientUnits=\"userSpaceOnUse\" x1=\"76.722\" y1=\"64.933\" x2=\"89.179\" y2=\"71.008\"><stop offset=\".001\"/><stop offset=\"1\" stop-opacity=\"0\"/></linearGradient><path d=\"M68.8 114.2l42.8-89.9-10.8-5.1-44.6 93.5s1.4.7 3.2 1.5h9.4z\" fill=\"url(#xcode-original-L)\"/><radialGradient id=\"xcode-original-M\" cx=\"95.237\" cy=\"25.132\" r=\"16.181\" fx=\"79.585\" fy=\"25.974\" gradientTransform=\"matrix(-.4494 .8933 -1.5457 -.7777 176.886 -40.4)\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\"/><stop offset=\"1\" stop-opacity=\"0\"/></radialGradient><path d=\"M94.1 13.8l20 9.5V52C107.2 48.7 61 26.7 61 26.7s3.2-6.7 6.2-12.9h26.9z\" fill=\"url(#xcode-original-M)\"/><radialGradient id=\"xcode-original-N\" cx=\"51.211\" cy=\"114.953\" r=\"7.901\" fx=\"51.196\" fy=\"117.292\" gradientTransform=\"matrix(.8979 .4402 -.2506 .5111 34.032 33.662)\" gradientUnits=\"userSpaceOnUse\"><stop offset=\".417\" stop-color=\"#0c0c12\"/><stop offset=\"1\" stop-color=\"#3d4651\"/></radialGradient><path d=\"M44.5 110.2c-.3.6-.8 1.3-.7 2.4.1 4.1 6.8 7.9 10.7 7.9 2.7 0 3.6-1.1 4.6-3.1s-13.5-9.6-14.6-7.2z\" fill=\"url(#xcode-original-N)\"/><linearGradient id=\"xcode-original-O\" gradientUnits=\"userSpaceOnUse\" x1=\"84.758\" y1=\"39.174\" x2=\"94.522\" y2=\"44.149\"><stop offset=\"0\" stop-color=\"#344351\"/><stop offset=\".1\" stop-color=\"#9697a0\"/><stop offset=\".181\" stop-color=\"#8b8c95\"/><stop offset=\".351\" stop-color=\"#787a83\"/><stop offset=\".47\" stop-color=\"#71747d\"/><stop offset=\".591\" stop-color=\"#777982\"/><stop offset=\".749\" stop-color=\"#87898f\"/><stop offset=\".8\" stop-color=\"#8e8f94\"/><stop offset=\".849\" stop-color=\"#3d3b42\"/><stop offset=\".9\" stop-color=\"#606e84\"/></linearGradient><path d=\"M90.6 25.1s10.3 2.5 11.1 3.2-1.3 4.7-1.7 5.3c-3.3 4-13.6 26.1-13.6 26.1l-9.5-5.4s8.5-15.8 11.5-21.4c1.9-3.8 2.2-7.8 2.2-7.8z\" fill=\"url(#xcode-original-O)\"/><linearGradient id=\"xcode-original-P\" gradientUnits=\"userSpaceOnUse\" x1=\"117.884\" y1=\"29.257\" x2=\"106.863\" y2=\"14.364\"><stop offset=\".27\" stop-color=\"#262b33\"/><stop offset=\".45\" stop-color=\"#74747e\"/><stop offset=\".54\" stop-color=\"#b0b0bc\"/><stop offset=\".73\" stop-color=\"#74747e\"/></linearGradient><path d=\"M114.4 19.9c1.8 1.3 4.2 1 6.1.7 1.3-.2-.7 1.7-2.9 6.1s-2.1 4.7-2.4 4.4c-.3-.3-10.2-5.9-9.9-6.4.4-.5 2-11.4 2.8-11.1 2.9.7 3.4 4.2 6.3 6.3z\" fill=\"url(#xcode-original-P)\"/><linearGradient id=\"xcode-original-Q\" gradientUnits=\"userSpaceOnUse\" x1=\"98.542\" y1=\"30.424\" x2=\"114.815\" y2=\"28.322\"><stop offset=\".14\" stop-color=\"#606e84\"/><stop offset=\".4\" stop-color=\"#9899a5\"/><stop offset=\".73\" stop-color=\"#475768\"/><stop offset=\".92\" stop-color=\"#262b33\"/></linearGradient><path d=\"M99 32.2c.7-1.1 3.9-7.9 9-7.9 2.3 0 6.7 5.8 7.1 6.6.3.7-.7 3.5-1.2 2.2-.6-1.5-3.1-4.7-5.8-4.7s-6.4 3.1-7.3 4.2c-.9 1-2.5.7-1.8-.4z\" fill=\"url(#xcode-original-Q)\"/><linearGradient id=\"xcode-original-R\" gradientUnits=\"userSpaceOnUse\" x1=\"106.128\" y1=\"31.808\" x2=\"104.549\" y2=\"22.854\"><stop offset=\"0\" stop-color=\"#101215\" stop-opacity=\".1\"/><stop offset=\".46\" stop-color=\"#101215\" stop-opacity=\".7\"/><stop offset=\".7\" stop-color=\"#474951\"/><stop offset=\".91\" stop-color=\"#7b7d88\"/></linearGradient><path d=\"M98.8 31.8c.5-.8 2.8-4.3 3.9-5.4s3.9-4 6.3-4.4c2.4-.4 4.9 4.5 4.1 5.5-.6.7-1.6-.1-2.8-1.1-1.2-.9-2-2.7-5.8.2-1.3 1-2.6 1.8-5.6 6.1-.8 1.1-.6-.1-.1-.9z\" fill=\"url(#xcode-original-R)\"/><linearGradient id=\"xcode-original-S\" gradientUnits=\"userSpaceOnUse\" x1=\"58.131\" y1=\"81.721\" x2=\"73.237\" y2=\"89.154\"><stop offset=\".115\" stop-color=\"#2c3952\"/><stop offset=\".374\" stop-color=\"#3d414e\"/><stop offset=\".55\" stop-color=\"#474a54\"/><stop offset=\".754\" stop-color=\"#4e5057\"/><stop offset=\".892\" stop-color=\"#323945\"/><stop offset=\"1\" stop-color=\"#143052\"/></linearGradient><path d=\"M86.4 61c.4-.8.9-2-.2-2.9-1.2-.9-6.8-3.9-7.8-4.1-1-.2-1.8 0-2.2.7-.4.7-31.1 53.3-31.7 54.8-.6 1.5-.7 2.6.2 2.9.9.3 11.2 5.2 12.2 6.3 1 1.1 1.5-.1 1.9-.7 1.9-2.4 27.1-56.2 27.6-57z\" fill=\"url(#xcode-original-S)\"/><linearGradient id=\"xcode-original-T\" gradientUnits=\"userSpaceOnUse\" x1=\"81.508\" y1=\"31.679\" x2=\"93.19\" y2=\"6.047\"><stop offset=\".118\" stop-color=\"#6d7078\" stop-opacity=\"0\"/><stop offset=\".2\" stop-color=\"#6d7078\" stop-opacity=\".7\"/><stop offset=\".34\" stop-color=\"#35363a\"/><stop offset=\".374\" stop-color=\"#1d1f22\"/><stop offset=\".4\" stop-color=\"#101215\"/><stop offset=\".5\" stop-color=\"#16171a\"/><stop offset=\".56\" stop-color=\"#292a2e\"/><stop offset=\".688\" stop-color=\"#4b4d51\"/><stop offset=\".807\" stop-color=\"#63666b\"/><stop offset=\".915\" stop-color=\"#72757b\"/><stop offset=\"1\" stop-color=\"#777a80\"/></linearGradient><path d=\"M99.5 31.6c.5-.7 1.7-2.7 3.2-4.5 1-1.2 6.4-3.8 7.6-8 .7-2.3-.4-4.6-1.9-5.6-5.1-3.1-13.9-8-26.8-8-8.7 0-12.4 2.9-12.4 2.9h4.4l15.3 6 1.9 8s.2 2.7-.7 5.8c-.6 2.5-.8 4-1.7 6.5.7.3 2.3-.8 4.1-.3 1.6.4 2.6 2.6 3.7 1.3 1.9-2.5 2.5-3 3.3-4.1z\" fill=\"url(#xcode-original-T)\"/><linearGradient id=\"xcode-original-U\" gradientUnits=\"userSpaceOnUse\" x1=\"69.064\" y1=\"16.837\" x2=\"91.026\" y2=\"16.837\"><stop offset=\"0\" stop-color=\"#4a4d56\"/><stop offset=\"1\" stop-color=\"#29292d\"/></linearGradient><path d=\"M90.5 25.4C89.7 18 87.9 11 69.1 11.1c1.2-1.2 4.1-2.4 4.1-2.4l-4.1-.3s.6-.5 1.8-.6c11-.9 20.8 1.4 20.1 15.7-.1 2.3-.3 3.3-.5 1.9z\" fill=\"url(#xcode-original-U)\"/><linearGradient id=\"xcode-original-V\" gradientUnits=\"userSpaceOnUse\" x1=\"69.064\" y1=\"11.697\" x2=\"88.054\" y2=\"11.697\"><stop offset=\"0\" stop-color=\"#767880\"/><stop offset=\".41\" stop-color=\"#0c0a0b\"/></linearGradient><path d=\"M69.1 11.1c1.3-.5 3.1-.8 6.5-.6 4.2.2 9.5 1.8 11.7 3.8 1.1 1 1 .2-.2-1.1-3.1-3.6-7.8-4.4-13.9-4.5-.7-.1-3 1.2-4.1 2.4z\" fill=\"url(#xcode-original-V)\"/><linearGradient id=\"xcode-original-W\" gradientUnits=\"userSpaceOnUse\" x1=\"116.332\" y1=\"34.756\" x2=\"123.707\" y2=\"21.982\"><stop offset=\"0\" stop-color=\"#858997\"/><stop offset=\".23\" stop-color=\"#244668\"/><stop offset=\".282\" stop-color=\"#1a3249\"/><stop offset=\".4\" stop-color=\"#040506\"/><stop offset=\".464\" stop-color=\"#313236\"/><stop offset=\".546\" stop-color=\"#65656e\"/><stop offset=\".607\" stop-color=\"#868691\"/><stop offset=\".64\" stop-color=\"#92929e\"/></linearGradient><path d=\"M120.7 20.6l5.5 2.8s-2.1 2.8-3.8 6c-1.8 3.4-3 7.1-3 7.1l-5.3-3.2s1.3-3.6 3.2-7.1c1.5-2.9 3.4-5.6 3.4-5.6z\" fill=\"url(#xcode-original-W)\"/><path d=\"M126.2 23.4c.4.2-.9 3.3-2.8 6.9-1.9 3.6-3.7 6.4-4 6.2-.4-.2.9-3.3 2.8-6.9 1.8-3.6 3.6-6.4 4-6.2z\" fill=\"#bfc0d0\"/></svg>","app-zedindustries":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M2.25 1.5a.75.75 0 0 0-.75.75v16.5H0V2.25A2.25 2.25 0 0 1 2.25 0h20.095c1.002 0 1.504 1.212.795 1.92L10.764 14.298h3.486V12.75h1.5v1.922a1.125 1.125 0 0 1-1.125 1.125H9.264l-2.578 2.578h11.689V9h1.5v9.375a1.5 1.5 0 0 1-1.5 1.5H5.185L2.562 22.5H21.75a.75.75 0 0 0 .75-.75V5.25H24v16.5A2.25 2.25 0 0 1 21.75 24H1.655C.653 24 .151 22.788.86 22.08L13.19 9.75H9.75v1.5h-1.5V9.375A1.125 1.125 0 0 1 9.375 8.25h5.314l2.625-2.625H5.625V15h-1.5V5.625a1.5 1.5 0 0 1 1.5-1.5h13.19L21.438 1.5z\"/></svg>","tabler-alert-triangle":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z\" /> <path d=\"M12 16h.01\" /> </svg>","tabler-check":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M5 12l5 5l10 -10\" /> </svg>","tabler-chevron-down":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M6 9l6 6l6 -6\" /> </svg>","tabler-chevron-right":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M9 6l6 6l-6 6\" /> </svg>","tabler-chevron-up":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M6 15l6 -6l6 6\" /> </svg>","tabler-copy":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z\" /> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\" /> </svg>","tabler-dots":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M5 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M19 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> </svg>","tabler-external-link":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6\" /> <path d=\"M11 13l9 -9\" /> <path d=\"M15 4h5v5\" /> </svg>","tabler-folder":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2\" /> </svg>","tabler-git-branch":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M7 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M7 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M7 8l0 8\" /> <path d=\"M9 18h6a2 2 0 0 0 2 -2v-5\" /> <path d=\"M14 14l3 -3l3 3\" /> </svg>","tabler-git-merge":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M7 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M7 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M7 8l0 8\" /> <path d=\"M7 8a4 4 0 0 0 4 4h4\" /> </svg>","tabler-git-pull-request":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M6 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M6 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M18 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M6 8l0 8\" /> <path d=\"M11 6h5a2 2 0 0 1 2 2v8\" /> <path d=\"M14 9l-3 -3l3 -3\" /> </svg>","tabler-message":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M8 9h8\" /> <path d=\"M8 13h6\" /> <path d=\"M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12z\" /> </svg>","tabler-refresh":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" /> </svg>","tabler-search":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" /> </svg>","tabler-settings":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /> </svg>","tabler-terminal-2":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M8 9l3 3l-3 3\" /> <path d=\"M13 15l3 0\" /> <path d=\"M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z\" /> </svg>","tabler-trash":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" /> </svg>","tabler-upload":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 9l5 -5l5 5\" /> <path d=\"M12 4l0 12\" /> </svg>","tabler-x":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" /> </svg>","tool-antigravity":"<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><mask height=\"23\" id=\"lobe-icons-antigravity-0-_R_0_\" maskUnits=\"userSpaceOnUse\" width=\"24\" x=\"0\" y=\"1\"><path d=\"M21.751 22.607c1.34 1.005 3.35.335 1.508-1.508C17.73 15.74 18.904 1 12.037 1 5.17 1 6.342 15.74.815 21.1c-2.01 2.009.167 2.511 1.507 1.506 5.192-3.517 4.857-9.714 9.715-9.714 4.857 0 4.522 6.197 9.714 9.715z\" fill=\"#fff\"></path></mask><g mask=\"url(#lobe-icons-antigravity-0-_R_0_)\"><g filter=\"url(#lobe-icons-antigravity-1-_R_0_)\"><path d=\"M-1.018-3.992c-.408 3.591 2.686 6.89 6.91 7.37 4.225.48 7.98-2.043 8.387-5.633.408-3.59-2.686-6.89-6.91-7.37-4.225-.479-7.98 2.043-8.387 5.633z\" fill=\"#FFE432\"></path></g><g filter=\"url(#lobe-icons-antigravity-2-_R_0_)\"><path d=\"M15.269 7.747c1.058 4.557 5.691 7.374 10.348 6.293 4.657-1.082 7.575-5.653 6.516-10.21-1.058-4.556-5.691-7.374-10.348-6.292-4.657 1.082-7.575 5.653-6.516 10.21z\" fill=\"#FC413D\"></path></g><g filter=\"url(#lobe-icons-antigravity-3-_R_0_)\"><path d=\"M-12.443 10.804c1.338 4.703 7.36 7.11 13.453 5.378 6.092-1.733 9.947-6.95 8.61-11.652C8.282-.173 2.26-2.58-3.833-.848-9.925.884-13.78 6.1-12.443 10.804z\" fill=\"#00B95C\"></path></g><g filter=\"url(#lobe-icons-antigravity-4-_R_0_)\"><path d=\"M-12.443 10.804c1.338 4.703 7.36 7.11 13.453 5.378 6.092-1.733 9.947-6.95 8.61-11.652C8.282-.173 2.26-2.58-3.833-.848-9.925.884-13.78 6.1-12.443 10.804z\" fill=\"#00B95C\"></path></g><g filter=\"url(#lobe-icons-antigravity-5-_R_0_)\"><path d=\"M-7.608 14.703c3.352 3.424 9.126 3.208 12.896-.483 3.77-3.69 4.108-9.459.756-12.883C2.69-2.087-3.083-1.871-6.853 1.82c-3.77 3.69-4.108 9.458-.755 12.883z\" fill=\"#00B95C\"></path></g><g filter=\"url(#lobe-icons-antigravity-6-_R_0_)\"><path d=\"M9.932 27.617c1.04 4.482 5.384 7.303 9.7 6.3 4.316-1.002 6.971-5.448 5.93-9.93-1.04-4.483-5.384-7.304-9.7-6.301-4.316 1.002-6.971 5.448-5.93 9.93z\" fill=\"#3186FF\"></path></g><g filter=\"url(#lobe-icons-antigravity-7-_R_0_)\"><path d=\"M2.572-8.185C.392-3.329 2.778 2.472 7.9 4.771c5.122 2.3 11.042.227 13.222-4.63 2.18-4.855-.205-10.656-5.327-12.955-5.122-2.3-11.042-.227-13.222 4.63z\" fill=\"#FBBC04\"></path></g><g filter=\"url(#lobe-icons-antigravity-8-_R_0_)\"><path d=\"M-3.267 38.686c-5.277-2.072 3.742-19.117 5.984-24.83 2.243-5.712 8.34-8.664 13.616-6.592 5.278 2.071 11.533 13.482 9.29 19.195-2.242 5.713-23.613 14.298-28.89 12.227z\" fill=\"#3186FF\"></path></g><g filter=\"url(#lobe-icons-antigravity-9-_R_0_)\"><path d=\"M28.71 17.471c-1.413 1.649-5.1.808-8.236-1.878-3.135-2.687-4.531-6.201-3.118-7.85 1.412-1.649 5.1-.808 8.235 1.878s4.532 6.2 3.119 7.85z\" fill=\"#749BFF\"></path></g><g filter=\"url(#lobe-icons-antigravity-10-_R_0_)\"><path d=\"M18.163 9.077c5.81 3.93 12.502 4.19 14.946.577 2.443-3.612-.287-9.727-6.098-13.658-5.81-3.931-12.502-4.19-14.946-.577-2.443 3.612.287 9.727 6.098 13.658z\" fill=\"#FC413D\"></path></g><g filter=\"url(#lobe-icons-antigravity-11-_R_0_)\"><path d=\"M-.915 2.684c-1.44 3.473-.97 6.967 1.05 7.804 2.02.837 4.824-1.3 6.264-4.772 1.44-3.473.97-6.967-1.05-7.804-2.02-.837-4.824 1.3-6.264 4.772z\" fill=\"#FFEE48\"></path></g></g><defs><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"17.587\" id=\"lobe-icons-antigravity-1-_R_0_\" width=\"19.838\" x=\"-3.288\" y=\"-11.917\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"1.117\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"38.565\" id=\"lobe-icons-antigravity-2-_R_0_\" width=\"38.9\" x=\"4.251\" y=\"-13.493\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"5.4\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"36.517\" id=\"lobe-icons-antigravity-3-_R_0_\" width=\"40.955\" x=\"-21.889\" y=\"-10.592\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"4.591\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"36.517\" id=\"lobe-icons-antigravity-4-_R_0_\" width=\"40.955\" x=\"-21.889\" y=\"-10.592\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"4.591\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"36.595\" id=\"lobe-icons-antigravity-5-_R_0_\" width=\"36.632\" x=\"-19.099\" y=\"-10.278\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"4.591\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"34.087\" id=\"lobe-icons-antigravity-6-_R_0_\" width=\"33.533\" x=\".981\" y=\"8.758\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"4.363\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"35.276\" id=\"lobe-icons-antigravity-7-_R_0_\" width=\"35.978\" x=\"-6.143\" y=\"-21.659\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"3.954\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"46.523\" id=\"lobe-icons-antigravity-8-_R_0_\" width=\"45.114\" x=\"-11.96\" y=\"-.46\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"3.531\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"24.054\" id=\"lobe-icons-antigravity-9-_R_0_\" width=\"25.094\" x=\"10.485\" y=\".58\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"3.159\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"30.007\" id=\"lobe-icons-antigravity-10-_R_0_\" width=\"33.508\" x=\"5.833\" y=\"-12.467\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"2.669\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"26.151\" id=\"lobe-icons-antigravity-11-_R_0_\" width=\"22.194\" x=\"-8.355\" y=\"-8.876\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"3.303\"></feGaussianBlur></filter></defs></svg>","tool-buzz":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 48\" aria-hidden=\"true\"> <mask id=\"tool-buzz-cutouts\"> <rect width=\"64\" height=\"48\" fill=\"white\"/> <circle cx=\"25\" cy=\"14\" r=\"4\" fill=\"black\"/> <circle cx=\"39\" cy=\"14\" r=\"4\" fill=\"black\"/> <rect x=\"23\" y=\"24\" width=\"18\" height=\"5\" fill=\"black\"/> <rect x=\"23\" y=\"35\" width=\"18\" height=\"5\" fill=\"black\"/> </mask> <path d=\"M18 9a8 8 0 0 1 8-8h12a8 8 0 0 1 8 8v3h4a12 12 0 1 1 0 24h-4v3a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8v-3h-4a12 12 0 1 1 0-24h4V9Z\" fill=\"currentColor\" mask=\"url(#tool-buzz-cutouts)\"/> </svg>","tool-claude":"<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path clip-rule=\"evenodd\" d=\"M20.998 10.949H24v3.102h-3v3.028h-1.487V20H18v-2.921h-1.487V20H15v-2.921H9V20H7.488v-2.921H6V20H4.487v-2.921H3V14.05H0V10.95h3V5h17.998v5.949zM6 10.949h1.488V8.102H6v2.847zm10.51 0H18V8.102h-1.49v2.847z\" fill=\"#D97757\" fill-rule=\"evenodd\"></path></svg>","tool-codex":"<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19.503 0H4.496A4.496 4.496 0 000 4.496v15.007A4.496 4.496 0 004.496 24h15.007A4.496 4.496 0 0024 19.503V4.496A4.496 4.496 0 0019.503 0z\" fill=\"#fff\"></path><path d=\"M9.064 3.344a4.578 4.578 0 012.285-.312c1 .115 1.891.54 2.673 1.275.01.01.024.017.037.021a.09.09 0 00.043 0 4.55 4.55 0 013.046.275l.047.022.116.057a4.581 4.581 0 012.188 2.399c.209.51.313 1.041.315 1.595a4.24 4.24 0 01-.134 1.223.123.123 0 00.03.115c.594.607.988 1.33 1.183 2.17.289 1.425-.007 2.71-.887 3.854l-.136.166a4.548 4.548 0 01-2.201 1.388.123.123 0 00-.081.076c-.191.551-.383 1.023-.74 1.494-.9 1.187-2.222 1.846-3.711 1.838-1.187-.006-2.239-.44-3.157-1.302a.107.107 0 00-.105-.024c-.388.125-.78.143-1.204.138a4.441 4.441 0 01-1.945-.466 4.544 4.544 0 01-1.61-1.335c-.152-.202-.303-.392-.414-.617a5.81 5.81 0 01-.37-.961 4.582 4.582 0 01-.014-2.298.124.124 0 00.006-.056.085.085 0 00-.027-.048 4.467 4.467 0 01-1.034-1.651 3.896 3.896 0 01-.251-1.192 5.189 5.189 0 01.141-1.6c.337-1.112.982-1.985 1.933-2.618.212-.141.413-.251.601-.33.215-.089.43-.164.646-.227a.098.098 0 00.065-.066 4.51 4.51 0 01.829-1.615 4.535 4.535 0 011.837-1.388zm3.482 10.565a.637.637 0 000 1.272h3.636a.637.637 0 100-1.272h-3.636zM8.462 9.23a.637.637 0 00-1.106.631l1.272 2.224-1.266 2.136a.636.636 0 101.095.649l1.454-2.455a.636.636 0 00.005-.64L8.462 9.23z\" fill=\"url(#lobe-icons-codex-_R_0_)\"></path><defs><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-codex-_R_0_\" x1=\"12\" x2=\"12\" y1=\"3\" y2=\"21\"><stop stop-color=\"#B1A7FF\"></stop><stop offset=\".5\" stop-color=\"#7A9DFF\"></stop><stop offset=\"1\" stop-color=\"#3941FF\"></stop></linearGradient></defs></svg>","tool-cursor":"<svg fill=\"currentColor\" fill-rule=\"evenodd\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M22.106 5.68L12.5.135a.998.998 0 00-.998 0L1.893 5.68a.84.84 0 00-.419.726v11.186c0 .3.16.577.42.727l9.607 5.547a.999.999 0 00.998 0l9.608-5.547a.84.84 0 00.42-.727V6.407a.84.84 0 00-.42-.726zm-.603 1.176L12.228 22.92c-.063.108-.228.064-.228-.061V12.34a.59.59 0 00-.295-.51l-9.11-5.26c-.107-.062-.063-.228.062-.228h18.55c.264 0 .428.286.296.514z\"></path></svg>","tool-windsurf":"<svg fill=\"currentColor\" fill-rule=\"evenodd\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path clip-rule=\"evenodd\" d=\"M23.78 5.004h-.228a2.187 2.187 0 00-2.18 2.196v4.912c0 .98-.804 1.775-1.76 1.775a1.818 1.818 0 01-1.472-.773L13.168 5.95a2.197 2.197 0 00-1.81-.95c-1.134 0-2.154.972-2.154 2.173v4.94c0 .98-.797 1.775-1.76 1.775-.57 0-1.136-.289-1.472-.773L.408 5.098C.282 4.918 0 5.007 0 5.228v4.284c0 .216.066.426.188.604l5.475 7.889c.324.466.8.812 1.351.938 1.377.316 2.645-.754 2.645-2.117V11.89c0-.98.787-1.775 1.76-1.775h.002c.586 0 1.135.288 1.472.773l4.972 7.163a2.15 2.15 0 001.81.95c1.158 0 2.151-.973 2.151-2.173v-4.939c0-.98.787-1.775 1.76-1.775h.194c.122 0 .22-.1.22-.222V5.225a.221.221 0 00-.22-.222z\"></path></svg>"};
+const ICONS = {"app-androidstudio":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><path fill=\"#073042\" d=\"M51.3 17.7H23.2C17.6 17.7 13 22.3 13 28c-.2 5.5 4.2 10.1 9.7 10.3h28.9l-.3-20.6z\"/><path fill=\"#4285F4\" d=\"M115 109.3H23.2c-5.7 0-10.2-4.6-10.2-10.3V27.9c0 5.7 4.6 10.3 10.2 10.4h76.9s15-1.3 15 10v61z\"/><path fill=\"#3870B2\" d=\"M72.2 72.9C76.3 69.8 77.1 64 74 60c-1.7-2.2-4.3-3.6-7.1-3.7h.3c.5-.1 1.1-.1 1.6 0v-5.7c0-.7-.3-1.3-.9-1.6-.9-.5-2-.2-2.5.7-.2.3-.3.6-.2 1v5.8c-5 .8-8.5 5.5-7.7 10.6v.1c.4 2.4 1.7 4.6 3.7 6l-16.9 36.2h11l7.8-16.6c.9-2 3.3-2.9 5.4-1.9.8.4 1.5 1.1 1.9 1.9l8.1 16.6h11.2L72.2 72.9zm-5.7-1.6c-3.2 0-5.7-2.6-5.7-5.8 0-3.2 2.6-5.7 5.8-5.6 1.5 0 2.8.6 3.9 1.6 2.3 2.2 2.3 5.8.1 8.1-1 1-2.5 1.7-4.1 1.7z\"/><path fill=\"#FFF\" d=\"M45.2 22.7h39.4v7.2H45.2v-7.2z\"/><path fill=\"#073042\" d=\"M63.5 59.8c3.1 0 5.7 2.6 5.6 5.8 0 3.1-2.6 5.7-5.8 5.6-3.1 0-5.6-2.6-5.6-5.7 0-1.5.6-2.9 1.7-4s2.6-1.7 4.1-1.7zm2.2-3.3v-6c0-.7-.3-1.3-.9-1.6-.9-.5-2-.2-2.5.7-.2.3-.3.6-.2 1v5.8c-5 .8-8.5 5.5-7.7 10.6v.1c.4 2.4 1.7 4.6 3.7 6l-21.3 45.7c-.8 1.6-.7 3.6.4 5.1 1.6 2.3 4.7 2.9 7 1.3.8-.5 1.4-1.3 1.8-2.1l14.2-30.4c.9-2 3.3-2.9 5.4-1.9.8.4 1.5 1.1 1.9 1.9L82 122.8c1.2 2.5 4.2 3.5 6.7 2.3 2.5-1.2 3.5-4.2 2.3-6.7L69.1 72.9c4-3.2 4.7-9.1 1.5-13.1-1.2-1.6-2.9-2.7-4.9-3.3\"/><path fill=\"#3DDC84\" d=\"M78.8 29.1c-1.5 0-2.7-1.1-2.7-2.6 0-.7.3-1.5.8-2 1.1-1 2.7-1 3.8 0 .5.5.8 1.2.8 1.9-.1 1.5-1.2 2.6-2.7 2.7M49.2 29c-1.5 0-2.7-1.2-2.7-2.6 0-.7.3-1.4.8-1.9.9-1.1 2.6-1.3 3.7-.4h.1c1.1 1 1.2 2.7.2 3.8l-.3.4c-.5.5-1.2.8-1.9.8m30.5-16.2l5.3-9.2c.3-.5.1-1.1-.3-1.5-.5-.2-1-.1-1.3.3L77.8 12C69 8.1 59 8.1 50.3 12l-5.4-9.4c-.2-.3-.6-.6-1-.6s-.8.2-1 .6c-.2.3-.2.8 0 1.1l5.4 9.2C38.9 18 32.8 27.6 31.9 38.2h64.2c-.8-10.7-7-20.2-16.4-25.3\"/><path fill=\"#073042\" d=\"M105.6 58.1h-4.2c-.2.1-.4.3-.4.6v66.5c0 .3.2.5.5.5h4.4c5.1 0 9.2-4.2 9.2-9.2V48.8c0 5.1-4.1 9.2-9.2 9.2h-.3z\"/></svg>","app-cursor":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23\"/></svg>","app-intellij":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"> <defs> <linearGradient id=\"a\" gradientUnits=\"userSpaceOnUse\" x1=\"11.16\" y1=\"59.21\" x2=\"58.94\" y2=\"56.78\" gradientTransform=\"rotate(.104) scale(1.21905)\"> <stop offset=\".09\" stop-color=\"#fc801d\"/> <stop offset=\".23\" stop-color=\"#b07f61\"/> <stop offset=\".41\" stop-color=\"#577db3\"/> <stop offset=\".53\" stop-color=\"#1e7ce6\"/> <stop offset=\".59\" stop-color=\"#087cfa\"/> </linearGradient> <linearGradient id=\"b\" gradientUnits=\"userSpaceOnUse\" x1=\"89.05\" y1=\"54.12\" x2=\"73.12\" y2=\"6.52\" gradientTransform=\"rotate(.104) scale(1.21905)\"> <stop offset=\"0\" stop-color=\"#fe2857\"/> <stop offset=\".08\" stop-color=\"#cb3979\"/> <stop offset=\".16\" stop-color=\"#9e4997\"/> <stop offset=\".25\" stop-color=\"#7557b2\"/> <stop offset=\".34\" stop-color=\"#5362c8\"/> <stop offset=\".44\" stop-color=\"#386cda\"/> <stop offset=\".54\" stop-color=\"#2373e8\"/> <stop offset=\".66\" stop-color=\"#1478f2\"/> <stop offset=\".79\" stop-color=\"#0b7bf8\"/> <stop offset=\"1\" stop-color=\"#087cfa\"/> </linearGradient> <linearGradient id=\"c\" gradientUnits=\"userSpaceOnUse\" x1=\"18.72\" y1=\"26.61\" x2=\"78.8\" y2=\"125.99\" gradientTransform=\"rotate(.104) scale(1.21905)\"> <stop offset=\"0\" stop-color=\"#fe2857\"/> <stop offset=\".08\" stop-color=\"#fe295f\"/> <stop offset=\".21\" stop-color=\"#ff2d76\"/> <stop offset=\".3\" stop-color=\"#ff318c\"/> <stop offset=\".38\" stop-color=\"#ea3896\"/> <stop offset=\".55\" stop-color=\"#b248ae\"/> <stop offset=\".79\" stop-color=\"#5a63d6\"/> <stop offset=\"1\" stop-color=\"#087cfa\"/> </linearGradient> </defs> <path fill=\"url(#a)\" d=\"M23.492 88.027 6.277 74.434 16.41 55.676l15.223 5.094Zm0 0\"/> <path fill=\"#087cfa\" d=\"m121.988 36.68-2.105 67.78L74.8 122.517l-24.55-15.849Zm0 0\"/> <path fill=\"url(#b)\" d=\"M121.988 36.68 99.68 58.44 71.035 23.297l14.14-15.899Zm0 0\"/> <path fill=\"url(#c)\" d=\"m50.25 106.668-35.852 12.957 7.508-26.293 9.727-32.562L4.96 51.848 21.906 5.484l38.301 4.524L99.68 58.44Zm0 0\"/> <path fill=\"#000\" d=\"M27.43 27.43h73.14v73.14H27.43Zm0 0\"/> <path fill=\"#fff\" d=\"M36.547 86.746h27.43v4.574h-27.43Zm13.691-45.152v-4.996h-13.64v4.996h3.824v17.261h-3.824v5h13.64v-5h-3.816V41.594Zm13.078 22.648a10.802 10.802 0 0 1-5.351-1.219 12.299 12.299 0 0 1-3.559-2.875l3.766-4.207c.687.778 1.484 1.45 2.367 2a4.849 4.849 0 0 0 2.621.73 3.46 3.46 0 0 0 2.668-1.058 5.07 5.07 0 0 0 .977-3.449V36.57h6.093v17.86a12.384 12.384 0 0 1-.668 4.254 7.919 7.919 0 0 1-4.964 4.879 12.097 12.097 0 0 1-4.036.632\"/> </svg>","app-vscode":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><mask id=\"a\" width=\"128\" height=\"128\" x=\"0\" y=\"0\" maskUnits=\"userSpaceOnUse\" style=\"mask-type:alpha\"><path fill=\"#fff\" fill-rule=\"evenodd\" d=\"M90.767 127.126a7.968 7.968 0 0 0 6.35-.244l26.353-12.681a8 8 0 0 0 4.53-7.209V21.009a8 8 0 0 0-4.53-7.21L97.117 1.12a7.97 7.97 0 0 0-9.093 1.548l-50.45 46.026L15.6 32.013a5.328 5.328 0 0 0-6.807.302l-7.048 6.411a5.335 5.335 0 0 0-.006 7.888L20.796 64 1.74 81.387a5.336 5.336 0 0 0 .006 7.887l7.048 6.411a5.327 5.327 0 0 0 6.807.303l21.974-16.68 50.45 46.025a7.96 7.96 0 0 0 2.743 1.793Zm5.252-92.183L57.74 64l38.28 29.058V34.943Z\" clip-rule=\"evenodd\"/></mask><g mask=\"url(#a)\"><path fill=\"#0065A9\" d=\"M123.471 13.82 97.097 1.12A7.973 7.973 0 0 0 88 2.668L1.662 81.387a5.333 5.333 0 0 0 .006 7.887l7.052 6.411a5.333 5.333 0 0 0 6.811.303l103.971-78.875c3.488-2.646 8.498-.158 8.498 4.22v-.306a8.001 8.001 0 0 0-4.529-7.208Z\"/><g filter=\"url(#b)\"><path fill=\"#007ACC\" d=\"m123.471 114.181-26.374 12.698A7.973 7.973 0 0 1 88 125.333L1.662 46.613a5.333 5.333 0 0 1 .006-7.887l7.052-6.411a5.333 5.333 0 0 1 6.811-.303l103.971 78.874c3.488 2.647 8.498.159 8.498-4.219v.306a8.001 8.001 0 0 1-4.529 7.208Z\"/></g><g filter=\"url(#c)\"><path fill=\"#1F9CF0\" d=\"M97.098 126.882A7.977 7.977 0 0 1 88 125.333c2.952 2.952 8 .861 8-3.314V5.98c0-4.175-5.048-6.266-8-3.313a7.977 7.977 0 0 1 9.098-1.549L123.467 13.8A8 8 0 0 1 128 21.01v85.982a8 8 0 0 1-4.533 7.21l-26.369 12.681Z\"/></g><path fill=\"url(#d)\" fill-rule=\"evenodd\" d=\"M90.69 127.126a7.968 7.968 0 0 0 6.349-.244l26.353-12.681a8 8 0 0 0 4.53-7.21V21.009a8 8 0 0 0-4.53-7.21L97.039 1.12a7.97 7.97 0 0 0-9.093 1.548l-50.45 46.026-21.974-16.68a5.328 5.328 0 0 0-6.807.302l-7.048 6.411a5.336 5.336 0 0 0-.006 7.888L20.718 64 1.662 81.386a5.335 5.335 0 0 0 .006 7.888l7.048 6.411a5.328 5.328 0 0 0 6.807.303l21.975-16.681 50.45 46.026a7.959 7.959 0 0 0 2.742 1.793Zm5.252-92.184L57.662 64l38.28 29.057V34.943Z\" clip-rule=\"evenodd\" opacity=\"0.25\" style=\"mix-blend-mode:overlay\"/></g><defs><filter id=\"b\" width=\"144.744\" height=\"113.408\" x=\"-8.41115\" y=\"22.5944\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feColorMatrix in=\"SourceAlpha\" result=\"hardAlpha\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0\"/><feOffset/><feGaussianBlur stdDeviation=\"4.16667\"/><feColorMatrix values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0\"/><feBlend in2=\"BackgroundImageFix\" mode=\"overlay\" result=\"effect1_dropShadow_1_36\"/><feBlend in=\"SourceGraphic\" in2=\"effect1_dropShadow_1_36\" result=\"shape\"/></filter><filter id=\"c\" width=\"56.6667\" height=\"144.007\" x=\"79.6667\" y=\"-8.0035\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feColorMatrix in=\"SourceAlpha\" result=\"hardAlpha\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0\"/><feOffset/><feGaussianBlur stdDeviation=\"4.16667\"/><feColorMatrix values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0\"/><feBlend in2=\"BackgroundImageFix\" mode=\"overlay\" result=\"effect1_dropShadow_1_36\"/><feBlend in=\"SourceGraphic\" in2=\"effect1_dropShadow_1_36\" result=\"shape\"/></filter><linearGradient id=\"d\" x1=\"63.9222\" x2=\"63.9222\" y1=\"0.329902\" y2=\"127.67\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></linearGradient></defs></svg>","app-xcode":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><linearGradient id=\"xcode-original-a\" gradientUnits=\"userSpaceOnUse\" x1=\"63.947\" y1=\"114.165\" x2=\"63.947\" y2=\"13.784\"><stop offset=\"0\" stop-color=\"#1578e4\"/><stop offset=\"1\" stop-color=\"#00c3f2\"/></linearGradient><path d=\"M35.7 13.8h56.5c12.1 0 21.9 9.8 21.9 21.9v56.5c0 12.1-9.8 21.9-21.9 21.9H35.7c-12.1 0-21.9-9.8-21.9-21.9V35.7c0-12.1 9.8-21.9 21.9-21.9z\" fill=\"url(#xcode-original-a)\"/><path fill=\"#FFF\" d=\"M90.5 19.2H37.4c-10.1 0-18.3 8.2-18.3 18.3v53.1c0 10.1 8.2 18.3 18.3 18.3h53.1c10.1 0 18.3-8.2 18.3-18.3V37.4c0-10.1-8.2-18.2-18.3-18.2zm16.8 71.6c0 9.2-7.4 16.6-16.6 16.6H37.2c-9.1 0-16.6-7.4-16.6-16.6V37.2c0-9.2 7.4-16.6 16.6-16.6h53.6c9.1 0 16.6 7.4 16.6 16.6v53.6z\"/><path d=\"M64.1 22.8c-22.6 0-41 18.4-41 41s18.4 41 41 41c22.7 0 41-18.4 41-41s-18.4-41-41-41zm0 81.4c-22.3 0-40.4-18.1-40.4-40.4s18.1-40.4 40.4-40.4c22.3 0 40.4 18.1 40.4 40.4s-18.1 40.4-40.4 40.4z\" fill=\"#69c5f3\"/><path d=\"M64.1 31.2c-18.1 0-32.7 14.6-32.7 32.7S46 96.5 64.1 96.5s32.7-14.6 32.7-32.7-14.7-32.6-32.7-32.6zm0 64.6c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.4 32-32 32z\" fill=\"#68c5f4\"/><path fill=\"#FFF\" d=\"M32.8 71.3h62.4c2.6 0 4.6 2.1 4.6 4.6 0 2.6-2.1 4.6-4.6 4.6H32.8c-2.6 0-4.6-2.1-4.6-4.6-.1-2.5 2-4.6 4.6-4.6z\"/><path d=\"M32.6 72.2h62.6c2 0 3.7 1.6 3.7 3.7v.1c0 2-1.6 3.7-3.7 3.7H32.6c-2 0-3.7-1.6-3.7-3.7v-.2c.1-2 1.7-3.6 3.7-3.6z\" fill=\"#0a93e9\"/><path d=\"M31.1 79.3h65.7l.5-.3H30.6l.5.3z\" fill=\"#1694ea\"/><path d=\"M29.6 78.1h68.6l.2-.3h-69l.2.3z\" fill=\"#319dec\"/><path d=\"M29 76.2h69.9v-.4H29v.4z\" fill=\"#65b1ee\"/><path d=\"M29.7 73.7h68.6l.1.2.1.2h-69l.1-.2.1-.2z\" fill=\"#8ec6f3\"/><path d=\"M31.2 72.5h65.6l.3.1.3.2H30.6l.3-.2.3-.1z\" fill=\"#95caf3\"/><linearGradient id=\"xcode-original-b\" gradientUnits=\"userSpaceOnUse\" x1=\"94.037\" y1=\"79.666\" x2=\"94.037\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M93.4 72.2h-.5s1.7 1.2 1.7 3.9c0 2.5-1.7 3.6-1.7 3.6h.5s1.7-.8 1.7-3.6c0-3-1.7-3.9-1.7-3.9z\" fill=\"url(#xcode-original-b)\"/><linearGradient id=\"xcode-original-c\" gradientUnits=\"userSpaceOnUse\" x1=\"89.042\" y1=\"79.666\" x2=\"89.042\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M88.6 72.2h-.5s1.5 1.4 1.5 3.9c0 2.2-1.5 3.6-1.5 3.6h.5s1.5-1.1 1.5-3.6c-.1-2.7-1.5-3.9-1.5-3.9z\" fill=\"url(#xcode-original-c)\"/><linearGradient id=\"xcode-original-d\" gradientUnits=\"userSpaceOnUse\" x1=\"63.947\" y1=\"79.666\" x2=\"63.947\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M63.7 72.2h.5v7.5h-.5v-7.5z\" fill=\"url(#xcode-original-d)\"/><linearGradient id=\"xcode-original-e\" gradientUnits=\"userSpaceOnUse\" x1=\"58.952\" y1=\"79.666\" x2=\"58.952\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M58.8 72.2h.5s-.2 1.9-.2 3.9c0 1.8.2 3.6.2 3.6h-.5s-.2-1.8-.2-3.6c0-2 .2-3.9.2-3.9z\" fill=\"url(#xcode-original-e)\"/><linearGradient id=\"xcode-original-f\" gradientUnits=\"userSpaceOnUse\" x1=\"53.958\" y1=\"79.666\" x2=\"53.958\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M54 72.2h.5s-.5 1.9-.5 3.9c0 1.8.5 3.6.5 3.6H54s-.5-1.8-.5-3.6c0-2 .5-3.9.5-3.9z\" fill=\"url(#xcode-original-f)\"/><linearGradient id=\"xcode-original-g\" gradientUnits=\"userSpaceOnUse\" x1=\"48.963\" y1=\"79.666\" x2=\"48.963\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M49.1 72.2h.5s-.7 1.9-.7 3.9c0 1.8.7 3.6.7 3.6h-.5s-.7-1.8-.7-3.6c0-2 .7-3.9.7-3.9z\" fill=\"url(#xcode-original-g)\"/><linearGradient id=\"xcode-original-h\" gradientUnits=\"userSpaceOnUse\" x1=\"43.968\" y1=\"79.666\" x2=\"43.968\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M44.2 72.2h.5s-1 1.6-1 3.9c0 2 1 3.6 1 3.6h-.5s-1-1.6-1-3.6c0-2.3 1-3.9 1-3.9z\" fill=\"url(#xcode-original-h)\"/><linearGradient id=\"xcode-original-i\" gradientUnits=\"userSpaceOnUse\" x1=\"38.852\" y1=\"79.666\" x2=\"38.852\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M39.3 72.2h.5s-1.5 1.4-1.5 3.9c0 2.2 1.5 3.6 1.5 3.6h-.5s-1.5-1.1-1.5-3.6c.1-2.7 1.5-3.9 1.5-3.9z\" fill=\"url(#xcode-original-i)\"/><linearGradient id=\"xcode-original-j\" gradientUnits=\"userSpaceOnUse\" x1=\"33.857\" y1=\"79.666\" x2=\"33.857\" y2=\"72.184\"><stop offset=\"0\" stop-color=\"#1492e7\"/><stop offset=\"1\" stop-color=\"#dbedfb\"/></linearGradient><path d=\"M34.5 72.2h.5s-1.7 1.2-1.7 3.9c0 2.5 1.7 3.6 1.7 3.6h-.5s-1.7-.8-1.7-3.6c0-3 1.7-3.9 1.7-3.9z\" fill=\"url(#xcode-original-j)\"/><path fill=\"#FFF\" d=\"M62 34.1l31.2 54c1.3 2.2.5 5-1.7 6.3-2.2 1.3-5 .5-6.3-1.7L54 38.7c-1.3-2.2-.5-5 1.7-6.3 2.2-1.3 5-.5 6.3 1.7z\"/><linearGradient id=\"xcode-original-k\" gradientUnits=\"userSpaceOnUse\" x1=\"73.58\" y1=\"94.25\" x2=\"73.58\" y2=\"32.642\"><stop offset=\"0\" stop-color=\"#1285e7\"/><stop offset=\"1\" stop-color=\"#00b5ef\"/></linearGradient><path d=\"M61.2 34.5l31.3 54.2c1 1.7.4 4-1.3 5l-.2.1c-1.7 1-4 .4-5-1.3L54.7 38.2c-1-1.7-.4-4 1.3-5l.1-.1c1.8-1 4.1-.4 5.1 1.4z\" fill=\"url(#xcode-original-k)\"/><linearGradient id=\"xcode-original-l\" gradientUnits=\"userSpaceOnUse\" x1=\"87.464\" y1=\"93.978\" x2=\"54.081\" y2=\"36.156\"><stop offset=\"0\" stop-color=\"#2b90e7\"/><stop offset=\"1\" stop-color=\"#00b6ef\"/></linearGradient><path d=\"M54.2 36.7L87 93.6l.2.1.2.1.2.1-33.4-57.8v.6z\" fill=\"url(#xcode-original-l)\"/><linearGradient id=\"xcode-original-m\" gradientUnits=\"userSpaceOnUse\" x1=\"89.073\" y1=\"94.327\" x2=\"54.583\" y2=\"34.589\"><stop offset=\"0\" stop-color=\"#3795ea\"/><stop offset=\"1\" stop-color=\"#49c4f2\"/></linearGradient><path d=\"M54.5 34.8l34.3 59.4h.4L54.7 34.5l-.1.2-.1.1z\" fill=\"url(#xcode-original-m)\"/><linearGradient id=\"xcode-original-n\" gradientUnits=\"userSpaceOnUse\" x1=\"91.026\" y1=\"93.735\" x2=\"56.072\" y2=\"33.193\"><stop offset=\"0\" stop-color=\"#3696ea\"/><stop offset=\"1\" stop-color=\"#90d9f6\"/></linearGradient><path d=\"M55.9 33.3l35 60.5.3-.2-35-60.5-.3.2z\" fill=\"url(#xcode-original-n)\"/><linearGradient id=\"xcode-original-o\" gradientUnits=\"userSpaceOnUse\" x1=\"92.582\" y1=\"92.332\" x2=\"58.065\" y2=\"32.547\"><stop offset=\"0\" stop-color=\"#3097ea\"/><stop offset=\"1\" stop-color=\"#b5e5f9\"/></linearGradient><path d=\"M58.4 32.7L92.6 92l-.1.2-.1.2-34.5-59.8h.2l.3.1z\" fill=\"url(#xcode-original-o)\"/><linearGradient id=\"xcode-original-p\" gradientUnits=\"userSpaceOnUse\" x1=\"93.083\" y1=\"90.686\" x2=\"59.741\" y2=\"32.936\"><stop offset=\"0\" stop-color=\"#3a98ea\"/><stop offset=\"1\" stop-color=\"#bce7fa\"/></linearGradient><path d=\"M60.2 33.3L93 90.1v.6L59.6 33l.2.1.2.1.2.1z\" fill=\"url(#xcode-original-p)\"/><path fill=\"#3c98ea\" d=\"M91.5 86.9l-.2-.4s-.2 2-2.4 3.4c-2.1 1.3-4 .4-4 .4l.2.4s1.6 1.1 4-.4c2.4-1.4 2.4-3.4 2.4-3.4zM89 82.7l-.2-.4s-.5 2-2.6 3.2c-1.9 1.2-3.8.6-3.8.6l.2.4s1.7.7 3.9-.6c2.2-1.3 2.5-3.2 2.5-3.2z\"/><path d=\"M86.6 78.5l-.2-.4s-.9 1.7-2.8 2.8c-1.7 1-3.6 1-3.6 1l.2.4s1.8 0 3.6-1c1.9-1.1 2.8-2.8 2.8-2.8z\" fill=\"#4ca4ed\"/><path d=\"M84.2 74.3l-.2-.4s-1.3 1.7-3 2.6c-1.6.9-3.5 1.2-3.5 1.2l.2.4s1.9-.3 3.5-1.2c1.6-.9 3-2.6 3-2.6z\" fill=\"#4da7ee\"/><linearGradient id=\"xcode-original-q\" gradientUnits=\"userSpaceOnUse\" x1=\"67.981\" y1=\"61.226\" x2=\"74.457\" y2=\"57.487\"><stop offset=\"0\" stop-color=\"#00a4ec\"/><stop offset=\"1\" stop-color=\"#b9dff6\"/></linearGradient><path d=\"M74.3 57.3l.2.4s-1.7.8-3.4 1.7c-1.6.9-3 2.1-3 2.1l-.2-.4s1.5-1.2 3-2.1c1.7-.9 3.4-1.7 3.4-1.7z\" fill=\"url(#xcode-original-q)\"/><linearGradient id=\"xcode-original-r\" gradientUnits=\"userSpaceOnUse\" x1=\"65.487\" y1=\"56.906\" x2=\"71.962\" y2=\"53.167\"><stop offset=\"0\" stop-color=\"#00a4ec\"/><stop offset=\"1\" stop-color=\"#b9dff6\"/></linearGradient><path d=\"M71.9 53.1l.2.4s-1.9.6-3.5 1.6c-1.6.9-2.9 2.3-2.9 2.3l-.2-.4s1.3-1.4 2.9-2.3c1.6-1.1 3.5-1.6 3.5-1.6z\" fill=\"url(#xcode-original-r)\"/><path d=\"M67.4 49.8c1.3-.4 2.3-.6 2.3-.6l-.2-.4s-.9.1-1.9.5c-.6.2-.7.7-.2.5z\" fill=\"#9dd4f7\"/><linearGradient id=\"xcode-original-s\" gradientUnits=\"userSpaceOnUse\" x1=\"57.93\" y1=\"43.819\" x2=\"64.364\" y2=\"40.105\"><stop offset=\"0\" stop-color=\"#00b4ef\"/><stop offset=\"1\" stop-color=\"#c3e9fa\"/></linearGradient><path d=\"M64.6 40.5l.2.4s-1.9-.5-4.1.7c-1.9 1.2-2.3 3.1-2.3 3.1l-.2-.4s.2-1.7 2.3-3c2.2-1.4 4.1-.8 4.1-.8z\" fill=\"url(#xcode-original-s)\"/><linearGradient id=\"xcode-original-t\" gradientUnits=\"userSpaceOnUse\" x1=\"55.424\" y1=\"39.477\" x2=\"61.9\" y2=\"35.738\"><stop offset=\"0\" stop-color=\"#00b4ef\"/><stop offset=\"1\" stop-color=\"#c3e9fa\"/></linearGradient><path d=\"M62.2 36.2l.3.4s-2-.8-4.3.5C56 38.5 56 40.4 56 40.4l-.3-.4s-.2-1.7 2.2-3.2c2.5-1.5 4.3-.6 4.3-.6z\" fill=\"url(#xcode-original-t)\"/><path fill=\"#FFF\" d=\"M55.5 71.3c8.7-15 18.7-32.4 18.7-32.4 1.3-2.2.5-5-1.7-6.3-2.2-1.3-5-.5-6.3 1.7 0 0-12.2 21.2-21.4 37h10.7zm-5.4 9.2C45.9 87.7 43 92.9 43 92.9c-1.3 2.2-4.1 3-6.3 1.7s-3-4.1-1.7-6.3c0 0 1.7-3.1 4.4-7.7 3.4-.1 9.6-.1 10.7-.1z\"/><linearGradient id=\"xcode-original-u\" gradientUnits=\"userSpaceOnUse\" x1=\"54.566\" y1=\"94.401\" x2=\"54.566\" y2=\"32.794\"><stop offset=\"0\" stop-color=\"#1285e7\"/><stop offset=\"1\" stop-color=\"#00b5ef\"/></linearGradient><path d=\"M54.4 71.3c8.8-15.2 19-32.9 19-32.9 1-1.7.4-4-1.3-5l-.1-.1c-1.7-1-4-.4-5 1.3 0 0-12 20.8-21.2 36.7h8.6zm-5.3 9.2c-4 7-6.9 12-6.9 12-1 1.7-3.2 2.3-5 1.3H37c-1.7-1-2.3-3.2-1.3-5 0 0 1.9-3.3 4.8-8.3h8.6z\" fill=\"url(#xcode-original-u)\"/><linearGradient id=\"xcode-original-v\" gradientUnits=\"userSpaceOnUse\" x1=\"40.681\" y1=\"94.131\" x2=\"74.064\" y2=\"36.311\"><stop offset=\"0\" stop-color=\"#3194e9\"/><stop offset=\"1\" stop-color=\"#71cff4\"/></linearGradient><path d=\"M54.1 71.3L74 36.9v-.6s-11 19.1-20.2 35h.3zm-5.4 9.2l-7.6 13.2-.3.2-.3.1s3.4-5.9 7.8-13.5h.4z\" fill=\"url(#xcode-original-v)\"/><linearGradient id=\"xcode-original-w\" gradientUnits=\"userSpaceOnUse\" x1=\"39.063\" y1=\"94.482\" x2=\"73.557\" y2=\"34.736\"><stop offset=\"0\" stop-color=\"#5aa6ec\"/><stop offset=\"1\" stop-color=\"#a2def8\"/></linearGradient><path d=\"M52.6 71.3l21-36.3-.1-.2-.1-.2S61.9 54.5 52.3 71.2l.3.1zm-5.3 9.2l-8 13.8h-.4s3.4-5.9 8-13.9c.2.1.4.1.4.1z\" fill=\"url(#xcode-original-w)\"/><linearGradient id=\"xcode-original-x\" gradientUnits=\"userSpaceOnUse\" x1=\"37.118\" y1=\"93.885\" x2=\"72.072\" y2=\"33.343\"><stop offset=\"0\" stop-color=\"#66abee\"/><stop offset=\"1\" stop-color=\"#bee8fa\"/></linearGradient><path d=\"M50.4 71.3c9.9-17.1 21.8-37.8 21.8-37.8l-.3-.2-22 38h.5zM45 80.6C40.6 88.3 37.3 94 37.3 94l-.3-.2s3.2-5.6 7.6-13.2c.2-.1.1-.1.4 0z\" fill=\"url(#xcode-original-x)\"/><linearGradient id=\"xcode-original-y\" gradientUnits=\"userSpaceOnUse\" x1=\"35.568\" y1=\"92.482\" x2=\"70.085\" y2=\"32.697\"><stop offset=\"0\" stop-color=\"#7bb6f0\"/><stop offset=\"1\" stop-color=\"#b1e3f9\"/></linearGradient><path d=\"M48 71.3c9.9-17.1 22.2-38.5 22.2-38.5h-.4S57.5 54.1 47.6 71.3h.4zm-5.8 9.2c-4 6.9-6.7 11.6-6.7 11.6l.1.2.1.2s2.9-5 7-12h-.5z\" fill=\"url(#xcode-original-y)\"/><linearGradient id=\"xcode-original-z\" gradientUnits=\"userSpaceOnUse\" x1=\"35.056\" y1=\"90.872\" x2=\"68.415\" y2=\"33.092\"><stop offset=\"0\" stop-color=\"#5aa6ec\"/><stop offset=\"1\" stop-color=\"#afe3f9\"/></linearGradient><path d=\"M46.5 71.3l22-38.1-.2.1-.2.1-.1.1S55.8 54.6 46.2 71.3h.3zm-5.3 9.2c-3.5 6.1-6 10.4-6 10.4v-.8s2.2-3.8 5.6-9.7c.2.1.2.1.4.1z\" fill=\"url(#xcode-original-z)\"/><linearGradient id=\"xcode-original-A\" gradientUnits=\"userSpaceOnUse\" x1=\"66.362\" y1=\"35.689\" x2=\"72.838\" y2=\"39.428\"><stop offset=\"0\" stop-color=\"#c1e7fa\"/><stop offset=\"1\" stop-color=\"#89d4f5\"/></linearGradient><path d=\"M66 36.2l-.2.4s1.8-.9 4.2.4c2.2 1.2 2.3 3.3 2.3 3.3l.2-.4s.2-1.9-2.3-3.3-4.2-.4-4.2-.4z\" fill=\"url(#xcode-original-A)\"/><linearGradient id=\"xcode-original-B\" gradientUnits=\"userSpaceOnUse\" x1=\"63.856\" y1=\"40.03\" x2=\"70.332\" y2=\"43.768\"><stop offset=\"0\" stop-color=\"#c1e7fa\"/><stop offset=\"1\" stop-color=\"#89d4f5\"/></linearGradient><path d=\"M63.6 40.5l-.2.4s2-.6 4.1.6c2 1.1 2.4 3 2.4 3l.2-.4s-.2-1.8-2.4-3c-2.3-1.3-4.1-.6-4.1-.6z\" fill=\"url(#xcode-original-B)\"/><linearGradient id=\"xcode-original-C\" gradientUnits=\"userSpaceOnUse\" x1=\"61.273\" y1=\"44.505\" x2=\"67.748\" y2=\"48.243\"><stop offset=\"0\" stop-color=\"#c1e7fa\"/><stop offset=\"1\" stop-color=\"#89d4f5\"/></linearGradient><path d=\"M61.1 44.7l-.2.4s1.8-.1 3.8 1.1c1.8 1 2.7 2.6 2.7 2.6l.2-.4s-.9-1.6-2.7-2.6c-1.9-1.1-3.8-1.1-3.8-1.1z\" fill=\"url(#xcode-original-C)\"/><linearGradient id=\"xcode-original-D\" gradientUnits=\"userSpaceOnUse\" x1=\"58.761\" y1=\"48.855\" x2=\"65.236\" y2=\"52.594\"><stop offset=\"0\" stop-color=\"#b0dff8\"/><stop offset=\"1\" stop-color=\"#52bdf2\"/></linearGradient><path d=\"M58.7 49l-.2.4s2 .3 3.7 1.3c1.6.9 2.8 2.4 2.8 2.4l.2-.4s-1.2-1.5-2.8-2.4c-1.7-1-3.7-1.3-3.7-1.3z\" fill=\"url(#xcode-original-D)\"/><linearGradient id=\"xcode-original-E\" gradientUnits=\"userSpaceOnUse\" x1=\"56.25\" y1=\"53.204\" x2=\"62.727\" y2=\"56.943\"><stop offset=\"0\" stop-color=\"#b4def8\"/><stop offset=\"1\" stop-color=\"#4eb5f0\"/></linearGradient><path d=\"M56.2 53.2l-.2.4s1.9.5 3.6 1.5c1.6.9 2.9 2.2 2.9 2.2l.2-.4s-1.3-1.3-2.9-2.2c-1.6-.9-3.6-1.5-3.6-1.5z\" fill=\"url(#xcode-original-E)\"/><linearGradient id=\"xcode-original-F\" gradientUnits=\"userSpaceOnUse\" x1=\"53.74\" y1=\"57.553\" x2=\"60.215\" y2=\"61.291\"><stop offset=\"0\" stop-color=\"#b4def8\"/><stop offset=\"1\" stop-color=\"#4eb5f0\"/></linearGradient><path d=\"M53.8 57.4l-.3.4s1.8.7 3.5 1.7c1.6.9 3 2 3 2l.2-.4s-1.4-1.1-3-2c-1.6-.9-3.4-1.7-3.4-1.7z\" fill=\"url(#xcode-original-F)\"/><linearGradient id=\"xcode-original-G\" gradientUnits=\"userSpaceOnUse\" x1=\"51.239\" y1=\"61.886\" x2=\"57.713\" y2=\"65.624\"><stop offset=\"0\" stop-color=\"#b5ddf8\"/><stop offset=\"1\" stop-color=\"#46aeee\"/></linearGradient><path d=\"M51.1 62.1l.2-.4 6.5 3.7-.2.4-6.5-3.7z\" fill=\"url(#xcode-original-G)\"/><linearGradient id=\"xcode-original-H\" gradientUnits=\"userSpaceOnUse\" x1=\"48.735\" y1=\"66.22\" x2=\"55.211\" y2=\"69.959\"><stop offset=\"0\" stop-color=\"#96cef4\"/><stop offset=\"1\" stop-color=\"#46aaee\"/></linearGradient><path d=\"M48.7 66.4l.2-.4s1.6 1.2 3.3 2.1c1.6.9 3.2 1.6 3.2 1.6l-.2.3s-1.7-.7-3.3-1.6c-1.7-.9-3.2-2-3.2-2z\" fill=\"url(#xcode-original-H)\"/><path d=\"M47.1 71.3c-.5-.4-.8-.7-.8-.7l.2-.4s.6.5 1.4 1.1h-.8z\" fill=\"#73b9f1\"/><linearGradient id=\"xcode-original-I\" gradientUnits=\"userSpaceOnUse\" x1=\"42.719\" y1=\"80.135\" x2=\"47.681\" y2=\"83\"><stop offset=\"0\" stop-color=\"#8fc1f2\"/><stop offset=\"1\" stop-color=\"#3193ea\"/></linearGradient><path d=\"M43.2 80.5c.4.3.8.6 1.3.9 1.8 1 3.6.9 3.6.9l-.2.4s-1.8.1-3.6-.9c-.7-.4-1.3-.9-1.7-1.3h.6z\" fill=\"url(#xcode-original-I)\"/><linearGradient id=\"xcode-original-J\" gradientUnits=\"userSpaceOnUse\" x1=\"38.634\" y1=\"83.717\" x2=\"45.11\" y2=\"87.456\"><stop offset=\"0\" stop-color=\"#8fc1f2\"/><stop offset=\"1\" stop-color=\"#3193ea\"/></linearGradient><path d=\"M38.9 83.3l.2-.4s.5 2 2.7 3.2c2 1.1 3.8.5 3.8.5l-.2.4s-1.6.7-3.8-.5c-2.3-1.3-2.7-3.2-2.7-3.2z\" fill=\"url(#xcode-original-J)\"/><linearGradient id=\"xcode-original-K\" gradientUnits=\"userSpaceOnUse\" x1=\"36.124\" y1=\"88.063\" x2=\"42.599\" y2=\"91.802\"><stop offset=\"0\" stop-color=\"#8fc1f2\"/><stop offset=\"1\" stop-color=\"#3193ea\"/></linearGradient><path d=\"M36.4 87.6l.2-.4s.2 2.1 2.6 3.4c2.2 1.2 3.9.3 3.9.3l-.3.4s-1.5 1.1-3.9-.3c-2.5-1.4-2.5-3.4-2.5-3.4z\" fill=\"url(#xcode-original-K)\"/><linearGradient id=\"xcode-original-L\" gradientUnits=\"userSpaceOnUse\" x1=\"76.722\" y1=\"64.933\" x2=\"89.179\" y2=\"71.008\"><stop offset=\".001\"/><stop offset=\"1\" stop-opacity=\"0\"/></linearGradient><path d=\"M68.8 114.2l42.8-89.9-10.8-5.1-44.6 93.5s1.4.7 3.2 1.5h9.4z\" fill=\"url(#xcode-original-L)\"/><radialGradient id=\"xcode-original-M\" cx=\"95.237\" cy=\"25.132\" r=\"16.181\" fx=\"79.585\" fy=\"25.974\" gradientTransform=\"matrix(-.4494 .8933 -1.5457 -.7777 176.886 -40.4)\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\"/><stop offset=\"1\" stop-opacity=\"0\"/></radialGradient><path d=\"M94.1 13.8l20 9.5V52C107.2 48.7 61 26.7 61 26.7s3.2-6.7 6.2-12.9h26.9z\" fill=\"url(#xcode-original-M)\"/><radialGradient id=\"xcode-original-N\" cx=\"51.211\" cy=\"114.953\" r=\"7.901\" fx=\"51.196\" fy=\"117.292\" gradientTransform=\"matrix(.8979 .4402 -.2506 .5111 34.032 33.662)\" gradientUnits=\"userSpaceOnUse\"><stop offset=\".417\" stop-color=\"#0c0c12\"/><stop offset=\"1\" stop-color=\"#3d4651\"/></radialGradient><path d=\"M44.5 110.2c-.3.6-.8 1.3-.7 2.4.1 4.1 6.8 7.9 10.7 7.9 2.7 0 3.6-1.1 4.6-3.1s-13.5-9.6-14.6-7.2z\" fill=\"url(#xcode-original-N)\"/><linearGradient id=\"xcode-original-O\" gradientUnits=\"userSpaceOnUse\" x1=\"84.758\" y1=\"39.174\" x2=\"94.522\" y2=\"44.149\"><stop offset=\"0\" stop-color=\"#344351\"/><stop offset=\".1\" stop-color=\"#9697a0\"/><stop offset=\".181\" stop-color=\"#8b8c95\"/><stop offset=\".351\" stop-color=\"#787a83\"/><stop offset=\".47\" stop-color=\"#71747d\"/><stop offset=\".591\" stop-color=\"#777982\"/><stop offset=\".749\" stop-color=\"#87898f\"/><stop offset=\".8\" stop-color=\"#8e8f94\"/><stop offset=\".849\" stop-color=\"#3d3b42\"/><stop offset=\".9\" stop-color=\"#606e84\"/></linearGradient><path d=\"M90.6 25.1s10.3 2.5 11.1 3.2-1.3 4.7-1.7 5.3c-3.3 4-13.6 26.1-13.6 26.1l-9.5-5.4s8.5-15.8 11.5-21.4c1.9-3.8 2.2-7.8 2.2-7.8z\" fill=\"url(#xcode-original-O)\"/><linearGradient id=\"xcode-original-P\" gradientUnits=\"userSpaceOnUse\" x1=\"117.884\" y1=\"29.257\" x2=\"106.863\" y2=\"14.364\"><stop offset=\".27\" stop-color=\"#262b33\"/><stop offset=\".45\" stop-color=\"#74747e\"/><stop offset=\".54\" stop-color=\"#b0b0bc\"/><stop offset=\".73\" stop-color=\"#74747e\"/></linearGradient><path d=\"M114.4 19.9c1.8 1.3 4.2 1 6.1.7 1.3-.2-.7 1.7-2.9 6.1s-2.1 4.7-2.4 4.4c-.3-.3-10.2-5.9-9.9-6.4.4-.5 2-11.4 2.8-11.1 2.9.7 3.4 4.2 6.3 6.3z\" fill=\"url(#xcode-original-P)\"/><linearGradient id=\"xcode-original-Q\" gradientUnits=\"userSpaceOnUse\" x1=\"98.542\" y1=\"30.424\" x2=\"114.815\" y2=\"28.322\"><stop offset=\".14\" stop-color=\"#606e84\"/><stop offset=\".4\" stop-color=\"#9899a5\"/><stop offset=\".73\" stop-color=\"#475768\"/><stop offset=\".92\" stop-color=\"#262b33\"/></linearGradient><path d=\"M99 32.2c.7-1.1 3.9-7.9 9-7.9 2.3 0 6.7 5.8 7.1 6.6.3.7-.7 3.5-1.2 2.2-.6-1.5-3.1-4.7-5.8-4.7s-6.4 3.1-7.3 4.2c-.9 1-2.5.7-1.8-.4z\" fill=\"url(#xcode-original-Q)\"/><linearGradient id=\"xcode-original-R\" gradientUnits=\"userSpaceOnUse\" x1=\"106.128\" y1=\"31.808\" x2=\"104.549\" y2=\"22.854\"><stop offset=\"0\" stop-color=\"#101215\" stop-opacity=\".1\"/><stop offset=\".46\" stop-color=\"#101215\" stop-opacity=\".7\"/><stop offset=\".7\" stop-color=\"#474951\"/><stop offset=\".91\" stop-color=\"#7b7d88\"/></linearGradient><path d=\"M98.8 31.8c.5-.8 2.8-4.3 3.9-5.4s3.9-4 6.3-4.4c2.4-.4 4.9 4.5 4.1 5.5-.6.7-1.6-.1-2.8-1.1-1.2-.9-2-2.7-5.8.2-1.3 1-2.6 1.8-5.6 6.1-.8 1.1-.6-.1-.1-.9z\" fill=\"url(#xcode-original-R)\"/><linearGradient id=\"xcode-original-S\" gradientUnits=\"userSpaceOnUse\" x1=\"58.131\" y1=\"81.721\" x2=\"73.237\" y2=\"89.154\"><stop offset=\".115\" stop-color=\"#2c3952\"/><stop offset=\".374\" stop-color=\"#3d414e\"/><stop offset=\".55\" stop-color=\"#474a54\"/><stop offset=\".754\" stop-color=\"#4e5057\"/><stop offset=\".892\" stop-color=\"#323945\"/><stop offset=\"1\" stop-color=\"#143052\"/></linearGradient><path d=\"M86.4 61c.4-.8.9-2-.2-2.9-1.2-.9-6.8-3.9-7.8-4.1-1-.2-1.8 0-2.2.7-.4.7-31.1 53.3-31.7 54.8-.6 1.5-.7 2.6.2 2.9.9.3 11.2 5.2 12.2 6.3 1 1.1 1.5-.1 1.9-.7 1.9-2.4 27.1-56.2 27.6-57z\" fill=\"url(#xcode-original-S)\"/><linearGradient id=\"xcode-original-T\" gradientUnits=\"userSpaceOnUse\" x1=\"81.508\" y1=\"31.679\" x2=\"93.19\" y2=\"6.047\"><stop offset=\".118\" stop-color=\"#6d7078\" stop-opacity=\"0\"/><stop offset=\".2\" stop-color=\"#6d7078\" stop-opacity=\".7\"/><stop offset=\".34\" stop-color=\"#35363a\"/><stop offset=\".374\" stop-color=\"#1d1f22\"/><stop offset=\".4\" stop-color=\"#101215\"/><stop offset=\".5\" stop-color=\"#16171a\"/><stop offset=\".56\" stop-color=\"#292a2e\"/><stop offset=\".688\" stop-color=\"#4b4d51\"/><stop offset=\".807\" stop-color=\"#63666b\"/><stop offset=\".915\" stop-color=\"#72757b\"/><stop offset=\"1\" stop-color=\"#777a80\"/></linearGradient><path d=\"M99.5 31.6c.5-.7 1.7-2.7 3.2-4.5 1-1.2 6.4-3.8 7.6-8 .7-2.3-.4-4.6-1.9-5.6-5.1-3.1-13.9-8-26.8-8-8.7 0-12.4 2.9-12.4 2.9h4.4l15.3 6 1.9 8s.2 2.7-.7 5.8c-.6 2.5-.8 4-1.7 6.5.7.3 2.3-.8 4.1-.3 1.6.4 2.6 2.6 3.7 1.3 1.9-2.5 2.5-3 3.3-4.1z\" fill=\"url(#xcode-original-T)\"/><linearGradient id=\"xcode-original-U\" gradientUnits=\"userSpaceOnUse\" x1=\"69.064\" y1=\"16.837\" x2=\"91.026\" y2=\"16.837\"><stop offset=\"0\" stop-color=\"#4a4d56\"/><stop offset=\"1\" stop-color=\"#29292d\"/></linearGradient><path d=\"M90.5 25.4C89.7 18 87.9 11 69.1 11.1c1.2-1.2 4.1-2.4 4.1-2.4l-4.1-.3s.6-.5 1.8-.6c11-.9 20.8 1.4 20.1 15.7-.1 2.3-.3 3.3-.5 1.9z\" fill=\"url(#xcode-original-U)\"/><linearGradient id=\"xcode-original-V\" gradientUnits=\"userSpaceOnUse\" x1=\"69.064\" y1=\"11.697\" x2=\"88.054\" y2=\"11.697\"><stop offset=\"0\" stop-color=\"#767880\"/><stop offset=\".41\" stop-color=\"#0c0a0b\"/></linearGradient><path d=\"M69.1 11.1c1.3-.5 3.1-.8 6.5-.6 4.2.2 9.5 1.8 11.7 3.8 1.1 1 1 .2-.2-1.1-3.1-3.6-7.8-4.4-13.9-4.5-.7-.1-3 1.2-4.1 2.4z\" fill=\"url(#xcode-original-V)\"/><linearGradient id=\"xcode-original-W\" gradientUnits=\"userSpaceOnUse\" x1=\"116.332\" y1=\"34.756\" x2=\"123.707\" y2=\"21.982\"><stop offset=\"0\" stop-color=\"#858997\"/><stop offset=\".23\" stop-color=\"#244668\"/><stop offset=\".282\" stop-color=\"#1a3249\"/><stop offset=\".4\" stop-color=\"#040506\"/><stop offset=\".464\" stop-color=\"#313236\"/><stop offset=\".546\" stop-color=\"#65656e\"/><stop offset=\".607\" stop-color=\"#868691\"/><stop offset=\".64\" stop-color=\"#92929e\"/></linearGradient><path d=\"M120.7 20.6l5.5 2.8s-2.1 2.8-3.8 6c-1.8 3.4-3 7.1-3 7.1l-5.3-3.2s1.3-3.6 3.2-7.1c1.5-2.9 3.4-5.6 3.4-5.6z\" fill=\"url(#xcode-original-W)\"/><path d=\"M126.2 23.4c.4.2-.9 3.3-2.8 6.9-1.9 3.6-3.7 6.4-4 6.2-.4-.2.9-3.3 2.8-6.9 1.8-3.6 3.6-6.4 4-6.2z\" fill=\"#bfc0d0\"/></svg>","app-zedindustries":"<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M2.25 1.5a.75.75 0 0 0-.75.75v16.5H0V2.25A2.25 2.25 0 0 1 2.25 0h20.095c1.002 0 1.504 1.212.795 1.92L10.764 14.298h3.486V12.75h1.5v1.922a1.125 1.125 0 0 1-1.125 1.125H9.264l-2.578 2.578h11.689V9h1.5v9.375a1.5 1.5 0 0 1-1.5 1.5H5.185L2.562 22.5H21.75a.75.75 0 0 0 .75-.75V5.25H24v16.5A2.25 2.25 0 0 1 21.75 24H1.655C.653 24 .151 22.788.86 22.08L13.19 9.75H9.75v1.5h-1.5V9.375A1.125 1.125 0 0 1 9.375 8.25h5.314l2.625-2.625H5.625V15h-1.5V5.625a1.5 1.5 0 0 1 1.5-1.5h13.19L21.438 1.5z\"/></svg>","tabler-alert-triangle":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z\" /> <path d=\"M12 16h.01\" /> </svg>","tabler-check":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M5 12l5 5l10 -10\" /> </svg>","tabler-chevron-down":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M6 9l6 6l6 -6\" /> </svg>","tabler-chevron-right":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M9 6l6 6l-6 6\" /> </svg>","tabler-chevron-up":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M6 15l6 -6l6 6\" /> </svg>","tabler-copy":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z\" /> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\" /> </svg>","tabler-dots":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M5 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M19 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> </svg>","tabler-external-link":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6\" /> <path d=\"M11 13l9 -9\" /> <path d=\"M15 4h5v5\" /> </svg>","tabler-filter":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /> <path d=\"M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227\" /> </svg>","tabler-folder":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2\" /> </svg>","tabler-git-branch":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M7 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M7 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M7 8l0 8\" /> <path d=\"M9 18h6a2 2 0 0 0 2 -2v-5\" /> <path d=\"M14 14l3 -3l3 3\" /> </svg>","tabler-git-merge":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M7 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M7 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M7 8l0 8\" /> <path d=\"M7 8a4 4 0 0 0 4 4h4\" /> </svg>","tabler-git-pull-request":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M6 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M6 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M18 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M6 8l0 8\" /> <path d=\"M11 6h5a2 2 0 0 1 2 2v8\" /> <path d=\"M14 9l-3 -3l3 -3\" /> </svg>","tabler-layout-columns":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /> <path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" /> <path d=\"M12 4l0 16\" /> </svg>","tabler-list":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /> <path d=\"M9 6l11 0\" /> <path d=\"M9 12l11 0\" /> <path d=\"M9 18l11 0\" /> <path d=\"M5 6l0 .01\" /> <path d=\"M5 12l0 .01\" /> <path d=\"M5 18l0 .01\" /> </svg>","tabler-message":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M8 9h8\" /> <path d=\"M8 13h6\" /> <path d=\"M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12z\" /> </svg>","tabler-pin":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /> <path d=\"M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4\" /> <path d=\"M9 15l-4.5 4.5\" /> <path d=\"M14.5 4l5.5 5.5\" /> </svg>","tabler-refresh":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" /> </svg>","tabler-search":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" /> </svg>","tabler-settings":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /> </svg>","tabler-terminal-2":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M8 9l3 3l-3 3\" /> <path d=\"M13 15l3 0\" /> <path d=\"M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z\" /> </svg>","tabler-trash":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" /> </svg>","tabler-upload":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 9l5 -5l5 5\" /> <path d=\"M12 4l0 12\" /> </svg>","tabler-x":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" /> </svg>","tool-antigravity":"<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><mask height=\"23\" id=\"lobe-icons-antigravity-0-_R_0_\" maskUnits=\"userSpaceOnUse\" width=\"24\" x=\"0\" y=\"1\"><path d=\"M21.751 22.607c1.34 1.005 3.35.335 1.508-1.508C17.73 15.74 18.904 1 12.037 1 5.17 1 6.342 15.74.815 21.1c-2.01 2.009.167 2.511 1.507 1.506 5.192-3.517 4.857-9.714 9.715-9.714 4.857 0 4.522 6.197 9.714 9.715z\" fill=\"#fff\"></path></mask><g mask=\"url(#lobe-icons-antigravity-0-_R_0_)\"><g filter=\"url(#lobe-icons-antigravity-1-_R_0_)\"><path d=\"M-1.018-3.992c-.408 3.591 2.686 6.89 6.91 7.37 4.225.48 7.98-2.043 8.387-5.633.408-3.59-2.686-6.89-6.91-7.37-4.225-.479-7.98 2.043-8.387 5.633z\" fill=\"#FFE432\"></path></g><g filter=\"url(#lobe-icons-antigravity-2-_R_0_)\"><path d=\"M15.269 7.747c1.058 4.557 5.691 7.374 10.348 6.293 4.657-1.082 7.575-5.653 6.516-10.21-1.058-4.556-5.691-7.374-10.348-6.292-4.657 1.082-7.575 5.653-6.516 10.21z\" fill=\"#FC413D\"></path></g><g filter=\"url(#lobe-icons-antigravity-3-_R_0_)\"><path d=\"M-12.443 10.804c1.338 4.703 7.36 7.11 13.453 5.378 6.092-1.733 9.947-6.95 8.61-11.652C8.282-.173 2.26-2.58-3.833-.848-9.925.884-13.78 6.1-12.443 10.804z\" fill=\"#00B95C\"></path></g><g filter=\"url(#lobe-icons-antigravity-4-_R_0_)\"><path d=\"M-12.443 10.804c1.338 4.703 7.36 7.11 13.453 5.378 6.092-1.733 9.947-6.95 8.61-11.652C8.282-.173 2.26-2.58-3.833-.848-9.925.884-13.78 6.1-12.443 10.804z\" fill=\"#00B95C\"></path></g><g filter=\"url(#lobe-icons-antigravity-5-_R_0_)\"><path d=\"M-7.608 14.703c3.352 3.424 9.126 3.208 12.896-.483 3.77-3.69 4.108-9.459.756-12.883C2.69-2.087-3.083-1.871-6.853 1.82c-3.77 3.69-4.108 9.458-.755 12.883z\" fill=\"#00B95C\"></path></g><g filter=\"url(#lobe-icons-antigravity-6-_R_0_)\"><path d=\"M9.932 27.617c1.04 4.482 5.384 7.303 9.7 6.3 4.316-1.002 6.971-5.448 5.93-9.93-1.04-4.483-5.384-7.304-9.7-6.301-4.316 1.002-6.971 5.448-5.93 9.93z\" fill=\"#3186FF\"></path></g><g filter=\"url(#lobe-icons-antigravity-7-_R_0_)\"><path d=\"M2.572-8.185C.392-3.329 2.778 2.472 7.9 4.771c5.122 2.3 11.042.227 13.222-4.63 2.18-4.855-.205-10.656-5.327-12.955-5.122-2.3-11.042-.227-13.222 4.63z\" fill=\"#FBBC04\"></path></g><g filter=\"url(#lobe-icons-antigravity-8-_R_0_)\"><path d=\"M-3.267 38.686c-5.277-2.072 3.742-19.117 5.984-24.83 2.243-5.712 8.34-8.664 13.616-6.592 5.278 2.071 11.533 13.482 9.29 19.195-2.242 5.713-23.613 14.298-28.89 12.227z\" fill=\"#3186FF\"></path></g><g filter=\"url(#lobe-icons-antigravity-9-_R_0_)\"><path d=\"M28.71 17.471c-1.413 1.649-5.1.808-8.236-1.878-3.135-2.687-4.531-6.201-3.118-7.85 1.412-1.649 5.1-.808 8.235 1.878s4.532 6.2 3.119 7.85z\" fill=\"#749BFF\"></path></g><g filter=\"url(#lobe-icons-antigravity-10-_R_0_)\"><path d=\"M18.163 9.077c5.81 3.93 12.502 4.19 14.946.577 2.443-3.612-.287-9.727-6.098-13.658-5.81-3.931-12.502-4.19-14.946-.577-2.443 3.612.287 9.727 6.098 13.658z\" fill=\"#FC413D\"></path></g><g filter=\"url(#lobe-icons-antigravity-11-_R_0_)\"><path d=\"M-.915 2.684c-1.44 3.473-.97 6.967 1.05 7.804 2.02.837 4.824-1.3 6.264-4.772 1.44-3.473.97-6.967-1.05-7.804-2.02-.837-4.824 1.3-6.264 4.772z\" fill=\"#FFEE48\"></path></g></g><defs><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"17.587\" id=\"lobe-icons-antigravity-1-_R_0_\" width=\"19.838\" x=\"-3.288\" y=\"-11.917\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"1.117\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"38.565\" id=\"lobe-icons-antigravity-2-_R_0_\" width=\"38.9\" x=\"4.251\" y=\"-13.493\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"5.4\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"36.517\" id=\"lobe-icons-antigravity-3-_R_0_\" width=\"40.955\" x=\"-21.889\" y=\"-10.592\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"4.591\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"36.517\" id=\"lobe-icons-antigravity-4-_R_0_\" width=\"40.955\" x=\"-21.889\" y=\"-10.592\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"4.591\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"36.595\" id=\"lobe-icons-antigravity-5-_R_0_\" width=\"36.632\" x=\"-19.099\" y=\"-10.278\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"4.591\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"34.087\" id=\"lobe-icons-antigravity-6-_R_0_\" width=\"33.533\" x=\".981\" y=\"8.758\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"4.363\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"35.276\" id=\"lobe-icons-antigravity-7-_R_0_\" width=\"35.978\" x=\"-6.143\" y=\"-21.659\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"3.954\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"46.523\" id=\"lobe-icons-antigravity-8-_R_0_\" width=\"45.114\" x=\"-11.96\" y=\"-.46\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"3.531\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"24.054\" id=\"lobe-icons-antigravity-9-_R_0_\" width=\"25.094\" x=\"10.485\" y=\".58\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"3.159\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"30.007\" id=\"lobe-icons-antigravity-10-_R_0_\" width=\"33.508\" x=\"5.833\" y=\"-12.467\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"2.669\"></feGaussianBlur></filter><filter color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\" height=\"26.151\" id=\"lobe-icons-antigravity-11-_R_0_\" width=\"22.194\" x=\"-8.355\" y=\"-8.876\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"></feFlood><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"></feBlend><feGaussianBlur result=\"effect1_foregroundBlur_977_115\" stdDeviation=\"3.303\"></feGaussianBlur></filter></defs></svg>","tool-buzz":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 48\" aria-hidden=\"true\"> <mask id=\"tool-buzz-cutouts\"> <rect width=\"64\" height=\"48\" fill=\"white\"/> <circle cx=\"25\" cy=\"14\" r=\"4\" fill=\"black\"/> <circle cx=\"39\" cy=\"14\" r=\"4\" fill=\"black\"/> <rect x=\"23\" y=\"24\" width=\"18\" height=\"5\" fill=\"black\"/> <rect x=\"23\" y=\"35\" width=\"18\" height=\"5\" fill=\"black\"/> </mask> <path d=\"M18 9a8 8 0 0 1 8-8h12a8 8 0 0 1 8 8v3h4a12 12 0 1 1 0 24h-4v3a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8v-3h-4a12 12 0 1 1 0-24h4V9Z\" fill=\"currentColor\" mask=\"url(#tool-buzz-cutouts)\"/> </svg>","tool-claude":"<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path clip-rule=\"evenodd\" d=\"M20.998 10.949H24v3.102h-3v3.028h-1.487V20H18v-2.921h-1.487V20H15v-2.921H9V20H7.488v-2.921H6V20H4.487v-2.921H3V14.05H0V10.95h3V5h17.998v5.949zM6 10.949h1.488V8.102H6v2.847zm10.51 0H18V8.102h-1.49v2.847z\" fill=\"#D97757\" fill-rule=\"evenodd\"></path></svg>","tool-codex":"<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19.503 0H4.496A4.496 4.496 0 000 4.496v15.007A4.496 4.496 0 004.496 24h15.007A4.496 4.496 0 0024 19.503V4.496A4.496 4.496 0 0019.503 0z\" fill=\"#fff\"></path><path d=\"M9.064 3.344a4.578 4.578 0 012.285-.312c1 .115 1.891.54 2.673 1.275.01.01.024.017.037.021a.09.09 0 00.043 0 4.55 4.55 0 013.046.275l.047.022.116.057a4.581 4.581 0 012.188 2.399c.209.51.313 1.041.315 1.595a4.24 4.24 0 01-.134 1.223.123.123 0 00.03.115c.594.607.988 1.33 1.183 2.17.289 1.425-.007 2.71-.887 3.854l-.136.166a4.548 4.548 0 01-2.201 1.388.123.123 0 00-.081.076c-.191.551-.383 1.023-.74 1.494-.9 1.187-2.222 1.846-3.711 1.838-1.187-.006-2.239-.44-3.157-1.302a.107.107 0 00-.105-.024c-.388.125-.78.143-1.204.138a4.441 4.441 0 01-1.945-.466 4.544 4.544 0 01-1.61-1.335c-.152-.202-.303-.392-.414-.617a5.81 5.81 0 01-.37-.961 4.582 4.582 0 01-.014-2.298.124.124 0 00.006-.056.085.085 0 00-.027-.048 4.467 4.467 0 01-1.034-1.651 3.896 3.896 0 01-.251-1.192 5.189 5.189 0 01.141-1.6c.337-1.112.982-1.985 1.933-2.618.212-.141.413-.251.601-.33.215-.089.43-.164.646-.227a.098.098 0 00.065-.066 4.51 4.51 0 01.829-1.615 4.535 4.535 0 011.837-1.388zm3.482 10.565a.637.637 0 000 1.272h3.636a.637.637 0 100-1.272h-3.636zM8.462 9.23a.637.637 0 00-1.106.631l1.272 2.224-1.266 2.136a.636.636 0 101.095.649l1.454-2.455a.636.636 0 00.005-.64L8.462 9.23z\" fill=\"url(#lobe-icons-codex-_R_0_)\"></path><defs><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-codex-_R_0_\" x1=\"12\" x2=\"12\" y1=\"3\" y2=\"21\"><stop stop-color=\"#B1A7FF\"></stop><stop offset=\".5\" stop-color=\"#7A9DFF\"></stop><stop offset=\"1\" stop-color=\"#3941FF\"></stop></linearGradient></defs></svg>","tool-cursor":"<svg fill=\"currentColor\" fill-rule=\"evenodd\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M22.106 5.68L12.5.135a.998.998 0 00-.998 0L1.893 5.68a.84.84 0 00-.419.726v11.186c0 .3.16.577.42.727l9.607 5.547a.999.999 0 00.998 0l9.608-5.547a.84.84 0 00.42-.727V6.407a.84.84 0 00-.42-.726zm-.603 1.176L12.228 22.92c-.063.108-.228.064-.228-.061V12.34a.59.59 0 00-.295-.51l-9.11-5.26c-.107-.062-.063-.228.062-.228h18.55c.264 0 .428.286.296.514z\"></path></svg>","tool-windsurf":"<svg fill=\"currentColor\" fill-rule=\"evenodd\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path clip-rule=\"evenodd\" d=\"M23.78 5.004h-.228a2.187 2.187 0 00-2.18 2.196v4.912c0 .98-.804 1.775-1.76 1.775a1.818 1.818 0 01-1.472-.773L13.168 5.95a2.197 2.197 0 00-1.81-.95c-1.134 0-2.154.972-2.154 2.173v4.94c0 .98-.797 1.775-1.76 1.775-.57 0-1.136-.289-1.472-.773L.408 5.098C.282 4.918 0 5.007 0 5.228v4.284c0 .216.066.426.188.604l5.475 7.889c.324.466.8.812 1.351.938 1.377.316 2.645-.754 2.645-2.117V11.89c0-.98.787-1.775 1.76-1.775h.002c.586 0 1.135.288 1.472.773l4.972 7.163a2.15 2.15 0 001.81.95c1.158 0 2.151-.973 2.151-2.173v-4.939c0-.98.787-1.775 1.76-1.775h.194c.122 0 .22-.1.22-.222V5.225a.221.221 0 00-.22-.222z\"></path></svg>"};
 const DAY = 86400;
 const DEFAULT_ROOTS = ["~/Development", "~/Developer", "~/Projects", "~/projects", "~/Code", "~/code", "~/src", "~/dev", "~/workspace", "~/repos", "~/conductor/repos"];
 const AGENT_STATE = "~/Library/Application Support/xyz.block.buzz.desktop/agents/state";
@@ -64,7 +64,7 @@ export function parseScan(text) {
   const repos = new Map();
   const allRepos = new Map();
   const roots = {};
-  const mtimes = new Map();
+  const mtimes = new Map(), heads = new Map();
   const rows = [];
   for (const line of text.split("\n")) {
     const f = line.split("\t");
@@ -76,6 +76,7 @@ export function parseScan(text) {
     } else if (f[0] === "W") rows.push(f);
     else if (f[0] === "M") {
       const dir = f[2].slice(0, f[2].lastIndexOf("/"));
+      if (f[2].endsWith("/HEAD")) heads.set(dir, Number(f[1]) || 0);
       mtimes.set(dir, Math.max(mtimes.get(dir) || 0, Number(f[1]) || 0));
     }
   }
@@ -85,7 +86,7 @@ export function parseScan(text) {
     const flags = f[5] || "";
     repo.wts.push({
       path: f[2], name: f[2].split("/").pop(), common: f[1], branch: f[3] || "", sha: f[4] || "",
-      locked: flags.includes("locked"), missing: flags.includes("prunable"), mtime: mtimes.get(f[6]) || 0,
+      locked: flags.includes("locked"), missing: flags.includes("prunable"), mtime: mtimes.get(f[6]) || 0, headAt: heads.get(f[6]) || 0,
     });
   }
   return { repos: [...repos.values()].filter((r) => r.wts.length), allRepos: [...allRepos.values()], roots };
@@ -116,7 +117,7 @@ export function parseBranches(text) {
       const ab = (f[5] || "").trim().split(/\s+/);
       const aheadUp = /ahead (\d+)/.exec(track);
       out.branches.set(f[1], {
-        commitAt: Number(f[2]) || 0,
+        commitAt: Number(f[2]) || 0, oid: f[6] || "",
         upstream: f[3] || "",
         gone: track.includes("gone"),
         aheadUpstream: aheadUp ? Number(aheadUp[1]) : 0,
@@ -129,7 +130,7 @@ export function parseBranches(text) {
 }
 
 export function parsePrs(text) {
-  const byBranch = {};
+  const byBranch = Object.create(null);
   const list = [];
   const checks = {};
   let ok = false;
@@ -139,12 +140,12 @@ export function parsePrs(text) {
     try { const part = JSON.parse(chunk); if (Array.isArray(part)) { ok = true; list.push(...part); } } catch { /* one remote failed */ }
   }
   if (!ok) return null;
-  const rank = { MERGED: 3, OPEN: 2, CLOSED: 1 };
+  const rank = { OPEN: 2, MERGED: 1, CLOSED: 1 };
   for (const pr of list) {
     const old = byBranch[pr.headRefName];
     if (!old || (rank[pr.state] || 0) > (rank[old.state] || 0) || (pr.state === old.state && pr.number > old.number))
       byBranch[pr.headRefName] = {
-        number: pr.number, state: pr.state, url: pr.url, title: pr.title || "",
+        number: pr.number, head: pr.headRefOid || "", state: pr.state, url: pr.url, title: pr.title || "",
         draft: !!pr.isDraft, review: pr.reviewDecision || "", checks: checks[pr.url] || "",
       };
   }
@@ -319,35 +320,73 @@ function chatOf(file, { claude, codex }) {
   return { agent: m[2], channel: m[3], ...(thread ? { thread } : {}), kind };
 }
 
-/** What a worktree is, from facts only. `now` is in seconds. */
+// A title describes the work. Paths and Git refs remain exact and searchable.
+export function workTitle(wt, pr, nickname) {
+  if (nickname) return nickname;
+  if (pr?.title && (pr.state === "OPEN" || (pr.head && pr.head === wt.oid))) return pr.title;
+  const branch = wt.branch?.replace(/^[^/]+\//, "");
+  const raw = branch && !/^\d/.test(branch) ? branch : wt.branch || wt.name;
+  const text = raw.replace(/[-_/]+/g, " ").trim().replace(/\bgraphql\b/gi, "GraphQL").replace(/\b(api|ui|ios|ci)\b/gi, word => word.toLowerCase() === "ios" ? "iOS" : word.toUpperCase());
+  return text ? text[0].toUpperCase() + text.slice(1) : wt.name;
+}
+
+export function matchesSearch(r, query) {
+  const text = [r.title, r.wt.name, r.wt.branch, r.wt.path, r.wt.path.replace(/^\/(Users|home)\/[^/]+/, "~"), r.wt.sha, r.repo.main, r.repo.name,
+    r.source, r.tool?.id, r.label, r.pr && `#${r.pr.number} ${r.pr.title}`, ...r.chats.flatMap(c => [c.name, "#" + c.name, c.agentInfo?.name])]
+    .join(" ").toLowerCase();
+  return query.trim().toLowerCase().split(/\s+/).every(word => text.includes(word));
+}
+
+// Recent and older partition the inventory. Needs you and Not in Buzz are shortcuts.
+export function activityOf(r) {
+  const live = r.state === "working" || r.state === "running";
+  const needs = r.state === "error" || (r.pr?.state === "OPEN" &&
+    (r.pr.checks === "failing" || ["APPROVED", "CHANGES_REQUESTED"].includes(r.pr.review)));
+  const recent = live || needs || (!r.wt.missing && (!r.merged || r.dirty > 0) && r.last > 0 && !r.stale);
+  return { recent, needs, outside: recent && !r.wt.missing && !r.chats.length, older: !recent, priority: live ? 0 : needs ? 1 : 2 };
+}
+
+// Give every project a row before showing any project's second branch.
+export function previewCounts(groups, capacity, order) {
+  const counts = groups.map(() => 1);
+  const extra = groups.flatMap((rows, index) => rows.slice(1, 8).map(row => ({ index, row })));
+  extra.sort((a, b) => order(a.row, b.row));
+  for (const { index } of extra.slice(0, Math.max(0, capacity - groups.length))) counts[index]++;
+  return counts;
+}
+
+// Eligibility only opens review. The cleanup helper must still verify the files and HEAD twice.
 export function derive(wt, facts, now, staleDays) {
   const { status, pr, work } = facts;
-  const last = Math.max(wt.mtime || 0, wt.commitAt || 0, status?.changedAt || 0);
+  // Index maintenance alone is not work. Keep its timestamp as an extra removal guard.
+  const last = Math.max(wt.headAt || 0, wt.commitAt || 0, status?.changedAt || 0, facts.linkedAt || 0);
   const days = last ? Math.floor((now - last) / DAY) : null;
-  const dirty = status ? status.n : null;
-  const unpushed = !wt.branch ? (status && status.remoteless != null ? status.remoteless : null)
-    : !wt.known ? null : !wt.upstream || wt.gone ? wt.ahead : wt.aheadUpstream;
-  const base = { days, last, dirty, unpushed, pr: pr || null, ready: false, stale: false };
-  if (wt.missing) return { ...base, state: "missing", label: "Folder deleted", ready: true };
-  if (work && work.state === "working") return { ...base, state: "working", label: "Working" };
-  if (work && work.state === "error") return { ...base, state: "error", label: "Error" };
-  if (dirty === null) return { ...base, state: "idle", label: "" };
-  if (dirty > 0) return { ...base, state: "dirty", label: `${dirty} uncommitted ${dirty === 1 ? "file" : "files"}` };
-  if (!wt.locked && !(work && work.state === "waiting")) {
-    // Ready only when nothing in it exists nowhere else: no changes and no unpushed commits.
-    if (pr && pr.state === "MERGED" && unpushed === 0) return { ...base, state: "ready", label: "Ready to clean", ready: true };
-    if (wt.known && wt.ahead === 0 && days !== null && days >= 1) return { ...base, state: "ready", label: "Ready to clean", ready: true };
-    if (!wt.branch && unpushed === 0 && days !== null && days >= 1) return { ...base, state: "ready", label: "Ready to clean", ready: true };
+  const dirty = status?.n ?? null;
+  const merged = pr?.state === "MERGED" && !!wt.oid && pr.head === wt.oid;
+  const unpushed = !wt.branch ? status?.remoteless ?? null : !wt.known ? null
+    : !wt.upstream || wt.gone ? (merged ? 0 : wt.ahead) : wt.aheadUpstream;
+  const base = { days, last, dirty, unpushed, pr: pr || null, merged, ready: false, stale: days !== null && days >= staleDays };
+  const keep = (state, label, reason = label) => ({ ...base, state, label, reason });
+  if (wt.missing) return keep("missing", "Folder missing", "Locate the folder before changing its Git record.");
+  if (work?.state === "working" || work?.state === "waiting") return keep("working", "Agent active", "A linked agent is still working.");
+  if (facts.running) return keep("running", "In use", "A process is working in this folder.");
+  if (work?.state === "error") return keep("error", "Agent error", "Check the linked chat first.");
+  if (wt.locked) return keep("locked", "Locked", "Git has locked this worktree.");
+  if (dirty === null) return keep("idle", "Status unknown", "Refresh to verify local files.");
+  if (dirty > 0) return keep("dirty", `${dirty} local change${dirty === 1 ? "" : "s"}`, "Commit or move local changes first.");
+  if (!wt.branch) return keep("detached", "No branch", "Create a branch to keep this commit.");
+  if (pr?.state === "OPEN") {
+    if (pr.checks === "failing") return keep("attention", "Checks failing", "Resolve the failing checks first.");
+    if (pr.review === "CHANGES_REQUESTED") return keep("attention", "Changes requested", "The pull request needs changes.");
+    return keep("open", prSummary(pr).split(" · ")[0], `Pull request #${pr.number} is open.`);
   }
-  if (days !== null && days >= staleDays) return { ...base, state: "stale", label: "Stale", stale: true };
-  if (wt.locked) return { ...base, state: "idle", label: "Locked" };
-  if (pr && pr.state === "OPEN") {
-    if (pr.checks === "failing") return { ...base, state: "attention", label: "Checks failing" };
-    if (pr.review === "CHANGES_REQUESTED") return { ...base, state: "attention", label: "Changes requested" };
-    return { ...base, state: "open", label: pr.draft ? "Draft PR" : pr.review === "APPROVED" ? "Approved" : pr.checks === "running" ? "Checks running" : "In review" };
-  }
-  if (unpushed > 0) return { ...base, state: "idle", label: `${unpushed} unpushed` };
-  return { ...base, state: "idle", label: "Clean" };
+  if (unpushed > 0) return keep("idle", `${unpushed} unpushed`, "Local commits need review.");
+  if (!wt.oid || unpushed !== 0) return keep("idle", "Sync unknown", "Refresh to verify the branch and commit.");
+  if (facts.tool?.id === "conductor") return keep("managed", "In Conductor", "Manage this workspace in Conductor.");
+  if (merged || (wt.ahead === 0 && days !== null && days >= 1 && now - (wt.mtime || 0) >= DAY))
+    return { ...base, state: "ready", label: merged ? "Merged" : "On default branch", ready: true,
+      reason: merged ? `This commit was merged in #${pr.number}.` : "The default branch includes this commit." };
+  return keep("idle", base.stale ? "Inactive" : "No changes", "No verified merge yet. Recent work stays here for at least a day.");
 }
 
 export function ago(seconds) {
@@ -375,7 +414,7 @@ export function pluginUpdateState(snapshot, pluginId) {
   return { status, available: !!candidate, candidate, error, checkedAt };
 }
 
-/** Detects which tool created a worktree from known folder paths or Buzz chat links. */
+/** Infers a tool from the folder. A linked conversation alone never proves origin. */
 export function toolOf(wt, chats) {
   const p = String(wt?.path || "").replace(/\\/g, "/");
   if (/(?:^|\/)(?:conductor\/workspaces|\.conductor)\//.test(p))
@@ -393,18 +432,11 @@ export function toolOf(wt, chats) {
   if (/(?:^|\/)\.superset\/worktrees\//.test(p))
     return { id: "superset", name: "Superset", icon: "", row: false };
   const primary = primaryChat(chats);
-  if (/(?:^|\/)\.buzz\//.test(p) || primary) {
+  if (/(?:^|\/)\.buzz\//.test(p)) {
     const harness = primary?.kind ? (HARNESS[primary.kind] || "") : "";
     return { id: "buzz", name: harness ? `Buzz · ${harness}` : "Buzz", icon: "tool-buzz", row: false, mono: true };
   }
   return null;
-}
-
-/** Detail-pane label for a worktree's tool; notes Buzz continuation after handoff. */
-export function toolDetailLabel(tool, chats) {
-  if (!tool) return "";
-  if (tool.id !== "buzz" && Array.isArray(chats) && chats.length > 0) return `${tool.name} · continued in Buzz`;
-  return tool.name;
 }
 
 /** Parses helper `app-icon` output (`M\t<mtime>` if cached icon is current, `I\t<mtime>\t<base64>` if extracted). */
@@ -546,10 +578,10 @@ export function apply(ctx) {
   const nowSec = () => Math.floor(Date.now() / 1000);
 
   // ----- saved state (small: a few hundred short entries) -----
-  let saved = { status: {}, size: {}, prs: {}, links: {}, linksAt: 0, lastApp: {}, repoOrder: [], closed: [], settings: {}, appIcons: {} };
+  let saved = { names: {}, removed: [], status: {}, size: {}, prs: {}, links: {}, linksAt: 0, lastApp: {}, repoOrder: [], closed: [], settings: {}, appIcons: {} };
   try { saved = { ...saved, ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") }; } catch { /* first run */ }
   if (!saved.appIcons || typeof saved.appIcons !== "object") saved.appIcons = {};
-  const settings = () => ({ roots: DEFAULT_ROOTS, staleDays: 14, keepBranches: true, view: "repo", sort: "modified", openNew: true, preferredEditor: "auto", preferredTerminal: "auto", ...saved.settings });
+  const settings = () => ({ roots: DEFAULT_ROOTS, staleDays: 10, view: "auto", sort: "modified", openNew: true, preferredEditor: "auto", preferredTerminal: "auto", ...saved.settings });
   let saveTimer;
   const save = () => {
     clearTimeout(saveTimer);
@@ -566,6 +598,7 @@ export function apply(ctx) {
         filter: typeof raw.filter === "string" ? raw.filter : "all",
         query: typeof raw.query === "string" ? raw.query : "",
         selected: typeof raw.selected === "string" ? raw.selected : null,
+        scope: raw.scope === "all" ? "all" : "recent",
         expanded: Array.isArray(raw.expanded) ? raw.expanded.filter((x) => typeof x === "string") : [],
       };
     } catch {
@@ -578,7 +611,7 @@ export function apply(ctx) {
   };
 
   // ----- store: many small updates become at most ten redraws a second -----
-  const state = { phase: "idle", error: "", repos: [], allRepos: [], rootsStatus: {}, apps: null, terminals: null, toolApps: {}, conductorIds: {}, conductorDbMtime: 0, scannedAt: 0, busy: 0, version: 0, sessions: null, toast: null, update: readUpdate(), updating: false, checkingUpdate: false };
+  const state = { running: new Set(), phase: "idle", error: "", repos: [], allRepos: [], rootsStatus: {}, apps: null, terminals: null, toolApps: {}, conductorIds: {}, conductorDbMtime: 0, scannedAt: 0, busy: 0, version: 0, sessions: null, toast: null, update: readUpdate(), updating: false, checkingUpdate: false };
   let toastTimer;
   const showToast = (text) => {
     clearTimeout(toastTimer);
@@ -605,7 +638,8 @@ export function apply(ctx) {
   const run = async (args, { timeout = 60000, input } = {}) => {
     if (typeof ctx.host.spawn !== "function") throw new Error("Worktrees needs the Buzz desktop app");
     let out = "";
-    const proc = await ctx.host.spawn("wt", { args, onStdout: (d) => { out += d; } });
+    const guarded = ["check", "remove", "restore", "free", "inspect", "running"].includes(args[0]);
+    const proc = await ctx.host.spawn(guarded ? "cleanup" : "wt", { args, onStdout: (d) => { out += d; } });
     current = proc;
     const timer = setTimeout(() => void proc.kill().catch(() => {}), timeout);
     try {
@@ -645,12 +679,12 @@ export function apply(ctx) {
   const allWts = () => state.repos.flatMap((r) => r.wts);
   const signature = (wt) => `${wt.mtime}:${wt.branch || wt.sha}`;
 
-  const queueStatus = (wts) => {
+  const queueStatus = (wts, force) => {
     const now = nowSec();
     const need = wts.filter((wt) => {
       if (wt.missing) return false;
       const hit = saved.status[wt.path];
-      if (!hit || hit.sig !== signature(wt)) return true;
+      if (force || !hit || hit.sig !== signature(wt)) return true;
       // Edits to files don't touch git's index, so recent worktrees are rechecked.
       const recent = now - Math.max(wt.mtime, wt.commitAt || 0, hit.changedAt || 0) < 2 * DAY;
       return now - hit.at > (recent ? 150 : DAY);
@@ -658,7 +692,8 @@ export function apply(ctx) {
     for (let i = 0; i < need.length; i += 6) {
       const batch = need.slice(i, i + 6);
       enqueue(async () => {
-        const { out } = await run(["status", ...batch.map((w) => (w.branch ? w.path : `d:${w.path}`))], { timeout: 120000 });
+        const { out } = await run(["status", ...batch.map((w) => (w.branch ? w.path : `d:${w.path}`))], { timeout: 120000 }).catch(() => ({ out: "" }));
+        for (const w of batch) delete saved.status[w.path];
         const at = nowSec();
         for (const line of out.split("\n")) {
           const f = line.split("\t");
@@ -762,7 +797,7 @@ export function apply(ctx) {
     });
   };
 
-  const BRANCH_FACTS = ["known", "commitAt", "upstream", "gone", "aheadUpstream", "ahead", "behind"];
+  const BRANCH_FACTS = ["known", "oid", "commitAt", "upstream", "gone", "aheadUpstream", "ahead", "behind"];
   /** `force` reads everything again; a quiet scan refreshes without a loading state. */
   const scan = async ({ force = false, quiet = false } = {}) => {
     // A request during a scan runs once more when it ends, so nothing is missed.
@@ -803,22 +838,29 @@ export function apply(ctx) {
       }
       queueAppIcons(allWts(), force);
       queueConductorIds(allWts(), force);
+      // One process snapshot per scan, regardless of the number of worktrees.
+      if (repos.length) enqueue(async () => {
+        const input = allWts().filter(w => !w.missing).map(w => w.path).join("\n") + "\n";
+        const res = await run(["running"], { input, timeout: 10000 }).catch(() => null);
+        if (mine === generation) state.running = new Set(res?.code === 0 ? res.out.split("\n").filter(Boolean) : []);
+      });
       for (const repo of state.repos) {
         enqueue(async () => {
           const names = [...new Set(repo.wts.map((w) => w.branch).filter(Boolean))];
           if (!names.length) return;
-          const res = await run(["branches", repo.common, repo.def, ...names]);
+          const res = await run(["branches", repo.common, repo.def, ...names]).catch(() => ({ out: "" }));
           const { def, branches } = parseBranches(res.out);
           repo.def = def;
           for (const wt of repo.wts) {
             const b = branches.get(wt.branch);
             if (b) Object.assign(wt, b, { known: true });
+            else wt.known = false;
           }
         });
       }
       enqueue(async () => {
+        queueStatus(allWts(), force);
         queueLinks(force);
-        queueStatus(allWts());
         queuePrs(state.repos, force);
         queueSizes(allWts());
       });
@@ -945,7 +987,7 @@ export function apply(ctx) {
       for (const a of [...(snap.agents || []), ...(snap.running || [])])
         agents.set(a.pubkey, { name: a.name, picture: a.picture, owner: a.owner, origin: originOf(a.relay) });
     } catch { /* agents load later */ }
-    try { for (const c of relay()?.session?.channels?.list?.().channels || []) if (c?.id) names.set(c.id, c.name || ""); } catch { /* not connected */ }
+    try { for (const c of relay()?.session?.channels?.list?.().channels || []) if (c?.id && c.name) names.set(c.id, (c.channelType === "dm" || c.channelType === "solo" || c.name.startsWith("#") ? "" : "#") + c.name); } catch { /* not connected */ }
     lookups = { at: state.version, agents, names };
     return lookups;
   };
@@ -1068,17 +1110,14 @@ export function apply(ctx) {
       await (ctx.host.writeClipboardText ? ctx.host.writeClipboardText(text) : navigator.clipboard.writeText(text));
       if (label) showToast(`Copied ${label}`);
       return true;
-    } catch { return false; }
+    } catch { showToast("Couldn’t copy to clipboard"); return false; }
   };
-  const remove = async (items, deleteBranches) => {
-    const failed = [];
-    for (const { wt, repo } of items) {
-      const { code, out } = await run(["remove", repo.main, wt.path, wt.branch, deleteBranches ? "1" : "0"], { timeout: 120000 });
-      if (code !== 0) failed.push({ name: wt.name, reason: out.trim().split("\n").pop() || "git refused" });
-    }
-    await rescan();
-    return failed;
-  };
+  const worktreeArgs = (r) => [r.repo.main, r.wt.path, r.wt.branch, r.wt.oid || r.wt.sha];
+  const reviewArgs = (r) => [...worktreeArgs(r), r.wt.missing ? "missing" : !r.ready ? "manual" : r.merged ? r.pr.head : "", r.repo.def || ""];
+  const reviewReason = r => r.wt.missing ? "Clear only this Git record. Check for moved folders or disconnected drives first."
+    : r.ready ? r.reason : !r.wt.branch ? "Git must find this commit on another branch."
+    : "Merge unconfirmed. The branch stays, including any unpushed commits.";
+  const errorLine = (out) => out.trim().split("\n").pop() || "Check failed. Refresh and try again.";
   const tilde = (path) => path.replace(/^\/(Users|home)\/[^/]+/, "~");
 
   // ----- view helpers -----
@@ -1101,6 +1140,14 @@ export function apply(ctx) {
   const Field = hostUi?.Field || (({ label, description, error, children }) =>
     h("label", { className: "wtp-field" }, h("span", null, label), children, (error || description) && h("span", { className: error ? "wtp-note" : "wtp-meta" }, error || description)));
   const Menu = hostUi?.Menu;
+  const repoLabel = (repo, repos) => repos.some(o => o !== repo && o.name === repo.name) ? tilde(repo.main) : repo.name;
+  const Choice = ({ name, value, options, change }) => hostUi?.Select
+    ? h("div", { className: "wtp-choice" }, h("span", { className: "wtp-meta", "aria-hidden": true }, name),
+        h(hostUi.Select, { label: name, variant: "compact", value, onValueChange: change,
+          options: options.map(([value, label]) => ({ value, label })) }))
+    : h("label", { className: "wtp-line" }, name,
+        h("select", { value, onChange: e => change(e.target.value) },
+          options.map(([key, label]) => h("option", { key, value: key }, label))));
   const Avatar = ({ chat, px = 22 }) => {
     const agent = chat.agentInfo;
     const label = [agent?.name || "Agent", chat.harness].filter(Boolean).join(" · ");
@@ -1111,7 +1158,7 @@ export function apply(ctx) {
   const PrMark = ({ pr }) => {
     if (!pr) return h("span", { className: "wtp-pr" });
     const merged = pr.state === "MERGED";
-    const tone = merged ? "var(--text-categorical-purple)" : pr.state === "CLOSED" || pr.checks === "failing" ? "var(--text-danger)" : pr.draft ? "var(--text-metadata)" : "var(--text-success)";
+    const tone = merged ? "var(--text-categorical-purple)" : pr.state === "CLOSED" || pr.checks === "failing" || pr.review === "CHANGES_REQUESTED" ? "var(--text-danger)" : pr.draft ? "var(--text-metadata)" : "var(--text-success)";
     return h("span", { className: "wtp-pr", style: { color: tone }, title: [`#${pr.number} ${pr.title}`.trim(), prSummary(pr)].filter(Boolean).join(" — ") },
       h(Icon, { name: merged ? "tabler-git-merge" : "tabler-git-pull-request", size: 15 }));
   };
@@ -1125,8 +1172,8 @@ export function apply(ctx) {
       className: cls,
       role: decorative ? undefined : "img",
       "aria-hidden": decorative ? true : undefined,
-      "aria-label": decorative ? undefined : `Created in ${tool.name}`,
-      title: decorative ? undefined : `Created in ${tool.name}`,
+      "aria-label": decorative ? undefined : `Folder matches ${tool.name}`,
+      title: decorative ? undefined : `Folder matches ${tool.name}`,
     };
     if (svgIcon) return h("span", { ...props, dangerouslySetInnerHTML: { __html: svgIcon } });
     return h("span", props, h("img", { src: imgSrc, alt: "" }));
@@ -1139,6 +1186,12 @@ export function apply(ctx) {
     return useMemo(() => {
       const now = nowSec();
       const stale = settings().staleDays;
+      const paths = new Set(allWts().map(w => w.path));
+      const parents = new Set();
+      for (let path of paths) while (path.lastIndexOf("/") > 0) {
+        path = path.slice(0, path.lastIndexOf("/"));
+        if (paths.has(path)) parents.add(path);
+      }
       const rows = [];
       for (const repo of state.repos) {
         const prs = saved.prs[repo.common];
@@ -1147,15 +1200,28 @@ export function apply(ctx) {
           const chats = (saved.links[wt.path] || []).map(describe);
           const tool = toolOf(wt, chats);
           const work = chats.find((c) => c.work?.state === "working")?.work || chats[0]?.work;
-          const facts = { status: saved.status[wt.path], pr: prs?.byBranch?.[wt.branch], work };
+          const hit = saved.status[wt.path];
+          const linkedAt = Math.max(0, ...chats.map(c => c.at || 0));
+          const facts = { status: hit?.sig === signature(wt) ? hit : null, pr: prs?.byBranch?.[wt.branch], work, tool,
+            linkedAt, running: state.running.has(wt.path) };
           const row = { wt, repo, chats, tool, app, kb: saved.size[wt.path]?.kb ?? null, ...derive(wt, facts, now, stale) };
+          row.quiet = row.ready || (row.stale && !["working", "running", "error", "attention", "open"].includes(row.state) && row.pr?.state !== "OPEN");
+          row.linkedTime = linkedAt > 0 && linkedAt === row.last;
           row.when = row.last ? ago(now - row.last) : "";
           row.checking = !wt.missing && row.dirty === null;
-          row.removable = row.state !== "working" && (wt.missing || row.dirty === 0);
+          row.title = workTitle(wt, row.pr, saved.names[wt.path]);
+          row.source = tool?.name || "Local folder";
+          row.ref = wt.branch || `No branch · ${wt.sha.slice(0, 8)}`;
+          if (row.ready && parents.has(wt.path)) {
+            row.ready = false; row.state = "nested"; row.label = "Nested worktree"; row.reason = "Move the nested worktree first.";
+          }
+          row.canReview = !!(wt.oid || wt.sha) && !wt.locked && tool?.id !== "conductor" && !parents.has(wt.path)
+            && (wt.missing || row.dirty === 0) && !["running", "working", "error"].includes(row.state);
+          row.activity = activityOf(row);
           const chat = chats[0];
           const toolIconKey = tool ? (ICONS[tool.icon] ? "svg" : (saved.appIcons?.[tool.id]?.mtime || (saved.appIcons?.[tool.id]?.dataUrl ? "img" : ""))) : "";
-          row.sig = [wt.branch, wt.sha, row.state, row.label, row.checking, row.when, row.kb, row.pr?.number, row.pr?.state, row.pr?.checks, row.pr?.review,
-            tool?.id, tool?.name, toolIconKey, chats.length, chat?.channel, chat?.name, chat?.agentInfo?.picture, chat?.work?.state, app?.id].join("|");
+          row.sig = [settings().sort, !!state.busy, row.title, row.source, wt.oid, wt.locked, wt.branch, wt.sha, row.state, row.label, row.checking, row.when, row.linkedTime, row.kb, row.pr?.number, row.pr?.state, row.pr?.checks, row.pr?.review,
+            tool?.id, tool?.name, toolIconKey, chats.length, chat?.channel, chat?.thread, chat?.agentInfo?.name, chat?.name, chat?.agentInfo?.picture, chat?.work?.state, app?.id].join("|");
           rows.push(row);
         }
       }
@@ -1163,11 +1229,12 @@ export function apply(ctx) {
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [version]);
   };
-  const NATURAL = { modified: "desc", name: "asc", size: "desc" };
+  const NATURAL = { modified: "desc", name: "asc", project: "asc", size: "desc" };
   const sorterFor = (sort, dir) => {
     const base = {
       modified: (a, b) => a.last - b.last,
-      name: (a, b) => a.wt.name.localeCompare(b.wt.name),
+      name: (a, b) => a.title.localeCompare(b.title),
+      project: (a, b) => a.repo.name.localeCompare(b.repo.name),
       size: (a, b) => (a.kb ?? -1) - (b.kb ?? -1),
     }[sort] || ((a, b) => a.last - b.last);
     const sign = dir === "asc" ? 1 : -1;
@@ -1180,12 +1247,19 @@ export function apply(ctx) {
     for (const r of rows) latest[r.repo.common] = Math.max(latest[r.repo.common] || 0, r.last);
     const order = saved.repoOrder || [];
     return [...repos].sort((a, b) => {
+      const pinned = saved.pinned || [];
+      if (pinned.includes(a.common) !== pinned.includes(b.common)) return pinned.includes(a.common) ? -1 : 1;
       const ia = order.indexOf(a.common), ib = order.indexOf(b.common);
       if (ia !== -1 || ib !== -1) return (ia === -1 ? 1e9 : ia) - (ib === -1 ? 1e9 : ib);
       return (latest[b.common] || 0) - (latest[a.common] || 0);
     });
   };
   const moveRepo = (from, to, repos) => {
+    const pinned = saved.pinned || [];
+    if (pinned.includes(from) !== pinned.includes(to)) {
+      showToast("Pinned projects stay at the top. Unpin to move them freely.");
+      return;
+    }
     const list = repos.map((r) => r.common);
     const i = list.indexOf(from), j = list.indexOf(to);
     if (i < 0 || j < 0 || i === j) return;
@@ -1204,7 +1278,7 @@ export function apply(ctx) {
     if (last >= today - 29 * DAY) return "This month";
     return "Older";
   };
-  const PREVIEW = 8;
+  const PREVIEW = 5;
 
   // ----- page -----
   function Page() {
@@ -1228,6 +1302,12 @@ export function apply(ctx) {
     const s = settings();
     const [filter, setFilterState] = useState(() => view.filter);
     const [query, setQueryState] = useState(() => view.query);
+    const [source, setSource] = useState("");
+    const [project, setProject] = useState("");
+    const [scope, changeScope] = useState(view.scope || "recent");
+    const setScope = value => { view.scope = value; saveView(); changeScope(value); };
+    const [page, setPage] = useState(0);
+    const [listHeight, setListHeight] = useState(36);
     const [selected, setSelectedState] = useState(() => view.selected);
     const [expanded, setExpandedState] = useState(() => new Set(view.expanded));
     const setFilter = (next) => setFilterState((old) => {
@@ -1246,16 +1326,16 @@ export function apply(ctx) {
       const value = typeof next === "function" ? next(old) : next;
       view.expanded = [...value]; saveView(); return value;
     });
-    const [dialog, setDialog] = useState(null); // "cleanup" | "settings" | "new" | { remove: row }
+    const [dialog, setDialog] = useState(null);
     const [drag, setDrag] = useState(null); // { from, over }
     const [picked, setPicked] = useState(() => new Set());
+    const scroll = useRef(0);
     const lastPick = useRef(null);
     const listRef = useRef(null);
     const filterRef = useRef(null);
     const searchInputRef = useRef(null);
     const dragRef = useRef(null);
     const visibleRowsRef = useRef([]);
-    useEffect(() => { if (document.activeElement === document.body) listRef.current?.focus({ preventScroll: true }); }, []);
     // Prevent macOS WKWebView autocorrect from rewriting the search term when clicking away to a worktree.
     useEffect(() => {
       const el = searchInputRef.current;
@@ -1265,45 +1345,111 @@ export function apply(ctx) {
       };
       el.addEventListener("beforeinput", blockAutocorrect);
       return () => el.removeEventListener("beforeinput", blockAutocorrect);
-    }, []);
+    }, [!!rows.length, !!dialog]);
     const blurSearch = () => {
       const active = document.activeElement;
       if (active && filterRef.current?.contains(active)) active.blur?.();
     };
 
+    const reset = () => { setFilter("all"); setQuery(""); setSource(""); setProject(""); setSelected(null); };
     const filters = [
-      ["all", "All", () => true],
-      ["working", "Working", (r) => r.state === "working"],
-      ["changes", "Changes", (r) => r.dirty > 0],
-      ["prs", "Open PRs", (r) => r.pr?.state === "OPEN"],
-      ["stale", "Stale", (r) => r.stale],
-      ["ready", "Ready to clean", (r) => r.ready],
-    ].map(([id, label, test]) => ({ id, label, test, count: rows.filter(test).length })).filter((f) => f.id === "all" || f.count > 0 || f.id === filter);
-    const pass = filters.find((f) => f.id === filter)?.test || (() => true);
-    const q = query.trim().toLowerCase();
-    const matches = (r) => pass(r) && (!q || r.wt.name.toLowerCase().includes(q) || r.wt.branch.toLowerCase().includes(q) || r.repo.name.toLowerCase().includes(q)
-      || r.wt.path.toLowerCase().includes(q)
-      || (r.tool && (r.tool.name.toLowerCase().includes(q) || r.tool.id.includes(q)))
-      || (r.pr && (`#${r.pr.number}`.includes(q) || r.pr.title.toLowerCase().includes(q))) || r.chats.some((c) => c.name.toLowerCase().includes(q) || (c.agentInfo?.name || "").toLowerCase().includes(q)));
-    const narrowed = filter !== "all" || !!q;
+      ["all", "All states", () => true],
+      ["working", "Agent active", r => r.state === "working"],
+      ["changes", "Local changes", r => r.dirty > 0],
+      ["unpushed", "Unpushed", r => r.unpushed > 0],
+      ["prs", "Open PRs", r => r.pr?.state === "OPEN"],
+      ["linked", "Linked to Buzz", r => r.chats.length],
+      ["detached", "No branch", r => !r.wt.branch],
+      ["stale", "Inactive", r => r.stale],
+      ["ready", "Cleanup candidates", r => r.ready],
+    ];
+    const pass = filters.find(([id]) => id === filter)?.[2] || (() => true);
+    const narrowed = filter !== "all" || !!query.trim() || !!project || !!source;
+    const matches = r => pass(r) && (!project || r.repo.common === project) && (!source || r.source === source)
+      && (!query.trim() || matchesSearch(r, query));
     const dir = s.dir || NATURAL[s.sort] || "desc";
-    const shown = rows.filter(matches).sort(sorterFor(s.sort, dir));
-    const sortBy = (id) => setSetting(s.sort === id ? { dir: dir === "asc" ? "desc" : "asc" } : { sort: id, dir: NATURAL[id] });
+    const compact = s.view === "overview" || (s.view === "auto" && (rows.length >= 15 || state.repos.length >= 6));
+    const overview = compact || scope === "all";
+    const focused = overview && state.repos.find(r => r.common === project);
+    const filtered = rows.filter(matches);
+    const results = query.trim() || source || filter !== "all";
+    const scopes = [["all", "All"], ...(compact ? [["recent", "Recent"], ["needs", "Needs you"], ["outside", "Not in Buzz"], ["older", "Older"]]
+      : [["recent", s.view === "flat" ? "One list" : "By repo"]])];
+    const inventory = scope === "all" && !focused && !results;
+    const board = inventory && !s.listAll;
+    const table = overview && !focused && (inventory && !board || !!results);
+    const sort = sorterFor(s.sort, dir);
+    const defaultOrder = s.sort === "modified" && dir === "desc";
+    const shown = overview && scope !== "all" && !results ? filtered.filter(r => r.activity[scope]) : filtered;
+    const order = overview && !table && defaultOrder ? (a, b) => a.activity.priority - b.activity.priority || sort(a, b) : sort;
+    shown.sort(order);
+    const sortBy = id => setSetting({ sort: id, dir: NATURAL[id] });
     const repos = orderRepos(state.repos, rows);
     const closed = new Set(saved.closed || []);
+    const [quietOpen, setQuietOpen] = useState(new Set());
+    const [collapsedResults, setCollapsedResults] = useState(new Set());
+    useEffect(() => {
+      setCollapsedResults(new Set()); setPicked(new Set()); lastPick.current = null; setPage(0);
+      scroll.current = 0;
+      if (listRef.current) listRef.current.scrollTop = 0;
+    }, [filter, query, source, project, scope, s.view, s.listAll, s.sort, dir]);
     const now = nowSec();
-    let groups;
-    if (s.view === "repo") {
+    const showProject = key => {
+      setProject(key); setSelected(null);
+      requestAnimationFrame(() => {
+        const el = key ? rootRef.current?.querySelector(".wtp-return")
+          : listRef.current?.querySelector(`[data-group="${CSS.escape(project)}"] .wtp-project-name`);
+        (el || listRef.current)?.focus({ preventScroll: true });
+      });
+    };
+    const pagingRows = !!focused || repos.length === 1;
+    // Row and project gap in rem, matching the overview CSS below.
+    const rowHeight = 2.25, gap = .875;
+    const room = listHeight - 1;
+    const headings = focused && scope === "recent" && !results && defaultOrder;
+    const limit = pagingRows ? Math.max(5, Math.floor((room - (headings ? 5.4 : 2.75)) / rowHeight))
+      : Math.max(10, Math.floor((room + gap) / (rowHeight + gap)));
+    let groups, pageCount = 1, currentPage = 0;
+    if (table) {
+      groups = [{ key: "inventory", rows: shown }];
+    } else if (overview) {
+      const byRepo = new Map();
+      for (const r of shown) {
+        if (!byRepo.has(r.repo)) byRepo.set(r.repo, []);
+        byRepo.get(r.repo).push(r);
+      }
+      const items = repos.filter(repo => byRepo.has(repo));
+      pageCount = board ? 1 : Math.ceil((pagingRows ? shown.length : items.length) / limit);
+      currentPage = Math.max(0, Math.min(page, pageCount - 1));
+      const start = currentPage * limit;
+      const section = board || pagingRows ? items : items.slice(start, start + limit);
+      const capacity = Math.floor((room - (pageCount > 1 ? 3 : 0) - Math.max(0, section.length - 1) * gap) / rowHeight);
+      const counts = board || pagingRows ? [] : previewCounts(section.map(repo => byRepo.get(repo)), capacity, order);
+      groups = section.map((repo, i) => {
+        const all = byRepo.get(repo);
+        const fold = board && items.length > 1 && shown.length > 60 && all.length > 12;
+        const list = board ? fold && !expanded.has(repo.common) ? all.slice(0, 6) : all
+          : pagingRows ? all.slice(start, start + limit) : all.slice(0, counts[i]);
+        const chosen = selected && all.find(r => r.wt.path === selected);
+        if (chosen && !list.includes(chosen) && !pagingRows) list[list.length - 1] = chosen;
+        return { key: repo.common, repo, all, rows: list, fold };
+      });
+    } else if (s.view !== "flat") {
       groups = repos.map((repo) => {
         const all = shown.filter((r) => r.repo === repo);
-        const mine = rows.filter((r) => r.repo === repo);
-        const open = narrowed || !closed.has(repo.common);
-        const full = narrowed || expanded.has(repo.common) || all.length <= PREVIEW + 2;
-        return { key: repo.common, repo, all, open, rows: !open ? [] : full ? all : all.slice(0, PREVIEW), more: open && !full ? all.length - PREVIEW : 0,
-          fewer: open && !narrowed && expanded.has(repo.common) && all.length > PREVIEW + 2,
-          kb: mine.reduce((sum, r) => sum + (r.kb || 0), 0),
-          note: [[mine.filter((r) => r.state === "working").length, "working"], [mine.filter((r) => r.dirty > 0).length, "with changes"], [mine.filter((r) => r.ready).length, "ready to clean"]]
-            .filter(([n]) => n).map(([n, word]) => `${n} ${word}`).join(" · ") };
+        const open = narrowed ? !collapsedResults.has(repo.common) : !closed.has(repo.common);
+        const fold = rows.length > 1 && !narrowed && s.sort === "modified" && dir === "desc";
+        const quiet = fold ? all.filter(r => r.quiet) : [];
+        const active = fold ? all.filter(r => !r.quiet) : all;
+        const full = !fold || expanded.has(repo.common);
+        const main = full ? active : active.slice(0, PREVIEW);
+        const reveal = quietOpen.has(repo.common);
+        const extras = quiet.filter(r => reveal || r.wt.path === selected);
+        return { key: repo.common, repo, all, open, rows: open ? [...main, ...extras] : [],
+          more: open ? active.length - main.length : 0, fewer: open && fold && full && active.length > PREVIEW,
+          quiet: open ? quiet.length : 0, reveal,
+          kb: all.reduce((sum, r) => sum + (r.kb || 0), 0),
+        };
       }).filter((g) => g.all.length);
     } else if (s.sort === "modified" && dir === "desc") {
       const byBucket = new Map();
@@ -1314,21 +1460,23 @@ export function apply(ctx) {
     }
     const visibleRows = groups.flatMap((g) => g.rows);
     visibleRowsRef.current = visibleRows;
-    const ready = rows.filter((r) => r.ready);
-    const measured = rows.filter((r) => r.kb != null);
-    const total = measured.reduce((sum, r) => sum + r.kb, 0);
-    const working = rows.filter((r) => r.state === "working").length;
-    const detail = selected && rows.find((r) => r.wt.path === selected);
+
+    const disk = list => {
+      const kb = list.filter(r => r.kb != null);
+      return kb.length ? size(kb.reduce((sum, r) => sum + r.kb, 0)) + (kb.length < list.length ? "+" : "") : "";
+    };
+    const detail = selected && (overview ? shown : visibleRows).find(r => r.wt.path === selected);
     // Selection only holds worktrees that still exist.
-    const pickedRows = rows.filter((r) => picked.has(r.wt.path));
+    const pickedRows = visibleRows.filter((r) => picked.has(r.wt.path));
     const pick = (path, range) => {
+      const anchor = lastPick.current;
       setPicked((old) => {
         const next = new Set(old);
         const list = visibleRowsRef.current;
-        const from = range && lastPick.current ? list.findIndex((r) => r.wt.path === lastPick.current) : -1;
+        const from = range && anchor ? list.findIndex((r) => r.wt.path === anchor) : -1;
         const to = list.findIndex((r) => r.wt.path === path);
         if (from >= 0 && to >= 0) {
-          const on = !old.has(path) || old.has(lastPick.current);
+          const on = !old.has(path) || old.has(anchor);
           for (const r of list.slice(Math.min(from, to), Math.max(from, to) + 1)) if (on) next.add(r.wt.path); else next.delete(r.wt.path);
         } else if (next.has(path)) next.delete(path); else next.add(path);
         return next;
@@ -1338,20 +1486,21 @@ export function apply(ctx) {
     const [copiedPaths, setCopiedPaths] = useState(false);
     const copyPaths = async () => { if (await copyText(pickedRows.map((r) => r.wt.path).join("\n"))) { setCopiedPaths(true); setTimeout(() => setCopiedPaths(false), 1500); } };
     const toggleGroup = (common) => {
-      const next = new Set(saved.closed || []);
+      const next = new Set(narrowed ? collapsedResults : saved.closed || []);
       if (next.has(common)) next.delete(common); else next.add(common);
+      if (narrowed) return setCollapsedResults(next);
       saved.closed = [...next]; save(); emit();
     };
 
     const onKey = (e) => {
-      if (e.metaKey || e.ctrlKey) return;
-      if (e.target.closest("input, textarea, [role=dialog]")) { if (e.key === "Escape") e.target.blur?.(); return; }
+      if (dialog || e.metaKey || e.ctrlKey || !rootRef.current?.contains(e.target)) return;
+      if (e.target.closest("input, textarea, select, [role=dialog], [role=menu], [role=listbox]")) { if (e.key === "Escape") e.target.blur?.(); return; }
       const i = visibleRows.findIndex((r) => r.wt.path === selected);
       const selectRow = (r) => { if (!r) return; setSelected(r.wt.path); listRef.current?.querySelector(`[data-path="${CSS.escape(r.wt.path)}"]`)?.scrollIntoView({ block: "nearest" }); };
       if (e.key === "ArrowDown" || e.key === "j") { e.preventDefault(); selectRow(visibleRows[Math.min(visibleRows.length - 1, i + 1)]); }
       else if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); selectRow(visibleRows[Math.max(0, i - 1)]); }
-      else if (e.key === "Escape") { if (picked.size) setPicked(new Set()); else setSelected(null); }
-      else if (e.key === "x" && selected) { e.preventDefault(); pick(selected, e.shiftKey); }
+      else if (e.key === "Escape") { if (pickedRows.length) setPicked(new Set()); else if (detail) closeDetail(); else if (focused) showProject(""); }
+      else if (e.key === "x" && detail) { e.preventDefault(); pick(selected, e.shiftKey); }
       else if (e.key === "/") { e.preventDefault(); searchInputRef.current?.focus(); }
       else if (e.key === "?") { e.preventDefault(); setDialog((d) => (d === "shortcuts" ? null : "shortcuts")); }
       else if (e.key === "n") { e.preventDefault(); setDialog("new"); }
@@ -1360,7 +1509,7 @@ export function apply(ctx) {
       else if (e.key === "c") { const chat = primaryChat(detail.chats); if (chat) openChat(chat); else setDialog({ handoff: detail }); }
       else if (e.key === "f") void finder(detail.wt);
       else if (e.key === "t") void terminal(detail.wt);
-      else if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); setDialog({ remove: picked.size ? pickedRows : [detail] }); }
+      else if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); setDialog({ remove: pickedRows.length ? pickedRows : [detail] }); }
     };
 
     // Drag a repo heading to reorder. Pointer events, because they work in every webview.
@@ -1371,7 +1520,8 @@ export function apply(ctx) {
         if (!d) return;
         if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return;
         if (!d.moved) { d.moved = true; e.currentTarget.setPointerCapture?.(e.pointerId); }
-        const over = document.elementFromPoint(e.clientX, e.clientY)?.closest?.("[data-repo]")?.getAttribute("data-repo") || null;
+        const target = document.elementFromPoint(e.clientX, e.clientY)?.closest?.("[data-repo],[data-group]");
+        const over = target?.dataset.repo || target?.dataset.group;
         setDrag((old) => (old?.from === d.from && old?.over === over ? old : { from: d.from, over }));
       },
       onPointerUp: () => {
@@ -1387,16 +1537,60 @@ export function apply(ctx) {
       onPointerCancel: () => { dragRef.current = null; setDrag(null); },
     });
 
-    const row = (r, flat) => h(Row, { key: r.wt.path, r, sig: r.sig, flat, compact: !!detail, selected: r.wt.path === selected,
+    const row = (r, flat) => h(Row, { key: r.wt.path, r, sig: r.sig, flat, compact: overview, table, board, selected: r.wt.path === selected,
       picked: picked.has(r.wt.path), onPick: pick, onSelect: setSelected, onRemove: (item) => setDialog({ remove: [item] }), onHandoff: (item) => setDialog({ handoff: item }) });
-
-    return h("div", { className: "wtp", ref: rootRef, onKeyDown: onKey },
-      h("style", null, STYLE),
-      h("header", { className: "wtp-head" },
-        h("div", { className: "wtp-head-left" },
-          h("h1", null, "Worktrees"),
-          h("span", { className: "wtp-meta" }, state.phase === "idle" ? "" : [`${rows.length}`, measured.length ? `${size(total)}${measured.length < rows.filter((r) => !r.wt.missing).length ? " so far" : ""}` : "", working ? `${working} working` : ""].filter(Boolean).join(" · "))),
-        h("div", { className: "wtp-search", ref: filterRef },
+    const returnTo = useRef(null);
+    const closeDetail = () => {
+      returnTo.current = listRef.current?.querySelector(`[data-path="${CSS.escape(selected)}"] .wtp-name`);
+      setSelected(null);
+    };
+    useEffect(() => {
+      if (selected === null && returnTo.current) {
+        returnTo.current.focus({ preventScroll: true });
+        returnTo.current = null;
+      }
+    }, [selected]);
+    const sortOptions = [["modified", "Last activity"], ["name", "Name"], ["project", "Project"], ["size", "Disk size"]];
+    const applied = [!overview && project && repos.find(r => r.common === project)?.name, source, filter !== "all" && filters.find(([id]) => id === filter)?.[1]].filter(Boolean);
+    const review = dialog === "cleanup" || dialog?.remove;
+    useEffect(() => {
+      if (!review && listRef.current) {
+        listRef.current.scrollTop = scroll.current;
+        if (document.activeElement === document.body) listRef.current.focus({ preventScroll: true });
+      }
+    }, [!!review]);
+    // Time tabs never silently narrow the cleanup review. Explicit search and filters do.
+    const targets = dialog?.remove || (overview ? filtered : shown);
+    React.useLayoutEffect(() => {
+      const list = listRef.current;
+      if (!overview || !list) return;
+      const measure = () => {
+        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        if (list.clientHeight) setListHeight(list.clientHeight / rem);
+      };
+      measure();
+      const observer = new ResizeObserver(measure);
+      observer.observe(list);
+      return () => observer.disconnect();
+    }, [overview, !!review]);
+    const actions = [
+      { label: "Refresh worktrees", disabled: state.phase === "scanning", onSelect: () => { void scan({ force: true }); void refreshPluginUpdates(false); } },
+      { label: "Folders & settings", onSelect: () => setDialog("settings") },
+      { label: "Keyboard shortcuts", onSelect: () => setDialog("shortcuts") },
+    ];
+    const sectionFor = r => r.activity.priority < 2 ? "Working now or needs you"
+      : r.days === 0 ? "Last 24 hours" : r.days < 7 ? "Last 7 days" : "Earlier";
+    const pinned = saved.pinned || [];
+    const kept = pinned.includes(project);
+    const pin = () => { saved.pinned = kept ? pinned.filter(key => key !== project) : [...pinned, project]; save(); emit(); };
+    const header = h("header", { className: "wtp-top" },
+      focused && h("button", { type: "button", className: "wtp-link wtp-return", onClick: () => showProject("") }, "← All projects"),
+      h("h1", { title: focused ? focused.main : undefined }, focused ? repoLabel(focused, repos) : "Worktrees"),
+      focused && h("button", { type: "button", className: "wtp-link wtp-keep", "aria-pressed": kept, onClick: pin }, h(Icon, { name: "tabler-pin", size: 15 }), kept ? "Kept at top" : "Keep at top"),
+      state.busy > 0 && h("span", { className: "wtp-spin", role: "status", "aria-label": "Checking worktrees" }),
+      state.update?.available && h(Button, { size: "sm", variant: "subtle", loading: state.updating, onClick: () => void applyPluginUpdate() }, "Update"),
+      h("span", { className: "wtp-grow" }),
+      rows.length > 0 && h("div", { className: "wtp-search", ref: filterRef },
           h(Icon, { name: "tabler-search", size: 15 }),
           h("input", {
             ref: searchInputRef,
@@ -1405,7 +1599,7 @@ export function apply(ctx) {
             name: "worktrees-filter",
             className: "wtp-search-input",
             value: query,
-            placeholder: "Search worktrees…",
+            placeholder: focused ? "Search this project" : "Search worktrees",
             "aria-label": "Filter worktrees",
             autoComplete: "off",
             autoCorrect: "off",
@@ -1414,60 +1608,112 @@ export function apply(ctx) {
             "data-1p-ignore": "true",
             "data-lpignore": "true",
             "data-form-type": "other",
-            onChange: (e) => setQuery(e.target.value),
+            onChange: (e) => { setSelected(null); setQuery(e.target.value); },
           }),
           query
             ? h(React.Fragment, null,
-                h("span", { className: "wtp-search-count", "aria-live": "polite" }, `${shown.length}`),
                 h("button", {
                   type: "button",
                   className: "wtp-search-clear",
                   "aria-label": "Clear search",
                   title: "Clear search",
                   onMouseDown: (e) => e.preventDefault(),
-                  onClick: () => { setQuery(""); searchInputRef.current?.focus(); },
+                  onClick: () => { setSelected(null); setQuery(""); searchInputRef.current?.focus(); },
                 }, h(Icon, { name: "tabler-x", size: 13 })))
             : h("kbd", { className: "wtp-search-key", "aria-hidden": true }, "/")),
-        h("div", { className: "wtp-head-right", onMouseDown: blurSearch },
-          state.busy > 0 && h("span", { className: "wtp-meta wtp-busy", role: "status" }, h("span", { className: "wtp-spin" }), "Checking"),
-          state.update?.available && h("button", {
-            type: "button",
-            className: "wtp-update-pill",
-            disabled: state.updating,
-            title: "A newer version of Worktrees is available — click to review and update",
-            onClick: () => void applyPluginUpdate(),
-          }, h("span", { className: "wtp-update-dot", "aria-hidden": true }), state.updating ? "Updating…" : "Update"),
-          h(IconButton, { icon: "tabler-refresh", label: "Check everything again", disabled: state.phase === "scanning", onClick: () => { void scan({ force: true }); void refreshPluginUpdates(false); } }),
-          h(IconButton, { icon: "tabler-settings", label: "Folders & settings", onClick: () => setDialog("settings") }),
-          h("button", { type: "button", className: "wtp-ib wtp-qmark", "aria-label": "Keyboard shortcuts (?)", title: "Keyboard shortcuts (?)", onClick: () => setDialog("shortcuts") }, "?"),
-          ready.length > 0 && h(Button, { size: "sm", variant: "subtle", onClick: () => setDialog("cleanup") }, `Clean up ${ready.length}`),
-          h(Button, { size: "sm", variant: "prominent", onClick: () => setDialog("new"), title: "New worktree (n)" }, "New"))),
-      h("div", { className: "wtp-bar", onMouseDown: blurSearch },
-        h("div", { className: "wtp-chips", role: "tablist", "aria-label": "Show" },
-          filters.map((f) => h("button", { key: f.id, type: "button", role: "tab", "aria-selected": filter === f.id, className: "wtp-chip", onClick: () => setFilter(f.id) }, f.label, h("span", null, f.count)))),
+      rows.length > 0 && h(IconButton, { icon: "tabler-filter", label: applied.length ? `Filters (${applied.length})` : "Filters and sorting", onClick: () => setDialog("filters") }),
+      (rows.length > 0 || saved.removed.length > 0) && h(Button, { variant: "subtle", onClick: () => setDialog("cleanup") }, "Clean up"),
+      rows.length > 0 && h(Button, { variant: "prominent", onClick: () => setDialog("new"), title: "New worktree (n)", "aria-label": "New worktree" }, h("span", null, "New", h("span", { className: "wtp-long" }, " worktree"))),
+      Menu ? h(Menu, { "aria-label": "Worktree options", align: "end", items: actions })
+        : h("details", null, h("summary", null, "More"), actions.map(a => h(Button, { key: a.label, disabled: a.disabled, onClick: a.onSelect }, a.label))));
+    return h("div", { className: "wtp", ref: rootRef, onKeyDown: onKey },
+      h("style", null, STYLE),
+      review ? h(Cleanup, { rows, targets, scoped: narrowed && !dialog?.remove, direct: !!dialog?.remove,
+        onClose: r => {
+          if (r) {
+            if (!matches(r)) reset();
+            if (overview) { setProject(r.repo.common); setScope(r.activity.recent ? "recent" : "older"); }
+            if (narrowed) setCollapsedResults(new Set());
+            saved.closed = saved.closed.filter(key => key !== r.repo.common);
+            setExpanded(old => new Set(old).add(r.repo.common));
+            setSelected(r.wt.path);
+          }
+          setPicked(new Set()); setDialog(null);
+        } })
+        : h(React.Fragment, null, header,
+      dialog === "filters" && h(Dialog, {
+        open: true, title: "Filters and sorting", description: "Last scan " + exact(state.scannedAt),
+        onOpenChange: open => { if (!open) setDialog(null); },
+        actions: [h(Button, { key: "reset", variant: "subtle", disabled: !narrowed, onClick: reset }, "Clear all"),
+          h(Button, { key: "done", variant: "prominent", onClick: () => setDialog(null) }, `Show ${shown.length}`)],
+      }, h("div", { className: "wtp-options" },
+            h(Choice, { name: "Repository", value: project, change: setProject,
+              options: [["", "All repos"], ...repos.map(repo => [repo.common, repoLabel(repo, repos)])] }),
+            h(Choice, { name: "Tool", value: source, change: setSource,
+              options: [["", "All tools"], ...Array.from(new Set(rows.map(r => r.source))).sort().map(t => [t, t])] }),
+            h(Choice, { name: "Status", value: filter, change: setFilter, options: filters.map(([id, name, test]) => [id, `${name} (${rows.filter(test).length})`]) }),
+            h(Choice, { name: "Layout", options: [["auto", "Automatic"], ["overview", "Overview"], ["repo", "By repo"], ["flat", "One list"]], value: s.view, change: value => { setScope("recent"); setSetting({ view: value }); } }),
+            h(Choice, { name: "Sort by", value: s.sort, change: sortBy, options: sortOptions }),
+            h(Choice, { name: "Order", value: dir, options: [["asc", "Ascending"], ["desc", "Descending"]], change: dir => setSetting({ dir }) }))),
+      rows.length > 0 && h("div", { className: "wtp-views" },
+        results ? h(React.Fragment, null, h("span", { role: "status" }, `${shown.length} result${shown.length === 1 ? "" : "s"} across all dates`),
+            applied.length > 0 && h("button", { className: "wtp-applied", "aria-label": "Clear filters", onClick: () => { setFilter("all"); setSource(""); if (!overview) setProject(""); } },
+              applied.join(" · "), h(Icon, { name: "tabler-x", size: 14 })))
+          : h("div", { role: "group", "aria-label": "Activity" }, scopes.map(([id, label]) =>
+            h("button", { key: id, type: "button", "aria-pressed": scope === id, title: compact && id === "recent" ? `Last ${s.staleDays} days and ongoing work` : undefined,
+              onClick: () => { if (scope !== id) { setScope(id); setSelected(null); } } },
+              label, (id === "all" || compact) && h("span", { className: id === "all" ? "wtp-total" : "" }, id === "all" ? filtered.length : filtered.filter(r => r.activity[id]).length)))),
         h("span", { className: "wtp-grow" }),
-        h("div", { className: "wtp-seg", role: "group", "aria-label": "Layout" },
-          [["repo", "By repo"], ["flat", "One list"]].map(([id, label]) => h("button", { key: id, type: "button", "aria-pressed": s.view === id, onClick: () => setSetting({ view: id }) }, label)))),
+        inventory && h("div", { className: "wtp-modes" },
+          h("span", { title: "Total measured disk usage" }, disk(shown)),
+          h("div", { role: "group", "aria-label": "All worktrees layout", className: "wtp-seg" },
+            [["By project", "tabler-layout-columns"], ["One list", "tabler-list"]].map(([label, icon], i) =>
+              h("button", { key: label, type: "button", title: label, "aria-label": label, "aria-pressed": i ? table : board,
+                onClick: () => setSetting({ listAll: !!i }) }, h(Icon, { name: icon, size: 16 }))))),
+        !results && compact && scope === "recent" && h("span", { className: "wtp-scope-note" }, `Last ${s.staleDays} days + ongoing`)),
       h("div", { className: "wtp-body", onMouseDown: blurSearch },
-        h("div", { className: picked.size ? "wtp-list wtp-picking" : "wtp-list", ref: listRef, role: "listbox", "aria-label": "Worktrees", "aria-multiselectable": true, tabIndex: -1 },
-          h("div", { className: "wtp-cols" },
-            h(SortHead, { id: "name", label: "Worktree", className: "wtp-c-name", s, dir, onSort: sortBy }),
-            h("span", { className: "wtp-c-chat" }, "Chat"),
-            !detail && h("span", { className: "wtp-c-status" }, "Status"),
-            h(SortHead, { id: "modified", label: "Modified", className: "wtp-c-time", s, dir, onSort: sortBy }),
-            !detail && h("span", { className: "wtp-pr" }),
-            h(SortHead, { id: "size", label: "Size", className: "wtp-c-size", s, dir, onSort: sortBy })),
+        h("div", { className: ["wtp-list", pickedRows.length && "wtp-picking", overview && "wtp-overview", table && "wtp-table"].filter(Boolean).join(" "), ref: listRef, onScroll: e => { scroll.current = e.currentTarget.scrollTop; }, role: "region", "aria-label": "Worktrees", tabIndex: -1 },
           state.phase === "error" ? h("div", { className: "wtp-empty", role: "alert" }, h("p", null, state.error), h(Button, { size: "sm", variant: "subtle", onClick: () => void scan({ force: true }) }, "Try again"))
             : state.phase !== "ready" && !rows.length ? h("p", { className: "wtp-empty" }, "Looking for worktrees…")
             : !rows.length ? h(EmptyOnboarding, { allRepos: state.allRepos, onNew: () => setDialog("new"), onSettings: () => setDialog("settings") })
-            : !shown.length ? h("div", { className: "wtp-empty" }, h("p", null, "Nothing matches."), h(Button, { size: "sm", variant: "subtle", onClick: () => { setFilter("all"); setQuery(""); } }, "Show all"))
-            : groups.map((g) => {
+            : overview && !shown.length && !results ? h("div", { className: "wtp-empty", role: "status" },
+                h("p", null, {recent: "No recent work here. Older worktrees are still available.", older: "No older or finished worktrees.", outside: "No recent worktrees without a linked chat.", needs: "No reviews, failing checks or agent errors to address."}[scope]),
+                h(Button, { size: "sm", variant: "subtle", onClick: () => setScope(scope === "recent" ? "older" : "recent") }, scope === "recent" ? "See older worktrees" : "Back to recent"))
+            : !shown.length ? h("div", { className: "wtp-empty" }, h("p", null, "No worktrees match these filters."), h(Button, { size: "sm", variant: "subtle", onClick: () => { reset(); setScope("all"); } }, "Show all worktrees"))
+            : h("div", { className: board ? "wtp-inventory" : undefined },
+              table && h("div", { className: "wtp-columns" }, [["name", "Name"], ["project", "Project"], ["size", "Size"], ["modified", "Activity"]].map(([id, label]) =>
+                h("button", { type: "button", key: id, className: "wtp-sort-" + id,
+                  title: s.sort === id ? `Sorted ${dir === "asc" ? "ascending" : "descending"}` : "Sort by " + label,
+                  onClick: () => s.sort === id ? setSetting({ dir: dir === "asc" ? "desc" : "asc" }) : sortBy(id) },
+                  label, s.sort === id && h(Icon, { name: dir === "asc" ? "tabler-chevron-up" : "tabler-chevron-down", size: 13 })))),
+              groups.map((g) => {
               if (!g.repo) return h("section", { key: g.key }, g.label && h("div", { className: "wtp-bucket" }, g.label, h("span", null, g.rows.length)), g.rows.map((r) => row(r, true)));
               const { repo } = g;
+              if (overview) return h("section", { key: g.key, className: focused ? "wtp-project" : board ? "wtp-tile" : "wtp-lane", "data-group": repo.common, "data-drop": drag?.over === repo.common || undefined, "data-large": board && g.rows.length > 15 || undefined },
+                !focused && h("button", { type: "button", className: "wtp-project-name", title: tilde(repo.main) + " · Drag or use Alt + ↑ / ↓ to reorder",
+                  ...groupPointer(repo), onKeyDown: e => {
+                    if (!e.altKey || !["ArrowUp", "ArrowDown"].includes(e.key)) return;
+                    e.preventDefault(); e.stopPropagation();
+                    const to = groups[groups.indexOf(g) + (e.key === "ArrowUp" ? -1 : 1)];
+                    if (to) moveRepo(repo.common, to.repo.common, repos);
+                  },
+                  "aria-label": `Open ${repoLabel(repo, repos)}, ${g.all.length} worktree${g.all.length === 1 ? "" : "s"}`,
+                  onClick: () => { if (!dragRef.current?.swallow) showProject(repo.common); } },
+                  h("b", null, repoLabel(repo, repos)),
+                  (board || g.all.length > g.rows.length) && h("span", null, g.all.length),
+                  (pinned.includes(repo.common) || !board) && h(Icon, { name: pinned.includes(repo.common) ? "tabler-pin" : "tabler-chevron-right", size: 14 }),
+                  board && h("span", { className: "wtp-disk" }, disk(g.all))),
+                h("div", { className: "wtp-tasks" }, g.rows.map((r, i) => {
+                  if (!headings) return row(r, false);
+                  const heading = sectionFor(r);
+                  return h(React.Fragment, { key: r.wt.path },
+                    (!i || heading !== sectionFor(g.rows[i - 1])) && h("h3", null, heading), row(r, false));
+                })), g.fold && h("button", { type: "button", className: "wtp-more", "aria-expanded": expanded.has(g.key),
+                  onClick: () => setExpanded(old => { const next = new Set(old); if (next.has(g.key)) next.delete(g.key); else next.add(g.key); return next; }) },
+                  expanded.has(g.key) ? "Show fewer" : `Show ${g.all.length - g.rows.length} more`));
               const i = repos.indexOf(repo);
               return h("section", { key: g.key, "data-repo": repo.common, className: drag && drag.over === repo.common && drag.from !== repo.common ? "wtp-drop" : drag?.from === repo.common ? "wtp-dragging" : "" },
                 h("div", { className: "wtp-group", title: `${tilde(repo.main)} — drag to reorder`, ...groupPointer(repo) },
-                  h("span", { className: "wtp-grip", "aria-hidden": true }, "⋮⋮"),
                   h("button", { type: "button", className: "wtp-group-toggle", "aria-expanded": g.open,
                     onClick: () => { if (dragRef.current?.swallow) return; toggleGroup(repo.common); },
                     onKeyDown: (e) => {
@@ -1475,28 +1721,38 @@ export function apply(ctx) {
                       if (e.key === "ArrowUp" && i > 0) { e.preventDefault(); e.stopPropagation(); moveRepo(repo.common, repos[i - 1].common, repos); }
                       if (e.key === "ArrowDown" && i < repos.length - 1) { e.preventDefault(); e.stopPropagation(); moveRepo(repo.common, repos[i + 1].common, repos); }
                     } },
-                    h(Icon, { name: g.open ? "tabler-chevron-down" : "tabler-chevron-right", size: 14 }), repo.name),
-                  h("span", { className: "wtp-meta" }, [g.all.length, g.kb ? size(g.kb) : "", g.note].filter(Boolean).join(" · "))),
+                    h("span", { className: "wtp-root" }), repoLabel(repo, repos), !g.open && ` (${g.all.length})`),
+                  h("span", { className: "wtp-grow" }),
+                  s.sort === "size" && g.kb > 0 && h("span", { className: "wtp-meta" }, size(g.kb))),
                 g.rows.map((r) => row(r, false)),
                 g.more > 0 && h("button", { type: "button", className: "wtp-more", onClick: () => setExpanded((old) => new Set(old).add(repo.common)) }, `Show ${g.more} more`),
-                g.fewer && h("button", { type: "button", className: "wtp-more", onClick: () => setExpanded((old) => { const next = new Set(old); next.delete(repo.common); return next; }) }, "Show fewer"));
-            }),
+                g.fewer && h("button", { type: "button", className: "wtp-more", onClick: () => setExpanded((old) => { const next = new Set(old); next.delete(repo.common); return next; }) }, "Show fewer"),
+                g.quiet > 0 && h("button", { type: "button", className: "wtp-more", "aria-expanded": g.reveal,
+                  onClick: () => {
+                    if (g.reveal && detail?.repo === repo && detail.quiet) setSelected(null);
+                    setQuietOpen(old => { const next = new Set(old); if (g.reveal) next.delete(g.key); else next.add(g.key); return next; });
+                  } }, h(Icon, { name: g.reveal ? "tabler-chevron-down" : "tabler-chevron-right", size: 14 }),
+                  g.reveal ? "Hide finished and quiet" : `${g.quiet} finished or quiet`));
+            })),
+          pageCount > 1 && h("nav", { className: "wtp-pager", "aria-label": "Worktree pages" },
+            [-1, 0, 1].map(step => step ? h(Button, { key: step, variant: "ghost", size: "sm",
+              disabled: currentPage + step < 0 || currentPage + step >= pageCount,
+              "aria-label": step < 0 ? "Previous page" : "Next page", onClick: () => {
+                setPage(currentPage + step); setSelected(null); setPicked(new Set()); listRef.current.scrollTop = 0;
+              } }, step < 0 ? "← Previous" : "Next →")
+              : h("span", { key: "count", role: "status" }, `${currentPage + 1} of ${pageCount}`))),
           pickedRows.length > 0 && h("div", { className: "wtp-selbar", role: "toolbar", "aria-label": "Selected worktrees" },
             h("span", null, `${pickedRows.length} selected`),
             h("span", { className: "wtp-grow" }),
             h("button", { type: "button", className: "wtp-selbtn", onClick: copyPaths }, copiedPaths ? "Copied" : "Copy paths"),
-            h("button", { type: "button", className: "wtp-selbtn wtp-danger", onClick: () => setDialog({ remove: pickedRows }) }, "Remove…"),
+            h("button", { type: "button", className: "wtp-selbtn", onClick: () => setDialog({ remove: pickedRows }) }, "Review cleanup"),
             h(IconButton, { icon: "tabler-x", label: "Clear selection (Esc)", onClick: () => setPicked(new Set()) }))),
-        detail && h(Detail, { key: detail.wt.path, r: detail, onClose: () => setSelected(null), onRemove: () => setDialog({ remove: [detail] }), onHandoff: () => setDialog({ handoff: detail }) })),
-      dialog === "cleanup" && h(Cleanup, { rows, onClose: () => setDialog(null) }),
+        detail && h(Detail, { key: detail.wt.path, r: detail, onClose: closeDetail, onRemove: () => setDialog({ remove: [detail] }), onHandoff: () => setDialog({ handoff: detail }) })),
+      ),
       dialog === "settings" && h(Settings, { onClose: () => setDialog(null) }),
       dialog === "shortcuts" && h(Shortcuts, { onClose: () => setDialog(null) }),
-      dialog === "new" && h(NewWorktree, { repos: state.allRepos.length ? state.allRepos : repos, preferred: detail?.repo, onClose: () => setDialog(null), onCreated: (path) => { setFilter("all"); setQuery(""); setSelected(path); showToast(`Created ${path.split("/").pop()}`); } }),
+      dialog === "new" && h(NewWorktree, { repos: state.allRepos.length ? state.allRepos : repos, preferred: detail?.repo, onClose: () => setDialog(null), onCreated: (path) => { reset(); saved.closed = []; setExpanded(new Set(state.repos.map(r => r.common))); setSelected(path); showToast(`Created ${path.split("/").pop()}`); } }),
       dialog?.handoff && h(HandoffDialog, { r: dialog.handoff, onClose: () => setDialog(null) }),
-      dialog?.remove && h(ConfirmRemove, { rows: dialog.remove, onClose: () => setDialog(null), onDone: (gone) => {
-        if (gone.includes(selected)) setSelected(null);
-        setPicked((old) => { const next = new Set(old); for (const p of gone) next.delete(p); return next; });
-      } }),
       state.toast && h("div", { key: state.toast.id, className: "wtp-toast", role: "status", "aria-live": "polite" }, state.toast.text));
   }
 
@@ -1565,12 +1821,13 @@ export function apply(ctx) {
       ["/", "Search worktrees"],
       ["n", "New worktree"],
       ["j / k  or  ↑ / ↓", "Move selection"],
+      ["Alt + ↑ / ↓", "Reorder a focused project"],
       ["o", "Open in editor"],
       ["c", "Open linked chat (or hand off to Buzz)"],
       ["t", `Open in ${preferredTerminal().name}`],
       ["f", "Reveal in Finder / file manager"],
       ["x", "Toggle checkbox selection"],
-      ["⌫ / Delete", "Remove selected worktree(s)"],
+      ["⌫ / Delete", "Review selected worktrees"],
       ["Esc", "Close detail or clear selection"],
       ["?", "Toggle shortcuts"],
     ];
@@ -1585,58 +1842,66 @@ export function apply(ctx) {
           h("kbd", { className: "wtp-kbd" }, k)))));
   }
 
-  function SortHead({ id, label, className, s, dir, onSort }) {
-    const on = s.sort === id;
-    return h("button", { type: "button", className: `${className} wtp-sort`, "aria-sort": on ? (dir === "asc" ? "ascending" : "descending") : "none",
-      title: on ? `Sorted by ${label.toLowerCase()}, ${dir === "asc" ? "ascending" : "descending"}` : `Sort by ${label.toLowerCase()}`, onClick: () => onSort(id) },
-      label, on && h(Icon, { name: dir === "asc" ? "tabler-chevron-up" : "tabler-chevron-down", size: 12 }));
-  }
-
-  const Row = React.memo(function Row({ r, flat, compact, selected, picked, onPick, onSelect, onRemove, onHandoff }) {
-    const { app } = r;
+  const Row = React.memo(function Row({ r, flat, compact, board, table, selected, picked, onPick, onSelect, onRemove, onHandoff }) {
+    const { app, wt, repo } = r;
     const chat = primaryChat(r.chats);
-    const acts = !compact && !r.wt.missing;
     const term = preferredTerminal();
     const more = [
-      ...(!r.wt.missing ? [{ label: "Hand off to Buzz…", onSelect: () => onHandoff(r) }] : []),
-      { label: `Open in ${term.name}`, onSelect: () => void terminal(r.wt) },
-      ...(r.pr?.url ? [{ label: `Open PR #${r.pr.number} on GitHub`, onSelect: () => void openUrl(r.pr.url) }] : []),
-      { label: "Copy path", onSelect: () => void copyText(r.wt.path, "path") },
-      ...(r.wt.branch ? [{ label: "Copy branch name", onSelect: () => void copyText(r.wt.branch, "branch") }] : []),
-      { label: "Remove…", tone: "destructive", disabled: !r.removable, onSelect: () => onRemove(r) },
+      ...(chat ? [{ label: "Open linked chat", onSelect: () => openChat(chat) }] : []),
+      ...(!wt.missing ? [
+        { label: "Hand off to Buzz…", onSelect: () => onHandoff(r) },
+        ...(app ? [{ label: `Open in ${app.name}`, onSelect: () => void openIn(app, wt, repo) }] : []),
+        { label: `Open in ${term.name}`, onSelect: () => void terminal(wt) },
+        { label: "Show in Finder", onSelect: () => void finder(wt) },
+      ] : []),
+      ...(r.pr?.url ? [{ label: `Open PR #${r.pr.number}`, onSelect: () => void openUrl(r.pr.url) }] : []),
+      { label: "Copy path", onSelect: () => void copyText(wt.path, "path") },
+      ...(wt.branch ? [{ label: "Copy branch name", onSelect: () => void copyText(wt.branch, "branch") }] : []),
+      { label: "Review cleanup", onSelect: () => onRemove(r) },
     ];
-    return h("div", { className: ["wtp-row", acts && "wtp-hasacts", picked && "wtp-picked"].filter(Boolean).join(" "), role: "option", tabIndex: 0,
-      "aria-selected": selected, "data-state": r.state, "data-path": r.wt.path,
-      onClick: (e) => { if (e.shiftKey || e.metaKey) { e.preventDefault(); onPick(r.wt.path, e.shiftKey); } else onSelect(r.wt.path); },
-      onDoubleClick: () => app && !r.wt.missing && void openIn(app, r.wt, r.repo),
-      onKeyDown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(r.wt.path); } } },
-      h("span", { className: "wtp-lead" },
-        h("span", { className: "wtp-dot", "data-state": r.state, title: r.label }),
-        h("span", { className: "wtp-cb wtp-rowcb", role: "checkbox", "aria-checked": picked, "aria-label": `Select ${r.wt.name}`, tabIndex: -1,
-          onClick: (e) => { e.stopPropagation(); onPick(r.wt.path, e.shiftKey); } }, picked && h(Icon, { name: "tabler-check", size: 12 }))),
-      h("span", { className: "wtp-c-name wtp-name" },
-        h("span", { className: "wtp-name-line" },
-          h("b", null, r.wt.name),
-          r.tool?.row && h(ToolMark, { tool: r.tool })),
-        h("span", { className: "wtp-branch" }, [flat ? r.repo.name : "", r.wt.branch || (r.wt.sha ? `detached ${r.wt.sha.slice(0, 7)}` : "")].filter(Boolean).join(" · "))),
-      h("span", { className: "wtp-c-chat" },
-        chat
-          ? h("button", { type: "button", className: "wtp-chat", title: `Open ${chat.name}`, onClick: (e) => { e.stopPropagation(); openChat(chat); } },
-              h(Avatar, { chat }), h("span", null, chat.name), r.chats.length > 1 && h("span", { className: "wtp-meta" }, `+${r.chats.length - 1}`))
-          : !r.wt.missing
-            ? h("button", { type: "button", className: "wtp-handoff-pill", title: "Hand off this worktree to a Buzz channel and agent", onClick: (e) => { e.stopPropagation(); onHandoff(r); } },
-                h(Icon, { name: "tabler-message", size: 13 }), "Hand off")
-            : null),
-      !compact && h("span", { className: r.checking ? "wtp-c-status wtp-checking" : "wtp-c-status" }, r.checking ? "Checking…" : r.label),
-      h("span", { className: "wtp-c-time", title: r.last ? `Modified ${exact(r.last)}` : "" }, r.when),
-      !compact && h(PrMark, { pr: r.pr }),
-      h("span", { className: "wtp-c-size" }, r.kb == null && !r.wt.missing ? h("span", { className: "wtp-checking" }, "…") : size(r.kb)),
-      acts && h("span", { className: "wtp-acts", onClick: (e) => e.stopPropagation(), onDoubleClick: (e) => e.stopPropagation() },
-        app && h(IconButton, { label: `Open in ${app.name}`, onClick: () => void openIn(app, r.wt, r.repo) }, h(AppIcon, { app, size: 18 })),
-        h(IconButton, { icon: "tabler-folder", label: "Show in Finder", onClick: () => void finder(r.wt) }),
-        Menu ? h(Menu, { items: more, "aria-label": `More for ${r.wt.name}`, align: "end" })
-          : h(IconButton, { icon: "tabler-terminal-2", label: "Open in Terminal", onClick: () => void terminal(r.wt) })));
-  }, (a, b) => a.sig === b.sig && a.selected === b.selected && a.picked === b.picked && a.compact === b.compact && a.flat === b.flat);
+    const pick = e => onPick(wt.path, e.shiftKey);
+    const select = e => e.shiftKey || e.metaKey || e.ctrlKey ? pick(e) : onSelect(wt.path);
+    const linked = chat && [chat.agentInfo?.name, chat.name].filter(Boolean).join(" in ");
+    const hint = [r.title, repo.name, linked || r.source, r.ref, r.label, wt.path].join(" · ");
+    const status = r.checking && state.busy ? "Checking…" : r.state === "managed" ? "No changes" : r.label;
+    const decision = board && r.pr?.url && ({ "Checks failing": "Failing", "Changes requested": "Changes", "Approved": "Approved" })[status];
+    const statusText = board ? ({ error: "Error", missing: "Missing", locked: "Locked", running: "In use" })[r.state]
+      || (r.state === "dirty" ? r.dirty + (r.dirty === 1 ? " file" : " files") : r.state === "idle" && r.unpushed > 0 ? "↑ " + r.unpushed : "")
+      : status === "No changes" || (compact && status === "In review" && r.pr?.url)
+        || (table && ["Merged", "Inactive"].includes(status)) ? "" : status;
+    return h("div", { className: ["wtp-row", picked && "wtp-picked"].filter(Boolean).join(" "),
+      "data-current": selected, "data-state": r.state, "data-path": wt.path,
+      onClick: e => { if (!e.target.closest("button,input")) select(e); } },
+      h("label", { className: "wtp-lead", onClick: e => e.stopPropagation(), title: `Select ${r.title}` },
+        h("input", { type: "checkbox", checked: picked, "aria-label": `Select ${r.title}`, onClick: pick, onChange: () => {} }),
+        h("span", { className: "wtp-source", title: linked || r.source }, chat ? h(Avatar, { chat, px: board ? 20 : compact ? 24 : 36 }) : r.tool?.icon && (ICONS[r.tool.icon] || saved.appIcons[r.tool.id]?.dataUrl)
+          ? h(ToolMark, { tool: r.tool }) : h(Icon, { name: "tabler-git-branch", size: 17 }))),
+      h("div", { className: "wtp-task" },
+        h("button", { type: "button", className: "wtp-name", "aria-pressed": selected, "aria-label": hint, title: hint, onClick: select,
+          onDoubleClick: () => app && !wt.missing && void openIn(app, wt, repo) },
+          h("b", null, r.title),
+          !compact && h("span", { className: "wtp-row-ref" }, flat && h("span", null, repo.name),
+            r.ref !== r.title && h("span", null, h(Icon, { name: "tabler-git-branch", size: 14 }), " ", r.ref))),
+        r.pr?.url && h("button", { type: "button", className: "wtp-pr-link", title: r.pr.title + " · " + prSummary(r.pr), "aria-label": `Open pull request #${r.pr.number}`, onClick: () => void openUrl(r.pr.url) },
+          decision && h("span", { className: "wtp-decision" }, decision), h(PrMark, { pr: r.pr }), !board && h("span", null, "#" + r.pr.number))),
+      h("div", { className: "wtp-place" },
+        chat ? h("button", { type: "button", className: "wtp-chat", "aria-label": "Open chat with " + linked, title: linked, onClick: () => openChat(chat) },
+          h("span", null, chat.name || linked), r.chats.length > 1 && h("span", { title: "More chats in details" }, "+" + (r.chats.length - 1)))
+          : !wt.missing && h("button", { type: "button", className: "wtp-pass", "aria-label": `Hand off ${r.title}`,
+            title: "Hand off to a Buzz channel", onClick: () => onHandoff(r) }, h(Icon, { name: "tabler-message", size: 14 }), "Hand off")),
+      h(table ? "div" : React.Fragment, table ? { className: "wtp-context" } : null,
+        table && h("span", { className: "wtp-in", title: tilde(repo.main) }, repo.name),
+        h("span", { className: "wtp-c-status", title: status + " · " + r.reason, "data-approved": status === "Approved" || undefined }, statusText)),
+      table && h("span", { className: "wtp-c-size" }, size(r.kb) || "—"),
+      h("span", { className: "wtp-c-time", title: [r.linkedTime ? "Linked session updated" : "Git or file activity", exact(r.last), size(r.kb)].filter(Boolean).join(" · ") },
+        !table && settings().sort === "size" ? size(r.kb) || "—" : r.when || "—"),
+      !wt.missing && h("div", { className: "wtp-quick" },
+        app && h(IconButton, { label: "Open in " + app.name, onClick: () => void openIn(app, wt, repo) }, h(AppIcon, { app, size: 16 })),
+        h(IconButton, { icon: "tabler-folder", label: "Show in Finder", onClick: () => void finder(wt) })),
+      h("div", { className: "wtp-row-menu", onClick: e => e.stopPropagation() },
+        Menu ? h(Menu, { items: more, "aria-label": `More for ${r.title}`, align: "end" })
+          : h(IconButton, { icon: "tabler-chevron-right", label: "Show details", onClick: select })));
+  }, (a, b) => a.sig === b.sig && a.selected === b.selected && a.picked === b.picked && a.flat === b.flat && a.compact === b.compact && a.table === b.table && a.board === b.board);
 
   function Detail({ r, onClose, onRemove, onHandoff }) {
     const { wt, repo, app } = r;
@@ -1646,20 +1911,34 @@ export function apply(ctx) {
     const [info, setInfo] = useState(null);
     const [note, setNote] = useState("");
     const [busy, setBusy] = useState("");
+    const managed = r.tool?.id === "conductor";
     const [confirmFree, setConfirmFree] = useState(false);
+    const [inspection, setInspection] = useState(null);
+    useEffect(() => { setInspection(null); }, [wt.oid, state.scannedAt]);
+    const [naming, setNaming] = useState(false);
+    const [nickname, setNickname] = useState(saved.names[wt.path] || "");
+    const rename = () => {
+      if (nickname.trim()) saved.names[wt.path] = nickname.trim().slice(0, 100);
+      else delete saved.names[wt.path];
+      save(); emit(); setNaming(false);
+    };
     const alive = useRef(true);
-    useEffect(() => () => { alive.current = false; }, []);
+    useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
     useEffect(() => {
       if (wt.missing) return;
       enqueue(async () => {
-        const res = await run(["detail", wt.path], { timeout: 30000 });
+        if (!alive.current) return;
+        const res = await run(["detail", wt.path], { timeout: 30000 }).catch(() => ({ code: 1 }));
+        if (res.code !== 0) { if (alive.current) setNote("Couldn’t load recent activity. Refresh and try again."); return; }
         const [, commitsPart = "", changesPart = ""] = res.out.split(/@@commits\n|@@changes\n/);
         const commits = commitsPart.split("\n").filter(Boolean).map((l) => { const [sha, at, author, ...subject] = l.split("\t"); return { sha, at: Number(at), author, subject: subject.join("\t") }; });
         const changes = changesPart.split("\n").filter(Boolean).map((l) => ({ code: l.slice(0, 2).trim() || "?", path: l.slice(3) }));
         if (alive.current) setInfo({ commits, changes });
       }, { front: true, keep: true });
-      enqueue(async () => {
-        const res = await run(["build", wt.path], { timeout: 300000 });
+      if (!managed) enqueue(async () => {
+        if (!alive.current) return;
+        const res = await run(["build", wt.path], { timeout: 300000 }).catch(() => ({ code: 1 }));
+        if (res.code !== 0) { if (alive.current) setBuild(false); return; }
         const dirs = res.out.split("\n").filter(Boolean).map((l) => { const [kb, p] = l.split("\t"); return { kb: Number(kb) || 0, path: p }; });
         if (alive.current) setBuild(dirs);
       }, { keep: true });
@@ -1675,10 +1954,10 @@ export function apply(ctx) {
     const copy = async (what, text) => { if (await copyText(text, what)) { setCopied(what); setTimeout(() => alive.current && setCopied(""), 1500); } };
     const free = () => act("free", async () => {
       const kbBefore = buildKb;
-      const res = await run(["free", wt.path, ...build.map((d) => d.path)], { timeout: 300000 });
-      if (res.code !== 0) return "Couldn’t free build files";
-      setBuild([]); queueSizes([wt], true);
-      if (kbBefore) showToast(`Freed ${size(kbBefore)}`);
+      const res = await run(["free", ...worktreeArgs(r), ...build.map((d) => d.path)], { timeout: 300000 });
+      if (res.code !== 0) return errorLine(res.out);
+      setInspection(null); setBuild([]); queueSizes([wt], true);
+      if (kbBefore) showToast("Build folders cleared");
       return "";
     });
     const push = () => act("push", async () => {
@@ -1688,90 +1967,140 @@ export function apply(ctx) {
       return res.out.trim().split("\n").pop() || "Push failed";
     });
     const now = nowSec();
-    const why = wt.missing ? "Folder is gone; this clears git’s record"
-      : r.state === "working" ? "Kept while an agent is working"
-      : r.dirty ? "Commit or discard changes to remove"
-      : r.dirty === null ? "Checking for changes…"
-      : r.ready ? "Safe to remove"
-      : r.unpushed ? "Branch stays, with its unpushed commits" : "Branch stays";
     const term = preferredTerminal();
-    const toolLabel = toolDetailLabel(r.tool, r.chats);
     const toolAction = toolOpenAction(r.tool, wt, state.toolApps, state.conductorIds);
+    const originAction = toolAction && !apps.some(a => a.app === toolAction.app);
     const menuItems = [
-      ...apps.filter((a) => a !== app).map((a) => ({ label: a.name, onSelect: () => void openIn(a, wt, repo) })),
+      ...(r.chats.length ? [{ label: "Hand off to Buzz…", onSelect: onHandoff }] : []),
+      ...apps.filter((a) => originAction || a !== app).map((a) => ({ label: a.name, onSelect: () => void openIn(a, wt, repo) })),
       { label: term.name, onSelect: () => void terminal(wt) },
       { label: "Finder", onSelect: () => void finder(wt) },
     ];
-    return h("aside", { className: "wtp-detail", "aria-label": wt.name },
-      h("div", { className: "wtp-dh" }, h("h2", { title: wt.name }, wt.name),
+    const inspect = () => act("inspect", async () => {
+      setInspection(null);
+      const res = await run(["inspect", repo.main, wt.path, wt.branch || "", wt.oid || wt.sha || ""]);
+      const [count, ...names] = res.out.trim().split("\n");
+      if (res.code !== 0 || !/^CWD \d+$/.test(count)) return errorLine(res.out);
+      const paths = names.map(n => n.slice(8));
+      setInspection({ running: Number(count.slice(4)), hasIgnored: !!paths.length, ignored: paths.length ? paths.slice(0, 3).join(", ") + (paths.length > 3 ? " and more" : "") : "None found" });
+    });
+    const chat = primaryChat(r.chats);
+    const step = (key, icon, text, sub, click, label, end) => h("button",
+      { key, type: "button", className: "wtp-step", onClick: click, title: label, "aria-label": label + " " + text },
+      h("span", { className: "wtp-step-icon" }, icon),
+      h("span", { className: "wtp-copy" }, text, sub && h("span", { className: "wtp-meta" }, sub)),
+      h(Icon, { name: end || "tabler-copy", size: 15 }));
+    const copyStep = (label, icon, text, sub, value) => step(label, h(Icon, { name: icon }), text, sub, () => copy(label, value), "Copy " + label, copied === label ? "tabler-check" : "");
+    const [asking, setAsking] = useState(null);
+    const blocked = !r.canReview || inspection?.running || inspection?.hasIgnored;
+    const fact = (label, value, warn) => h("div", { className: warn ? "wtp-blocker" : "" }, h("dt", null, label), h("dd", null, value));
+    return h("aside", { className: "wtp-detail", "aria-label": r.title, tabIndex: -1,
+      ref: el => { if (el && !el.dataset.opened) { el.dataset.opened = "true"; el.focus({ preventScroll: true }); } } },
+      h("div", { className: "wtp-dh" }, h("span", { className: "wtp-inline", title: repo.main }, h(Icon, { name: "tabler-folder" }), repo.name),
+        h("span", { className: "wtp-grow" }),
+        h("button", { type: "button", className: "wtp-link", onClick: () => { setNickname(saved.names[wt.path] || ""); setNaming(!naming); } }, naming ? "Cancel" : "Rename"),
         h(IconButton, { icon: "tabler-x", label: "Close (Esc)", onClick: onClose })),
-      h("button", { type: "button", className: "wtp-copyline", title: "Copy path", onClick: () => copy("path", wt.path) },
-        h("span", { className: "wtp-branch" }, tilde(wt.path)), h(Icon, { name: copied === "path" ? "tabler-check" : "tabler-copy", size: 13 })),
-      (wt.branch || wt.sha) && h("button", { type: "button", className: "wtp-copyline", title: "Copy branch name", disabled: !wt.branch, onClick: () => copy("branch", wt.branch) },
-        h(Icon, { name: "tabler-git-branch", size: 13 }), h("span", { className: "wtp-branch" }, wt.branch || `detached at ${wt.sha.slice(0, 7)}`),
-        wt.branch && h(Icon, { name: copied === "branch" ? "tabler-check" : "tabler-copy", size: 13 })),
+      naming ? h("form", { onSubmit: e => { e.preventDefault(); rename(); } },
+        h("label", null, "Display name on this device",
+          h("input", { className: "wtp-input", autoFocus: true, maxLength: 100, placeholder: workTitle(wt, r.pr), value: nickname, onChange: e => setNickname(e.target.value) })),
+        h("div", { className: "wtp-line" }, h("span", { className: "wtp-meta" }, "The folder and branch stay the same."), h("span", { className: "wtp-grow" }),
+          h("button", { type: "submit", className: "wtp-selbtn" }, nickname.trim() ? "Save" : "Use default")))
+        : h("h2", null, r.title),
       h("div", { className: "wtp-facts" },
-        r.tool && h("span", null, h(ToolMark, { tool: r.tool, decorative: true }), toolLabel),
-        r.label && h("span", null, h("span", { className: "wtp-dot", "data-state": r.state }), r.label),
-        r.last > 0 && h("span", { title: exact(r.last) }, `Modified ${r.when === "now" ? "just now" : `${r.when} ago`}`),
+        ["missing", "locked", "nested", "error", "detached"].includes(r.state) && h("span", null, r.label),
+        r.last > 0 && h("span", { title: exact(r.last) }, r.when === "now" ? "Just now" : r.when + " ago"),
         r.kb != null && h("span", null, size(r.kb))),
       !wt.missing && h("div", { className: "wtp-open" },
-        app && h(Button, { variant: "prominent", size: "sm", onClick: () => void openIn(app, wt, repo) }, h("span", { className: "wtp-inline" }, h(AppIcon, { app }), `Open in ${app.name}`)),
+        !chat && h(Button, { size: "sm", variant: "prominent", onClick: onHandoff }, "Hand off"),
+        originAction ? h(Button, { size: "sm", variant: "subtle", title: toolAction.title, onClick: () => void runOpen(toolAction.args, toolAction.appName) },
+          h("span", { className: "wtp-inline" }, h(ToolMark, { tool: r.tool, decorative: true }), r.tool.id === "claude" ? "New Claude session" : toolAction.label))
+          : app && h(Button, { variant: "subtle", size: "sm", onClick: () => void openIn(app, wt, repo) }, `Open in ${app.name}`),
         Menu ? h(Menu, { items: menuItems, "aria-label": "Open in another app", align: "start" })
           : menuItems.map((item) => h(Button, { key: item.label, size: "sm", variant: "ghost", onClick: item.onSelect }, item.label))),
-      r.pr && h("section", null, h("h3", null, "Pull request"),
-        h("button", { type: "button", className: "wtp-card", onClick: () => void openUrl(r.pr.url) },
-          h(PrMark, { pr: r.pr }),
-          h("span", { className: "wtp-card-text" }, h("span", null, `#${r.pr.number} ${r.pr.title}`.trim()), h("span", { className: "wtp-meta" }, prSummary(r.pr))),
-          h(Icon, { name: "tabler-external-link", size: 15 }))),
-      h("section", null,
-        h("div", { className: "wtp-sec-head" },
-          h("h3", null, r.chats.length > 1 ? `Chats · ${r.chats.length}` : "Chat"),
-          h("span", { className: "wtp-grow" }),
-          !wt.missing && r.chats.length > 0 && h("button", { type: "button", className: "wtp-link", onClick: onHandoff }, "Hand off…")),
-        r.chats.length ? r.chats.map((chat) => h("button", { key: `${chat.agent}:${chat.channel}:${chat.thread || ""}`, type: "button", className: "wtp-card", onClick: () => openChat(chat) },
-          h(Avatar, { chat, px: 28 }),
-          h("span", { className: "wtp-card-text" }, h("span", null, chat.name),
-            h("span", { className: "wtp-meta" }, [chat.agentInfo?.name, chat.work?.state === "working" ? "Working now" : chat.at ? `active ${ago(now - chat.at)} ago` : ""].filter(Boolean).join(" · "))),
-          h(Icon, { name: "tabler-message", size: 15 })))
-          : !wt.missing
-            ? h("button", { type: "button", className: "wtp-card", onClick: onHandoff },
-                h("span", { className: "wtp-handoff-ic" }, h(Icon, { name: "tabler-message", size: 16 })),
-                h("span", { className: "wtp-card-text" },
-                  h("span", null, "Hand off to Buzz"),
-                  h("span", { className: "wtp-meta" }, r.tool && r.tool.id !== "buzz" ? `Pick a channel & agent to continue from ${r.tool.name}` : "Pick a channel & agent to take over this worktree")),
-                h(Icon, { name: "tabler-chevron-right", size: 15 }))
-            : h("p", { className: "wtp-meta" }, "No Buzz chat has worked here."),
-        !wt.missing && toolAction && (r.chats.length > 0 || !apps.some((a) => a.app === toolAction.app)) && h("div", { className: "wtp-chat-foot" },
-          h(Button, { size: "sm", variant: "subtle", title: toolAction.title, onClick: () => void runOpen(toolAction.args, toolAction.appName) },
-            h("span", { className: "wtp-inline", title: toolAction.title }, h(ToolMark, { tool: r.tool, decorative: true }), toolAction.label)))),
-      info && info.changes.length > 0 && h("section", null, h("h3", null, `Changes · ${info.changes.length}${info.changes.length >= 60 ? "+" : ""}`),
+      h("div", { className: "wtp-location" },
+        r.chats.map(c => step(c.channel + c.agent + c.thread, h(Avatar, { chat: c, px: 28 }),
+          [c.agentInfo?.name, c.name].filter(Boolean).join(" in "), c.thread ? "Open thread" : "Open chat",
+          () => openChat(c), "Open chat", "tabler-chevron-right")),
+        copyStep("folder path", "tabler-folder", wt.name,
+          h(React.Fragment, null, tilde(wt.path.slice(0, wt.path.lastIndexOf("/"))) || "/", r.tool && h("span", { className: "wtp-source-note" },
+            h(ToolMark, { tool: r.tool, decorative: true }), state.conductorIds[wt.path] ? "Conductor workspace" : `Looks like a ${r.source} folder`)), wt.path),
+        copyStep(wt.branch ? "branch" : "commit", "tabler-git-branch", r.ref,
+          wt.branch ? (!wt.upstream || wt.gone ? "No tracking branch" : wt.upstream !== "origin/" + wt.branch && "Tracking " + wt.upstream) : "This worktree points directly to a commit.", wt.branch || wt.sha),
+        r.pr && step("pr", h(PrMark, { pr: r.pr }), `Pull request #${r.pr.number}`, prSummary(r.pr), () => void openUrl(r.pr.url),
+          "Open " + r.pr.title, "tabler-external-link")),
+      h("section", { className: "wtp-verdict" },
+        h("h3", null, "If you remove it"),
+        h("p", { role: "status" }, busy === "inspect" || (r.checking && state.busy) ? "Checking…"
+          : managed ? "Manage this workspace in Conductor."
+          : blocked ? h("span", { className: "wtp-inline" }, h(Icon, { name: "tabler-alert-triangle" }), "Don’t remove this yet.")
+          : r.ready ? "Removal deletes the folder. You can keep the branch." : reviewReason(r)),
+        !managed && !r.canReview && !["running", "working"].includes(r.state) && !(r.checking && state.busy) && h("p", { className: "wtp-meta" }, r.reason),
+        wt.missing && r.canReview && h(Button, { size: "sm", variant: "subtle", onClick: onRemove }, "Review Git record"),
+        !wt.missing && !managed && h("dl", null,
+          (r.unpushed == null || r.unpushed > 0) && fact("Commits", r.unpushed == null ? "Sync unknown" : `${r.unpushed} unpushed`, r.unpushed > 0),
+          (r.dirty == null || r.dirty > 0) && fact("Local changes", r.dirty ?? "Unknown", r.dirty > 0),
+          (!inspection || inspection.hasIgnored) && fact("Ignored files", busy === "inspect" ? "Checking…" : inspection?.ignored || "Unchecked", inspection?.hasIgnored),
+          (!inspection || inspection.running > 0 || r.state === "working") && fact("Running here", r.state === "working" ? "Agent active" : busy === "inspect" ? "Checking…" : !inspection ? (r.state === "running" ? "In use" : "Unchecked") : inspection.running + (inspection.running === 1 ? " process" : " processes"), inspection?.running || ["working", "running"].includes(r.state))),
+        inspection && !inspection.hasIgnored && !inspection.running && !["working", "running"].includes(r.state) &&
+          h("p", { role: "status", className: "wtp-meta" }, "No ignored files or running processes detected."),
+        !wt.missing && !managed && h("div", { className: "wtp-open" },
+          h(Button, { size: "sm", variant: "subtle", loading: busy === "inspect", disabled: !!busy, onClick: inspect }, inspection ? "Check again" : "Check files and processes"),
+          r.canReview && !busy && !inspection?.running && h(Button, { size: "sm", variant: "subtle", onClick: onRemove }, "Review cleanup"),
+          chat?.agentInfo?.name && chatName(chat.channel) && (r.dirty > 0 || r.unpushed > 0) && r.state !== "working" &&
+            h(Button, { size: "sm", variant: "subtle", disabled: !!busy, onClick: () => setAsking(chat) }, `Ask ${chat.agentInfo.name} to wrap up`)),
+        note && h("p", { className: "wtp-note", role: "alert" }, note)),
+      asking && h(WrapUp, { chat: asking, r, onClose: () => setAsking(null) }),
+      info && info.changes.length > 0 && h("section", null, h("h3", null, "Changed files"),
         h("div", { className: "wtp-files" }, info.changes.slice(0, 10).map((c) => h("div", { key: c.path, className: "wtp-file" },
           h("span", { className: "wtp-code", "data-code": c.code[0] }, c.code), h("span", { className: "wtp-branch", title: c.path }, c.path))),
           info.changes.length > 10 && h("div", { className: "wtp-meta" }, `and ${info.changes.length - 10} more`))),
-      info && info.commits.length > 0 && h("section", null, h("h3", null, "Recent commits"),
+      info && info.commits.length > 0 && h("details", { className: "wtp-history" }, h("summary", null, "Recent commits"),
         info.commits.slice(0, 5).map((c) => h("div", { key: c.sha, className: "wtp-commit" },
-          h("span", { className: "wtp-commit-subject", title: `${c.subject} — ${c.author}` }, c.subject),
+          h("span", { className: "wtp-branch" }, c.sha), h("span", { className: "wtp-commit-subject", title: `${c.subject} — ${c.author}` }, c.subject),
           h("span", { className: "wtp-meta", title: exact(c.at) }, ago(now - c.at))))),
-      h("section", null, h("h3", null, "Branch and space"),
-        !wt.missing && wt.branch && (r.unpushed > 0 || (!wt.upstream && wt.known)) && h("div", { className: "wtp-line" },
+      !wt.missing && h("section", null, h("h3", null, "Git and storage"),
+        wt.ahead != null && h("p", { className: "wtp-meta" }, `${wt.ahead} ahead · ${wt.behind} behind ${repo.def}`),
+        !wt.missing && wt.branch && (r.unpushed > 0 || (!wt.upstream && wt.known && !r.merged)) && h("div", { className: "wtp-line" },
           r.unpushed > 0 ? `${r.unpushed} unpushed ${r.unpushed === 1 ? "commit" : "commits"}` : "Not pushed", h("span", { className: "wtp-grow" }),
-          h(Button, { size: "sm", variant: "subtle", loading: busy === "push", onClick: push }, "Push branch")),
-        !wt.missing && h("div", { className: "wtp-line" }, "Build files", h("span", { className: "wtp-grow" }),
-          h("span", { className: "wtp-meta" }, build === null ? "…" : buildKb ? size(buildKb) : "None"),
-          buildKb > 0 && h("button", { type: "button", className: "wtp-selbtn wtp-danger", disabled: busy === "free" || r.state === "working", onClick: () => setConfirmFree(true) }, busy === "free" ? "Freeing…" : "Free…")),
-        h("div", { className: "wtp-line" }, h("span", { className: r.ready ? "" : "wtp-meta" }, why), h("span", { className: "wtp-grow" }),
-          h("button", { type: "button", className: "wtp-selbtn wtp-danger", disabled: !r.removable, onClick: onRemove }, "Remove…"))),
-      note && h("p", { className: "wtp-note", role: "alert" }, note),
-      h("p", { className: "wtp-keys" }, "o editor · c chat · t Terminal · f Finder · ⌫ remove · esc close"),
+          h(Button, { size: "sm", variant: "subtle", loading: busy === "push", disabled: !!busy || r.state === "working", onClick: push }, "Push branch")),
+        !managed && h("div", { className: "wtp-line" }, "Build files", h("span", { className: "wtp-grow" }),
+          h("span", { className: "wtp-meta" }, build === false ? "Unavailable" : build === null ? "…" : buildKb ? size(buildKb) : "None"),
+          buildKb > 0 && h("button", { type: "button", className: "wtp-selbtn wtp-danger", disabled: !!busy || !wt.oid || wt.locked || ["working", "running"].includes(r.state), onClick: () => setConfirmFree(true) }, busy === "free" ? "Freeing…" : "Review…"))),
       confirmFree && h(Dialog, {
         open: true, size: "compact", onOpenChange: (open) => { if (!open) setConfirmFree(false); },
         title: `Free ${size(buildKb)}?`,
-        description: "Deletes these git-ignored folders. Your code and commits stay; rebuild or reinstall to get them back.",
+        description: "Permanently deletes the ignored folders below, including any local files inside. Review their contents before continuing.",
         actions: [h(Button, { key: "c", variant: "subtle", onClick: () => setConfirmFree(false) }, "Cancel"),
-          h(Button, { key: "f", variant: "destructive", onClick: () => { setConfirmFree(false); free(); } }, "Free")],
+          h(Button, { key: "f", variant: "destructive", disabled: r.state === "working" || wt.locked || !!busy, onClick: () => { setConfirmFree(false); free(); } }, "Delete build files")],
       }, h("div", { className: "wtp-cands" }, build.map((d) => h("div", { key: d.path, className: "wtp-line" },
         h("span", { className: "wtp-branch" }, d.path.replace(/^\.\//, "")), h("span", { className: "wtp-grow" }), h("span", { className: "wtp-meta" }, size(d.kb)))))));
+  }
+
+  function WrapUp({ chat, r, onClose }) {
+    const [draft, setDraft] = useState(`@${chat.agentInfo.name} Please check ${r.repo.name} (${r.ref}) before cleanup. What still needs saving or finishing? Leave the files and worktree in place.`);
+    const [error, setError] = useState("");
+    const thread = threadIdOf(chat.thread);
+    const send = () => {
+      const snap = relay();
+      const target = chatTarget(chat);
+      try {
+        if (!target || target.scope.communityOrigin !== snap?.origin || target.scope.viewer !== snap.viewer ||
+          !snap.session.channels.list().channels.some(c => c.id === chat.channel && !c.archived && !c.readOnly && !c.cached))
+          return setError("Open the linked community and try again.");
+        const messages = snap.session.messages;
+        if (thread) messages.reply(chat.channel, thread, draft.trim(), [chat.agent]);
+        else messages.send(chat.channel, draft.trim(), [chat.agent]);
+        onClose();
+        void openChat(chat);
+      } catch { setError("Couldn’t queue the request. Check the conversation and try again."); }
+    };
+    return h(Dialog, { open: true, title: `Ask ${chat.agentInfo.name} to wrap up`,
+      description: thread ? `Reply in the linked thread in ${chat.name}.` : `Post a new message in ${chat.name}.`,
+      onOpenChange: open => { if (!open) onClose(); },
+      actions: [h(Button, { key: "cancel", variant: "subtle", onClick: onClose }, "Cancel"),
+        h(Button, { key: "send", variant: "prominent", disabled: !draft.trim(), onClick: send }, "Send request")] },
+      h("textarea", { className: "wtp-textarea", "aria-label": "Request", rows: 5, value: draft, onChange: e => setDraft(e.target.value) }),
+      error && h("p", { role: "alert", className: "wtp-note" }, error));
   }
 
   function HandoffDialog({ r, onClose }) {
@@ -1850,7 +2179,7 @@ export function apply(ctx) {
         `${mentionPrefix(list)}Please take over work on this ${sourceTool ? `${sourceTool} ` : ""}worktree:`,
         `- Path: \`${wt.path}\``,
         `- Repo: \`${repo.name}\``,
-        `- Branch: \`${wt.branch || (wt.sha ? `detached at ${wt.sha.slice(0, 7)}` : "unknown")}\``,
+        `- Branch: \`${r.ref}\``,
         ...(r.label ? [`- Status: ${r.label}`] : []),
         ...(r.pr ? [`- PR: #${r.pr.number} ${r.pr.title} (${r.pr.url})`] : []),
         "",
@@ -1971,7 +2300,7 @@ export function apply(ctx) {
       dismissOnOutsideClick: false,
       onOpenChange: (open) => { if (!open && !sending) onClose(); },
       title: "Hand off worktree to Buzz",
-      description: "Pick a channel and a team or agent(s) to take over this worktree. Any agent not yet in the channel will be added automatically.",
+      description: "Choose a channel and who should continue the work. Selected agents will join the channel if needed.",
       actions: [
         h(Button, { key: "c", variant: "subtle", disabled: sending, onClick: onClose }, "Cancel"),
         h(Button, { key: "g", variant: "prominent", loading: sending, disabled: !canSend, onClick: go }, statusMsg || "Hand off & open chat"),
@@ -1980,11 +2309,11 @@ export function apply(ctx) {
       h("div", { className: "wtp-handoff" },
         h("div", { className: "wtp-handoff-wt" },
           h("div", { className: "wtp-line", style: { minHeight: 0 } },
-            h("b", null, wt.name),
-            h("span", { className: "wtp-tag" }, sourceTool || "External"),
+            h("b", null, r.title),
+            h("span", { className: "wtp-tag" }, r.source),
             h("span", { className: "wtp-grow" }),
             r.label && h("span", { className: "wtp-meta" }, r.label)),
-          h("span", { className: "wtp-branch" }, `${repo.name} · ${wt.branch || (wt.sha ? `detached ${wt.sha.slice(0, 7)}` : tilde(wt.path))}`),
+          h("span", { className: "wtp-branch" }, `${repo.name} · ${r.ref}`),
           h("span", { className: "wtp-branch" }, tilde(wt.path))),
         !channels.length
           ? h("p", { className: "wtp-note", role: "alert" }, "Connect to a Buzz community with writable channels to hand off this worktree.")
@@ -2073,46 +2402,6 @@ export function apply(ctx) {
         error && h("p", { className: "wtp-note", role: "alert" }, error)));
   }
 
-  function ConfirmRemove({ rows: list, onClose, onDone }) {
-    const [keep, setKeep] = useState(settings().keepBranches);
-    const [working, setWorking] = useState(false);
-    const [failed, setFailed] = useState(null);
-    const ok = list.filter((r) => r.removable);
-    const blocked = list.filter((r) => !r.removable);
-    const kb = ok.reduce((sum, r) => sum + (r.kb || 0), 0);
-    const why = (r) => r.state === "working" ? "an agent is working" : r.checking ? "still checking for changes" : `${r.dirty} uncommitted ${r.dirty === 1 ? "file" : "files"}`;
-    const go = async () => {
-      setWorking(true);
-      if (keep !== settings().keepBranches) { saved.settings = { ...saved.settings, keepBranches: keep }; save(); }
-      const result = await remove(ok.map((r) => ({ wt: r.wt, repo: r.repo })), !keep);
-      setWorking(false);
-      const bad = new Set(result.map((f) => f.name));
-      onDone(ok.filter((r) => !bad.has(r.wt.name)).map((r) => r.wt.path));
-      if (result.length) setFailed(result); else onClose();
-    };
-    const one = list.length === 1 ? list[0] : null;
-    const title = one ? `Remove ${one.wt.name}?` : `Remove ${ok.length} ${ok.length === 1 ? "worktree" : "worktrees"}?`;
-    const description = failed ? "Git kept these, so nothing was lost."
-      : one?.wt.missing ? "The folder is already gone. This clears git’s record of it."
-      : !ok.length ? "None of these can be removed yet."
-      : `The ${ok.length === 1 ? "folder is" : "folders are"} deleted${kb ? ` (${size(kb)})` : ""}, with ignored files such as build output. Git refuses any with uncommitted files.`;
-    return h(Dialog, {
-      open: true, size: "compact", preventClose: working, onOpenChange: (open) => { if (!open && !working) onClose(); }, title, description,
-      actions: failed ? h(Button, { variant: "prominent", onClick: onClose }, "Done") : [
-        h(Button, { key: "c", variant: "subtle", disabled: working, onClick: onClose }, ok.length ? "Cancel" : "Close"),
-        ok.length > 0 && h(Button, { key: "r", variant: "destructive", loading: working, onClick: go }, "Remove")],
-    },
-      failed ? h("div", { className: "wtp-cands" }, failed.map((f) => h("div", { key: f.name, className: "wtp-cand-text", style: { padding: "4px 0" } }, h("span", null, f.name), h("span", { className: "wtp-meta" }, f.reason))))
-        : h("div", null,
-          !one && ok.length > 0 && h("div", { className: "wtp-cands" }, ok.map((r) => h("div", { key: r.wt.path, className: "wtp-line wtp-tight" },
-            h("span", null, r.wt.name), h("span", { className: "wtp-meta" }, r.repo.name), h("span", { className: "wtp-grow" }), h("span", { className: "wtp-meta" }, size(r.kb))))),
-          blocked.length > 0 && h("div", { style: { marginTop: 10 } },
-            h("h3", null, `Kept · ${blocked.length}`),
-            blocked.slice(0, 6).map((r) => h("div", { key: r.wt.path, className: "wtp-line wtp-tight" }, h("span", null, r.wt.name), h("span", { className: "wtp-grow" }), h("span", { className: "wtp-meta" }, why(r)))),
-            blocked.length > 6 && h("p", { className: "wtp-meta" }, `and ${blocked.length - 6} more`)),
-          ok.length > 0 && !(one?.wt.missing) && h("div", { style: { marginTop: 12 } }, h(Switch, { checked: keep, onCheckedChange: setKeep, label: "Keep branches" }))));
-  }
-
   function NewWorktree({ repos, preferred, onClose, onCreated }) {
     const sortedRepos = useMemo(() => [...repos].sort((a, b) => (b.wts.length > 0) - (a.wts.length > 0) || a.name.localeCompare(b.name)), [repos]);
     const [repo, setRepo] = useState(preferred || sortedRepos[0]);
@@ -2126,7 +2415,7 @@ export function apply(ctx) {
       if (!repo) return "";
       const counts = {};
       for (const wt of repo.wts) {
-        if (wt.missing || wt.path.includes("/conductor/workspaces/")) continue;
+        if (wt.missing || toolOf(wt, [])) continue;
         const dir = wt.path.slice(0, wt.path.lastIndexOf("/"));
         counts[dir] = (counts[dir] || 0) + 1;
       }
@@ -2134,14 +2423,18 @@ export function apply(ctx) {
       return tilde(best || `${repo.main.slice(0, repo.main.lastIndexOf("/"))}/${repo.name}-worktrees`);
     }, [repo]);
     const name = branch.trim().split("/").pop().replace(/[^A-Za-z0-9._-]+/g, "-");
-    const path = folder ?? (name ? `${parent}/${name}` : "");
+    const [destination, setDestination] = useState("");
+    const path = folder ?? (name ? `${destination || parent}/${name}` : "");
     const app = repo && defaultApp(repo);
-    const valid = repo && branch.trim() && !/\s/.test(branch.trim()) && path;
+    const branchError = /\s|^-/.test(branch.trim()) ? "Remove spaces and any leading dash." :
+      repo?.wts.some(w => w.branch && w.branch === branch.trim()) ? "This branch already has a worktree in this repository." : "";
+    const folderError = path && !/^(\/|~\/)/.test(path) ? "Start the path with / or ~/." : "";
+    const valid = repo && branch.trim() && path && !branchError && !folderError;
     const browseDest = async () => {
       setPickingDir(true);
       try {
         const picked = await pickFolders("single", "Choose parent folder for new worktree");
-        if (picked[0]) setFolder(name ? `${picked[0]}/${name}` : picked[0]);
+        if (picked[0]) { setDestination(picked[0]); setFolder(null); }
       } finally { setPickingDir(false); }
     };
     const pickRepoRoot = async () => {
@@ -2155,86 +2448,194 @@ export function apply(ctx) {
       } finally { setPickingDir(false); }
     };
     const go = async () => {
-      if (!valid || working) return;
+      if (!valid || working || pickingDir) return;
       setWorking(true); setError("");
-      const res = await run(["add", repo.main, path, branch.trim()], { timeout: 180000 });
+      const res = await run(["add", repo.main, path, branch.trim()], { timeout: 180000 }).catch(() => ({ code: 1, out: "Couldn’t start Git. Try again." }));
       if (res.code !== 0) { setWorking(false); setError(res.out.trim().split("\n").pop() || "Couldn’t create the worktree"); return; }
       setSetting({ openNew: openAfter });
       await rescan();
       const made = allWts().find((w) => w.branch === branch.trim() && w.common === repo.common);
-      if (made) { onCreated(made.path); if (openAfter && app) void openIn(app, made, repo); }
+      if (!made) { setWorking(false); setError("Created. Refresh Worktrees to locate it."); return; }
+      onCreated(made.path);
+      if (openAfter && app) void openIn(app, made, repo);
       onClose();
     };
     return h(Dialog, {
       open: true, preventClose: working, dismissOnOutsideClick: false, onOpenChange: (open) => { if (!open && !working) onClose(); },
       title: "New worktree",
-      description: repo ? `A new branch starts from the latest ${repo.def || "default branch"}. An existing branch is checked out as it is.` : "Choose a folder containing a git repository first.",
+      description: repo ? `New branches start from ${repo.def || "the current commit"}. Existing branches keep their commits.` : "Choose a folder containing a git repository first.",
       actions: [h(Button, { key: "c", variant: "subtle", disabled: working, onClick: onClose }, "Cancel"),
         repo
-          ? h(Button, { key: "n", variant: "prominent", loading: working, disabled: !valid, onClick: go }, "Create")
+          ? h(Button, { key: "n", variant: "prominent", loading: working, disabled: !valid || pickingDir, onClick: go }, "Create")
           : h(Button, { key: "p", variant: "prominent", loading: pickingDir, onClick: pickRepoRoot }, "Choose folder…")],
     },
-      repo && h("div", { className: "wtp-form", onKeyDown: (e) => { if (e.key === "Enter") { e.preventDefault(); void go(); } } },
-        h("div", { className: "wtp-line" }, h("span", { className: "wtp-meta" }, "Repository"), h("span", { className: "wtp-grow" }),
-          Menu && sortedRepos.length > 1
-            ? h(Menu, { label: repo.name, align: "end", items: [
-                ...sortedRepos.map((item) => ({ label: item.name, onSelect: () => { setRepo(item); setFolder(null); } })),
-                { label: "Add another folder…", onSelect: () => void pickRepoRoot() },
-              ] })
-            : h("span", { className: "wtp-inline" }, h("span", null, repo.name), h("button", { type: "button", className: "wtp-link", onClick: () => void pickRepoRoot() }, "Add folder…"))),
-        h(Field, { label: "Branch", error: error || undefined }, h(Input, { value: branch, onValueChange: (v) => { setBranch(v); setError(""); }, placeholder: "name/short-description" })),
-        h(Field, { label: "Folder" },
+      repo && h("div", { className: "wtp-form", onKeyDown: (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT" && !e.nativeEvent.isComposing) { e.preventDefault(); void go(); } } },
+        h("div", null, h("div", { className: "wtp-line" },
+          h(Choice, { name: "Repository", value: repo.common, options: sortedRepos.map(item => [item.common, repoLabel(item, sortedRepos)]),
+            change: key => { setRepo(sortedRepos.find(item => item.common === key)); setDestination(""); setFolder(null); setError(""); } }),
+          h("span", { className: "wtp-grow" }),
+          h(Button, { size: "sm", variant: "ghost", loading: pickingDir, onClick: pickRepoRoot }, "Add folder…")),
+          h("div", { className: "wtp-branch", title: repo.main }, tilde(repo.main))),
+        h(Field, { label: "Branch", error: branchError || error || undefined }, h(Input, { value: branch, onValueChange: (v) => { setBranch(v); setError(""); }, placeholder: "name/short-description" })),
+        h(Field, { label: "Folder", error: folderError || undefined },
           h("div", { className: "wtp-input-row" },
-            h("div", { className: "wtp-grow" }, h(Input, { value: path, onValueChange: setFolder, placeholder: `${parent}/…` })),
+            h("div", { className: "wtp-grow" }, h(Input, { value: path, onValueChange: value => { setFolder(value); setError(""); }, placeholder: `${destination || parent}/…` })),
             h(Button, { size: "sm", variant: "subtle", loading: pickingDir, onClick: browseDest }, "Browse…"))),
-        app && h("div", { style: { marginTop: 14 } }, h(Switch, { checked: openAfter, onCheckedChange: setOpenAfter, label: `Open in ${app.name} when ready` }))));
+        app && h(Switch, { checked: openAfter, onCheckedChange: setOpenAfter, label: `Open in ${app.name} when ready` })));
   }
 
-  function Cleanup({ rows, onClose }) {
-    const safe = rows.filter((r) => r.ready).sort((a, b) => a.last - b.last);
-    const stale = rows.filter((r) => r.stale && r.dirty === 0).sort((a, b) => a.last - b.last);
-    const [picked, setPicked] = useState(() => new Set(safe.map((r) => r.wt.path)));
-    const [keep, setKeep] = useState(settings().keepBranches);
-    const [working, setWorking] = useState(false);
-    const [failed, setFailed] = useState(null);
-    const chosen = [...safe, ...stale].filter((r) => picked.has(r.wt.path));
-    const frees = chosen.reduce((sum, r) => sum + (r.kb || 0), 0);
-    const toggle = (path) => setPicked((old) => { const next = new Set(old); if (next.has(path)) next.delete(path); else next.add(path); return next; });
-    const reason = (r) => r.wt.missing ? "Folder already deleted"
-      : [r.pr ? (r.pr.state === "MERGED" ? "Merged" : `PR ${r.pr.state.toLowerCase()}`) : "No PR",
-        r.when ? (r.when === "now" ? "just now" : `${r.when} ago`) : "",
-        r.unpushed ? `${r.unpushed} unpushed` : r.pr?.state === "MERGED" ? "clean" : !r.wt.branch ? "detached, on a remote" : r.wt.known && r.wt.ahead === 0 ? "no new commits" : "pushed"].filter(Boolean).join(" · ");
-    const go = async () => {
-      setWorking(true);
-      saved.settings = { ...saved.settings, keepBranches: keep }; save();
-      const result = await remove(chosen, !keep);
-      setWorking(false);
-      if (result.length) setFailed(result); else onClose();
+  function Cleanup({ rows, targets, direct, scoped, onClose }) {
+    // Freeze the scope, never the safety facts. A refresh can revoke a choice but cannot add one.
+    const identity = r => JSON.stringify([...worktreeArgs(r), r.wt.missing, r.ready]);
+    const [scope] = useState(() => new Map(targets.map(r => [r.wt.path, identity(r)])));
+    const [picked, setPicked] = useState(new Set());
+    const [checks, setChecks] = useState(null);
+    const [outcomes, setOutcomes] = useState(null);
+    const [busy, setBusy] = useState("");
+    const [notice, setNotice] = useState("");
+    const [history, setHistory] = useState(false);
+    const available = rows.filter(r => scope.has(r.wt.path));
+    const eligible = r => (r.ready || direct && r.canReview) && scope.get(r.wt.path) === identity(r) && state.phase === "ready";
+    const candidates = available.filter(eligible);
+    const kept = available.filter(r => !eligible(r) && (r.quiet || direct || scoped));
+    const [more, setMore] = useState(false);
+    const [moreKept, setMoreKept] = useState(false);
+    const chosen = candidates.filter(r => picked.has(r.wt.path));
+    const checked = chosen.filter(r => checks?.get(r.wt.path)?.copy);
+    const total = checked.reduce((sum, r) => sum + (r.kb || 0), 0);
+    const valid = checked.length > 0 && checked.length === picked.size && !busy;
+    const [keep, setKeep] = useState(true);
+    const deletable = checked.length > 0 && checked.every(r => r.ready && r.wt.ahead === 0 &&
+      r.repo.def?.startsWith("origin/") && r.repo.def !== "origin/" + r.wt.branch);
+    const recordsOnly = checked.length > 0 && checked.every(r => r.wt.missing);
+    const titleRef = useRef(null);
+    useEffect(() => { titleRef.current?.focus(); }, [history, outcomes]);
+    const toggle = path => setPicked(old => {
+      const next = new Set(old);
+      if (next.has(path)) next.delete(path); else next.add(path);
+      return next;
+    });
+    const verify = async (r, copy) => {
+      if (state.phase !== "ready" || !allWts().some(w => w.path === r.wt.path && w.branch === r.wt.branch &&
+          (w.oid || w.sha) === (r.wt.oid || r.wt.sha) && !w.locked && w.missing === r.wt.missing))
+        return { error: "The worktree changed. Refresh and review it again." };
+      if ((saved.links[r.wt.path] || []).some(chat => ["working", "waiting", "error"].includes(workOf(chat)?.state)))
+        return { error: "A linked agent needs attention." };
+      try {
+        const args = reviewArgs(r);
+        const res = await run(copy ? ["remove", ...args, copy, deletable && !keep ? "delete" : "keep"] : ["check", ...args], { timeout: 120000 });
+        if (res.code !== 0) return { error: errorLine(res.out) };
+        if (copy) return { removed: true, deleted: res.out.trim() === "branch-deleted" };
+        const [ok, oid, flag] = res.out.trim().split(" ");
+        return ok === "OK" && oid === (r.wt.oid || r.wt.sha) && (r.wt.missing ? flag === "missing" : ["yes", "no"].includes(flag))
+          ? { copy: flag } : { error: "Could not verify this worktree." };
+      } catch { return { error: "Couldn’t finish the check. Refresh before trying again." }; }
     };
-    const all = (list, on) => setPicked((old) => { const next = new Set(old); for (const r of list) if (on) next.add(r.wt.path); else next.delete(r.wt.path); return next; });
-    const item = (r) => h("div", { key: r.wt.path, className: "wtp-cand", role: "checkbox", tabIndex: 0, "aria-checked": picked.has(r.wt.path),
-      onClick: () => toggle(r.wt.path), onKeyDown: (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(r.wt.path); } } },
-      h("span", { className: "wtp-cb" }, picked.has(r.wt.path) && h(Icon, { name: "tabler-check", size: 13 })),
-      h("span", { className: "wtp-cand-text" }, h("span", null, r.wt.name, h("span", { className: "wtp-meta" }, `  ${r.repo.name}`)), h("span", { className: "wtp-meta" }, reason(r))),
-      h("span", { className: "wtp-c-size" }, size(r.kb)));
-    const head = (label, list) => h("div", { className: "wtp-cand-head" }, h("h3", null, label), h("span", { className: "wtp-grow" }),
-      h("button", { type: "button", className: "wtp-link", onClick: () => all(list, !list.every((r) => picked.has(r.wt.path))) }, list.every((r) => picked.has(r.wt.path)) ? "None" : "All"));
-    return h(Dialog, {
-      open: true, onOpenChange: (open) => { if (!open && !working) onClose(); }, title: "Clean up worktrees",
-      description: failed ? "Git kept these, so nothing was lost." : "Only ones with nothing to lose are selected. Git refuses any with uncommitted files.",
-      preventClose: working,
-      actions: failed ? h(Button, { variant: "prominent", onClick: onClose }, "Done") : [
-        h(Button, { key: "c", variant: "subtle", disabled: working, onClick: onClose }, "Cancel"),
-        h(Button, { key: "r", variant: "destructive", loading: working, disabled: !chosen.length, onClick: go }, `Remove ${chosen.length}`)],
-    },
-      failed ? h("div", { className: "wtp-cands" }, failed.map((f) => h("div", { key: f.name, className: "wtp-cand-text", style: { padding: "6px 0" } }, h("span", null, f.name), h("span", { className: "wtp-meta" }, f.reason))))
-        : h("div", null,
-          h("div", { className: "wtp-cands" },
-            safe.length > 0 && head("Safe", safe), safe.map(item),
-            stale.length > 0 && head(`Stale · ${settings().staleDays}+ days`, stale), stale.map(item),
-            !safe.length && !stale.length && h("p", { className: "wtp-meta" }, "Nothing to clean up.")),
-          h("div", { className: "wtp-line", style: { marginTop: 12 } }, h(Switch, { checked: keep, onCheckedChange: setKeep, label: "Keep branches" }),
-            h("span", { className: "wtp-grow" }), frees > 0 && h("span", { className: "wtp-meta" }, `Frees ${size(frees)}`))));
+    const review = async () => {
+      if (!chosen.length || busy) return;
+      const results = new Map();
+      for (const r of chosen) {
+        setBusy(`Checking ${results.size + 1} of ${chosen.length}…`);
+        results.set(r.wt.path, await verify(r));
+      }
+      setKeep(true); setChecks(results); setBusy("");
+    };
+    const remove = async () => {
+      if (!valid) return;
+      const results = [];
+      for (const r of checked) {
+        setBusy(`Removing ${results.length + 1} of ${checked.length}…`);
+        const result = await verify(r, checks.get(r.wt.path).copy);
+        const entry = { title: r.title, path: r.wt.path, args: worktreeArgs(r) };
+        if (result.removed) {
+          if (result.deleted) entry.args.push("recreate");
+          entry.nickname = saved.names[entry.path];
+          entry.links = saved.links[entry.path];
+          saved.removed = [entry, ...saved.removed.filter(x => x.path !== entry.path)].slice(0, 30);
+          delete saved.names[entry.path];
+          save();
+        }
+        results.push({ ...entry, ...result });
+      }
+      setOutcomes(results); setChecks(null); setPicked(new Set());
+      await rescan(); setBusy("");
+    };
+    const restore = async entry => {
+      setBusy("Restoring…"); setNotice("");
+      try {
+        const res = await run(["restore", ...entry.args], { timeout: 120000 });
+        if (res.code !== 0) { setNotice(errorLine(res.out)); return; }
+        saved.removed = saved.removed.filter(x => x.path !== entry.path);
+        if (entry.nickname) saved.names[entry.path] = entry.nickname;
+        if (entry.links) saved.links[entry.path] = entry.links;
+        save(); setNotice(`Restored ${entry.path}`);
+        await rescan();
+      } catch { setNotice("Couldn’t verify the restore. Refresh Worktrees before retrying."); }
+      finally { setBusy(""); }
+    };
+    const item = (r, enabled) => h(enabled ? "label" : "div", { key: r.wt.path, className: "wtp-review-row" },
+      enabled ? h("input", { type: "checkbox", disabled: !!busy, checked: picked.has(r.wt.path), onChange: () => toggle(r.wt.path) })
+        : h(Icon, { name: "tabler-git-branch" }),
+      h("span", { className: "wtp-review-copy", title: r.wt.path },
+        h("b", null, r.title),
+        h("span", { className: "wtp-meta" }, r.repo.name + " · ",
+          r.checking && state.busy ? "Still checking…" : enabled ? (r.ready ? (r.merged ? "Merged in #" + r.pr.number : "In default branch") : reviewReason(r)) : r.ready ? "Refresh and review again." : r.reason)),
+      h("span", { className: "wtp-c-size" }, size(r.kb)),
+      !enabled && h(Button, { size: "sm", variant: "subtle", disabled: !!busy, onClick: () => onClose(r) }, "Review"));
+    const entries = outcomes || saved.removed;
+    const back = () => { if (!busy && !checks) onClose(); };
+    return h("div", { className: "wtp-review", onKeyDown: e => { if (e.key === "Escape" && !checks) back(); } },
+      h("div", { className: "wtp-review-head" },
+        h(Button, { variant: "ghost", size: "sm", onClick: back, disabled: !!busy }, "← Worktrees"),
+        h("span", { className: "wtp-grow" }),
+        !outcomes && (history || saved.removed.length > 0) && h(Button, { size: "sm", variant: "subtle", disabled: !!busy, onClick: () => { setHistory(!history); setNotice(""); } }, history ? "Back to review" : "Recently removed")),
+      h("div", { className: "wtp-review-body" },
+        h("h2", { tabIndex: -1, ref: titleRef }, outcomes ? "Cleanup results" : history ? "Recently removed" : "Clean up"),
+        h("p", { className: "wtp-meta" }, outcomes || history
+          ? "Restore needs the original commit and a free path. Ignored files won’t come back."
+          : (scoped ? "Showing filtered worktrees. " : "") + "Choose worktrees to check. You’ll review the results before removal."),
+        notice && h("p", { role: "status" }, notice),
+        outcomes || history ? entries.map(entry => h("div", { className: "wtp-review-row", key: entry.path },
+          h("span", { className: "wtp-review-copy" }, h("b", null, entry.title), h("span", { className: "wtp-branch" }, entry.path),
+            h("span", { className: "wtp-meta" }, entry.error || (!saved.removed.some(x => x.path === entry.path) ? "Restored"
+              : entry.args[4] === "recreate" ? "Removed · restore will recreate the local branch" : entry.args[2] ? "Removed · branch kept" : "Removed · commit kept"))),
+          !entry.error && saved.removed.some(x => x.path === entry.path) && h(Button, { variant: "subtle", size: "sm", disabled: !!busy, onClick: () => restore(entry) }, "Restore worktree")))
+          : h(React.Fragment, null,
+            h("div", { className: "wtp-line" }, h("h3", null, direct ? "Selected for review" : "Finished"),
+              candidates.length > 1 && h(Button, { size: "sm", variant: "ghost", disabled: !!busy,
+                onClick: () => setPicked(new Set(chosen.length === candidates.length ? [] : candidates.map(r => r.wt.path))) },
+                chosen.length === candidates.length ? "Deselect all" : `Select all ${candidates.length}`)),
+            candidates.length ? candidates.slice(0, more ? candidates.length : 8).map(r => item(r, true))
+              : h("p", { className: "wtp-meta" }, "No worktrees qualify for removal in this view."),
+            candidates.length > 8 && h(Button, { size: "sm", variant: "ghost", onClick: () => setMore(!more) }, more ? "Show fewer" : `Show ${candidates.length - 8} more`),
+            h("div", { className: "wtp-review-foot" },
+              candidates.length > 0 && h(Button, { variant: "prominent", disabled: !chosen.length || !!busy, onClick: review }, chosen.length ? `Review ${chosen.length}` : "Review selection"),
+              h(Button, { variant: "subtle", disabled: !!busy, onClick: back }, "Cancel"),
+              h("span", { role: "status", className: "wtp-meta" }, busy || (chosen.length ? `${chosen.length} selected` : "Nothing selected"))),
+            kept.length > 0 && h(React.Fragment, null,
+              h("h3", null, "Look at these first"),
+              kept.slice(0, moreKept ? kept.length : 4).map(r => item(r, false)),
+              kept.length > 4 && h(Button, { size: "sm", variant: "ghost", onClick: () => setMoreKept(!moreKept) }, moreKept ? "Show fewer" : `Show ${kept.length - 4} more`))),
+      (history || outcomes) && h("div", { className: "wtp-review-foot" },
+        h(Button, { variant: "subtle", disabled: !!busy, onClick: back }, "Done"), h("span", { role: "status" }, busy))),
+      checks && h(Dialog, {
+        open: true, preventClose: !!busy, onOpenChange: open => { if (!open && !busy) setChecks(null); },
+        title: valid ? recordsOnly ? "Clear missing Git records?" : `Remove ${checked.length} worktree${checked.length === 1 ? "" : "s"}?` : busy || "Keep these worktrees",
+        description: valid ? recordsOnly ? "The folders are missing. Git will forget only the listed paths. Branches stay."
+          : `Deletes selected folders${total ? " (about " + size(total) + ")" : ""} after a final check. ${deletable && !keep ? "Git will also try to delete the merged local branches." : "Local branches stay."} Buzz chats stay.`
+          : busy ? undefined : "One or more checks failed. No folders will be removed. Change the selection and try again.",
+        actions: [h(Button, { key: "back", variant: "subtle", disabled: !!busy, onClick: () => setChecks(null) }, "Cancel"),
+          !!valid && h(Button, { key: "remove", variant: "destructive", onClick: remove }, recordsOnly ? "Clear records" : `Remove ${checked.length}`)],
+      }, h("div", { className: "wtp-cands" }, [...checks].map(([path, check]) => {
+        const r = checked.find(x => x.wt.path === path);
+        return h("div", { className: "wtp-review-copy", key: path },
+          h("b", null, r?.title || "Kept"),
+          r && h("span", { className: "wtp-meta" }, r.repo.name + " · " + r.ref),
+          h("span", { className: "wtp-branch" }, path),
+          h("span", { className: check.error || !r ? "wtp-note" : "wtp-meta" },
+            check.error || (!r ? "The worktree changed." : r.wt.missing ? reviewReason(r) : `${reviewReason(r)} No local edits or nested worktrees found.`)),
+          check.copy === "yes" && h("span", { className: "wtp-meta" }, "Deletes local.properties. The main folder has an identical copy."));
+      }), valid && deletable && h(Switch, { label: "Keep branches", checked: keep, onCheckedChange: setKeep }))));
   }
 
   function Settings({ onClose }) {
@@ -2399,17 +2800,17 @@ export function apply(ctx) {
               ] })
             : h("span", { className: "wtp-meta" }, terminalLabel)),
         h("div", { className: "wtp-line", style: { marginTop: 4 } },
-          h("span", null, "Mark stale after"),
+          h("span", null, "Keep in Recent for"),
           h("span", { className: "wtp-grow" }),
-          h("div", { className: "wtp-seg", role: "group", "aria-label": "Stale threshold" },
-            [7, 14, 30, 60].map((d) => h("button", { key: d, type: "button", "aria-pressed": Number(days) === d, onClick: () => setDays(String(d)) }, `${d}d`))),
+          h("div", { className: "wtp-seg", role: "group", "aria-label": "Inactivity threshold" },
+            [3, 7, 10, 14, 30].map((d) => h("button", { key: d, type: "button", "aria-pressed": Number(days) === d, onClick: () => setDays(String(d)) }, `${d}d`))),
           h("input", {
             type: "number",
             min: 1,
             max: 365,
             className: "wtp-input wtp-days",
             value: days,
-            "aria-label": "Custom stale days",
+            "aria-label": "Custom inactivity days",
             onChange: (e) => setDays(e.target.value),
           })),
         pluginUpdates && (() => {
@@ -2447,11 +2848,20 @@ export function apply(ctx) {
   // ----- sidebar: recent worktrees with chats, from what was already learned (no work) -----
   const sections = ctx.reflect?.get?.("sidebarSections");
   const small = (name) => h("span", { style: { display: "inline-flex", width: 16, height: 16 }, "aria-hidden": true, dangerouslySetInnerHTML: { __html: (ICONS[name] || "").replace("<svg", '<svg width="16" height="16"') } });
+  const sidebarLabel = (path, fallback) => {
+    for (const repo of state.repos) {
+      const wt = repo.wts.find(w => w.path === path);
+      if (wt) {
+        return workTitle(wt, saved.prs[repo.common]?.byBranch?.[wt.branch], saved.names[path]);
+      }
+    }
+    return saved.names[path] || fallback;
+  };
   const recentLinks = () => Object.entries(saved.links)
     .map(([path, chats]) => ({ path, chat: primaryChat(chats) }))
     .filter((r) => r.chat)
     .sort((a, b) => b.chat.at - a.chat.at)
-    .slice(0, 6);
+    .slice(0, 4);
   const NavItem = hostUi?.NavigationItem;
   if (typeof sections?.registerCard === "function") {
     function SidebarCard({ target, open }) {
@@ -2472,9 +2882,9 @@ export function apply(ctx) {
         recent.map(({ path, chat }) => {
           const parts = path.split("/");
           const base = parts.pop() || path;
-          const label = nameCounts[base] > 1 && parts.length ? `${parts[parts.length - 1]}/${base}` : base;
+          const label = sidebarLabel(path, nameCounts[base] > 1 && parts.length ? `${parts[parts.length - 1]}/${base}` : base);
           const agent = agentOf(chat.agent);
-          const status = workOf(chat)?.state === "working" ? "Working" : ago(now - chat.at);
+          const status = workOf(chat)?.state === "working" ? "Active" : ago(now - chat.at);
           const dest = chatTarget(chat) || { version: 1, kind: "plugin", pluginId: PLUGIN_ID };
           const selected = path === selectedPath;
           const icon = agent?.picture
@@ -2520,14 +2930,14 @@ export function apply(ctx) {
     const snapshot = () => {
       const recent = recentLinks();
       const now = nowSec();
-      const key = JSON.stringify(recent.map((r) => [r.path, r.chat.thread || "", ago(now - r.chat.at), workOf(r.chat)?.state, agentOf(r.chat.agent)?.picture]));
+      const key = JSON.stringify(recent.map((r) => [r.path, sidebarLabel(r.path, ""), r.chat.thread || "", ago(now - r.chat.at), workOf(r.chat)?.state, agentOf(r.chat.agent)?.picture]));
       if (key === rowsKey) return rowsCache;
       rowsKey = key;
       rowsCache = recent.map(({ path, chat }) => {
         const agent = agentOf(chat.agent);
         return {
           id: path,
-          label: path.split("/").pop(),
+          label: sidebarLabel(path, path.split("/").pop()),
           icon: agent?.picture ? h("img", { src: agent.picture, alt: "", style: { width: 18, height: 18, borderRadius: "32%", objectFit: "cover" } }) : small("tabler-git-branch"),
           status: workOf(chat)?.state === "working" ? "Working" : ago(now - chat.at),
         };
@@ -2558,8 +2968,8 @@ export function apply(ctx) {
 const STYLE = `
 .wtp{height:100%;display:flex;flex-direction:column;min-height:0;container-type:inline-size;color:var(--text-standard);font-size:.875rem;line-height:1.43;letter-spacing:-.005em;outline:none}
 .wtp *{box-sizing:border-box}
-.wtp h1{margin:0;font-size:1rem;font-weight:500}
-.wtp h2{margin:0;font-size:1.25rem;font-weight:500;letter-spacing:-.01em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wtp h1{margin:0;font-size:1.5rem;font-weight:500;letter-spacing:-.01em}
+.wtp .wtp-detail h2,.wtp-review h2,.wtp-onboard h2{margin:0;font-size:1.25rem;font-weight:500;letter-spacing:-.01em;min-width:0}
 .wtp h3{margin:0 0 6px;font-size:.75rem;font-weight:500;color:var(--text-metadata)}
 .wtp p{margin:0}
 .wtp-meta{color:var(--text-metadata);font-size:.8125rem}
@@ -2568,27 +2978,20 @@ const STYLE = `
 .wtp-i svg{width:1em;height:1em;display:block}
 .wtp-mono svg{fill:currentColor}
 .wtp-inline{display:inline-flex;align-items:center;gap:8px}
-.wtp-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,360px) minmax(0,1fr);align-items:center;gap:12px;padding:16px 20px 8px 24px;flex:none}
-.wtp-head-left{display:flex;align-items:center;gap:8px;min-width:0}
-.wtp-head-left .wtp-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wtp-head-right{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
-.wtp-busy{display:inline-flex;align-items:center;gap:6px;margin-right:4px}
+.wtp-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:32px 36px 12px 40px}
+.wtp-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:18px 12px;min-width:0}
+.wtp-choice{display:grid;min-width:0;gap:4px}
+.wtp-choice>*{min-width:0;width:100%}
 .wtp-spin{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--text-metadata);border-right-color:transparent;animation:wtp-spin .9s linear infinite}
 @keyframes wtp-spin{to{transform:rotate(360deg)}}
 .wtp-ib{width:32px;height:32px;border-radius:999px;border:0;background:transparent;color:var(--text-subtle);display:inline-grid;place-items:center;cursor:pointer;padding:0;flex:none}
 .wtp-ib:hover:not(:disabled){background:var(--affordance-selected);color:var(--text-standard)}
 .wtp-ib-danger:hover:not(:disabled){color:var(--text-danger)}
 .wtp-ib:disabled{color:var(--text-unavailable);cursor:default}
-.wtp-bar{display:flex;align-items:center;gap:8px;padding:0 20px 8px;flex:none;flex-wrap:wrap}
-.wtp-chips{display:flex;gap:2px}
-.wtp-chip{border:0;background:none;height:30px;padding:0 12px;border-radius:999px;color:var(--text-subtle);cursor:pointer;font:inherit;font-size:.8125rem;display:inline-flex;gap:6px;align-items:center}
-.wtp-chip:hover{background:var(--affordance-sidebar-hover,var(--surface-inset))}
-.wtp-chip span{color:var(--text-metadata)}
-.wtp-chip[aria-selected=true]{background:var(--affordance-selected);color:var(--text-standard);font-weight:500}
 .wtp-seg{display:inline-flex;background:var(--surface-inset);border-radius:999px;padding:2px}
 .wtp-seg button{border:0;background:none;height:26px;padding:0 10px;border-radius:999px;color:var(--text-subtle);cursor:pointer;font:inherit;font-size:.8125rem}
 .wtp-seg button[aria-pressed=true]{background:var(--surface-panel);color:var(--text-standard);font-weight:500;box-shadow:0 0 0 1px var(--border-standard)}
-.wtp-search{display:flex;align-items:center;gap:8px;width:100%;max-width:360px;justify-self:center;height:34px;padding:0 8px 0 12px;border-radius:999px;background:var(--surface-inset);border:1px solid var(--border-standard);color:var(--text-metadata);transition:border-color .12s,background .12s}
+.wtp-search{display:flex;align-items:center;gap:8px;flex:0 1 15rem;min-width:10rem;height:40px;padding:0 8px 0 12px;border-radius:999px;background:var(--surface-inset);border:1px solid var(--border-standard);color:var(--text-metadata);transition:border-color .12s,background .12s}
 .wtp-search:focus-within{background:var(--surface-panel);border-color:var(--border-focus,var(--text-standard));color:var(--text-standard)}
 .wtp-search-input{flex:1;min-width:0;border:0;background:transparent;color:var(--text-standard);font:inherit;font-size:.8125rem;outline:none;padding:0;height:100%}
 .wtp-search-input::placeholder{color:var(--text-metadata)}
@@ -2596,66 +2999,55 @@ const STYLE = `
 .wtp-search-clear:hover{background:var(--affordance-selected);color:var(--text-standard)}
 .wtp-search-key{font-family:var(--font-mono,ui-monospace,monospace);font-size:.6875rem;line-height:1;padding:3px 6px;border-radius:6px;background:var(--surface-panel);border:1px solid var(--border-standard);color:var(--text-metadata);flex:none;pointer-events:none}
 .wtp-search:focus-within .wtp-search-key{opacity:0}
-@container (max-width:1020px){
-  .wtp-head{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
-  .wtp-head-left{grid-column:1;grid-row:1}
-  .wtp-head-right{grid-column:2;grid-row:1}
-  .wtp-search{grid-column:1 / -1;grid-row:2;max-width:440px}
-}
 .wtp-body{flex:1;min-height:0;display:flex}
-.wtp-list{flex:1;min-width:0;overflow:auto;padding:0 12px 24px;outline:none}
-.wtp-empty{color:var(--text-metadata);padding:28px 12px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.wtp-cols{display:flex;align-items:center;gap:14px;padding:4px 12px 4px 40px;position:sticky;top:0;background:var(--surface-panel);z-index:2;font-size:.75rem;color:var(--text-metadata);border-bottom:1px solid var(--border-standard)}
-.wtp-group{display:flex;align-items:center;gap:6px;padding:14px 8px 4px 4px;cursor:grab;user-select:none;touch-action:none}
-.wtp-grip{color:var(--text-unavailable);font-size:.6875rem;letter-spacing:-2px;width:12px;opacity:0;transition:opacity .15s}
-.wtp-group:hover .wtp-grip{opacity:1}
-.wtp-group-toggle{display:inline-flex;align-items:center;gap:6px;border:0;background:none;font:inherit;font-size:.8125rem;font-weight:500;color:var(--text-standard);cursor:pointer;padding:2px 6px 2px 4px;border-radius:8px}
-.wtp-group-toggle:hover{background:var(--affordance-sidebar-hover,var(--surface-inset))}
+.wtp-list{container:worklist / inline-size;flex:1;min-width:0;overflow:auto;padding:0 28px 48px 40px;outline:none;scrollbar-width:thin}
+.wtp-empty{color:var(--text-subtle);padding:48px 16px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.wtp-group{display:flex;align-items:center;gap:10px;padding:26px 8px 4px 0;cursor:grab;user-select:none;touch-action:none}
+.wtp-group-toggle{display:inline-flex;align-items:center;gap:14px;border:0;background:none;font:inherit;font-weight:500;cursor:pointer;padding:4px 8px 4px 0;border-radius:8px;min-width:0;overflow-wrap:anywhere}
+.wtp-group-toggle:hover{background:var(--surface-inset)}
+.wtp-root{width:9px;height:9px;border-radius:50%;margin-left:3px;flex:none;background:currentColor}
+.wtp-group-toggle[aria-expanded=false] .wtp-root{background:none;border:1.5px solid}
 .wtp-drop{box-shadow:inset 0 2px 0 var(--text-categorical-blue)}
 .wtp-dragging{opacity:.45}
 .wtp-dragging .wtp-group{cursor:grabbing}
 .wtp-bucket{display:flex;gap:8px;padding:16px 12px 4px 40px;font-size:.75rem;font-weight:500;color:var(--text-metadata)}
 .wtp-bucket span{font-weight:400}
-.wtp-more{display:block;margin:2px 0 0 22px;border:0;background:none;font:inherit;font-size:.8125rem;color:var(--text-subtle);cursor:pointer;padding:6px 12px;border-radius:999px}
-.wtp-more:hover{background:var(--affordance-sidebar-hover,var(--surface-inset));color:var(--text-standard)}
-.wtp-row{display:flex;align-items:center;gap:14px;height:46px;padding:0 12px;border-radius:var(--radius-row,16px);cursor:default;position:relative;outline:none}
-.wtp-row:hover{background:var(--affordance-sidebar-hover,var(--surface-inset))}
-.wtp-row:focus-visible{box-shadow:inset 0 0 0 2px var(--border-focus,var(--text-standard))}
-.wtp-row[aria-selected=true]{background:var(--affordance-selected)}
-.wtp-c-name{flex:1 1 280px;min-width:0}
-.wtp-c-chat{flex:0 1 230px;min-width:0;display:flex}
-.wtp-c-status{flex:0 0 140px;color:var(--text-subtle);font-size:.8125rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wtp-cols .wtp-c-status{color:inherit}
+.wtp-more{display:flex;align-items:center;gap:8px;margin-left:28px;border:0;background:none;font:inherit;font-size:.8125rem;color:var(--text-subtle);cursor:pointer;min-height:36px;padding:6px 12px;border-radius:999px}
+.wtp-more:hover{background:var(--surface-inset);color:var(--text-standard)}
+.wtp-row{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(9rem,28%) 4rem max-content;align-items:center;gap:14px;min-height:4.25rem;padding:10px 4px 10px 8px;border-radius:var(--radius-row,16px);cursor:pointer}
+[data-repo]{--twig:color-mix(in srgb,var(--border-prominent) 60%,var(--surface-panel))}
+[data-repo] :is(.wtp-row,.wtp-more){position:relative;margin-left:28px}
+[data-repo] :is(.wtp-row,.wtp-more)::before{content:"";position:absolute;left:-21px;top:-8px;height:calc(50% + 8px);width:18px;border:solid var(--twig);border-width:0 0 1.5px 1.5px;border-radius:0 0 0 14px;pointer-events:none}
+[data-repo] :is(.wtp-row,.wtp-more):not(:last-child)::after{content:"";position:absolute;top:calc(50% - 14px);bottom:0;left:-21px;border-left:1.5px solid var(--twig);pointer-events:none}
+.wtp-row:hover,.wtp-row[data-current=true]{background:var(--surface-inset)}
+.wtp-name{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0;min-width:0;text-align:left;border-radius:6px;display:flex;flex-direction:column;gap:3px}
+.wtp-name b,.wtp-row-ref>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.wtp-name b{font-weight:500}
+.wtp-row-ref,.wtp-c-time,.wtp-c-size{font-size:.8125rem;color:var(--text-metadata)}
+.wtp-row-ref{display:flex;align-items:center;gap:16px;max-width:100%}
+.wtp-row-ref .wtp-i{vertical-align:-2px}
+.wtp-c-time,.wtp-c-size{text-align:right;font-variant-numeric:tabular-nums}
+.wtp-c-status{font-size:.8125rem;color:var(--text-subtle)}
 .wtp-row[data-state=attention] .wtp-c-status,.wtp-row[data-state=error] .wtp-c-status{color:var(--text-danger)}
-.wtp-c-time{flex:0 0 52px;text-align:right;color:var(--text-subtle);font-size:.8125rem;font-variant-numeric:tabular-nums}
-.wtp-cols .wtp-c-time{color:inherit}
-.wtp-cols .wtp-c-name{display:flex;justify-content:flex-start;flex:1 1 280px}
-.wtp-c-size{flex:0 0 64px;text-align:right;color:var(--text-metadata);font-size:.8125rem;font-variant-numeric:tabular-nums}
-.wtp-name{display:flex;flex-direction:column;justify-content:center;line-height:1.25}
-.wtp-name-line{display:flex;align-items:center;gap:6px;min-width:0}
-.wtp-name b{flex:0 1 auto;min-width:0;font-weight:400;color:var(--text-standard);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtp-row[data-state=working] .wtp-c-status,.wtp-c-status[data-approved]{color:var(--text-success)}
+.wtp-row-menu{opacity:0}
+.wtp-row:hover .wtp-row-menu,.wtp-row:focus-within .wtp-row-menu{opacity:1}
+.wtp-lead,.wtp-source{position:relative;display:grid;place-items:center;color:var(--text-subtle);cursor:pointer;width:36px;height:36px}
+.wtp-source{background:var(--surface-inset);border-radius:32%}
+.wtp-row:is(:hover,[data-current=true]) :is(.wtp-source,.wtp-av){background:var(--surface-panel)}
+.wtp-lead input{position:absolute;opacity:0;cursor:pointer}
+.wtp-lead input,.wtp-review-row input{width:17px;height:17px;accent-color:var(--text-standard);flex:none}
+.wtp-lead:hover input,.wtp-lead:focus-within input,.wtp-picking input{opacity:1}
+.wtp-lead:hover .wtp-source,.wtp-lead:focus-within .wtp-source,.wtp-picking .wtp-source{visibility:hidden}
+.wtp-source .wtp-tool,.wtp-source .wtp-tool>*{width:19px;height:19px}
 .wtp-tool{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex:none;color:var(--text-standard)}
 .wtp-tool svg,.wtp-tool img{width:14px;height:14px;display:block}
 .wtp-tool img{object-fit:cover}
 .wtp-tool-ring{border-radius:3.5px;overflow:hidden;box-shadow:0 0 0 .5px rgba(255,255,255,.28)}
-.wtp-row[data-state=working] .wtp-name b{font-weight:500}
-.wtp-row[data-state=stale] .wtp-name b,.wtp-row[data-state=missing] .wtp-name b,.wtp-row[data-state=stale] .wtp-tool,.wtp-row[data-state=missing] .wtp-tool{color:var(--text-metadata)}
-.wtp-branch{font-family:var(--font-mono,ui-monospace,monospace);font-size:.6875rem;color:var(--text-metadata);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.wtp-chat{display:inline-flex;align-items:center;gap:8px;max-width:100%;border:0;background:none;font:inherit;font-size:.8125rem;color:var(--text-subtle);padding:3px 10px 3px 3px;border-radius:999px;cursor:pointer;min-width:0}
-.wtp-chat>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wtp-chat:hover{background:var(--surface-panel);color:var(--text-standard);box-shadow:0 0 0 1px var(--border-standard)}
+.wtp-branch{font-family:var(--font-mono,ui-monospace,monospace);font-size:.75rem;color:var(--text-subtle);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .wtp-pr{flex:0 0 18px;display:inline-grid;place-items:center}
-.wtp-sort{border:0;background:none;font:inherit;color:inherit;padding:2px 0;cursor:pointer;display:inline-flex;align-items:center;gap:4px;border-radius:6px}
-.wtp-sort.wtp-c-time,.wtp-sort.wtp-c-size{justify-content:flex-end}
-.wtp-sort:hover,.wtp-sort[aria-sort=ascending],.wtp-sort[aria-sort=descending]{color:var(--text-standard)}
-.wtp-checking{color:var(--text-unavailable)}
-.wtp-lead{position:relative;width:18px;height:18px;flex:none;display:grid;place-items:center;margin-right:-4px}
-.wtp-rowcb{position:absolute;inset:0;width:18px;height:18px;opacity:0;cursor:pointer;background:var(--surface-panel)}
-.wtp-row:hover .wtp-rowcb,.wtp-picking .wtp-rowcb,.wtp-picked .wtp-rowcb{opacity:1}
-.wtp-row:hover .wtp-dot,.wtp-picking .wtp-dot,.wtp-picked .wtp-dot{visibility:hidden}
-.wtp-picked .wtp-rowcb{background:var(--text-standard);color:var(--surface-panel);box-shadow:none}
 .wtp-picked{background:color-mix(in srgb,var(--affordance-selected) 70%,transparent)}
-.wtp-selbar{position:sticky;bottom:12px;margin:12px auto 0;width:fit-content;min-width:340px;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:999px;background:var(--surface-inverse);color:var(--text-inverse);font-size:.8125rem;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:3}
+.wtp-selbar{position:sticky;bottom:12px;margin:12px auto 0;width:fit-content;max-width:100%;flex-wrap:wrap;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:999px;background:var(--surface-inverse);color:var(--text-inverse);font-size:.8125rem;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:3}
 .wtp-selbar .wtp-ib{color:inherit;width:28px;height:28px}
 .wtp-selbar .wtp-ib:hover{background:color-mix(in srgb,currentColor 14%,transparent);color:inherit}
 .wtp-selbar .wtp-selbtn{color:inherit}
@@ -2666,39 +3058,41 @@ const STYLE = `
 .wtp-danger,.wtp-selbar .wtp-danger{color:var(--text-danger)}
 .wtp-selbar .wtp-danger{color:color-mix(in srgb,var(--text-danger) 55%,var(--text-inverse))}
 .wtp-tight{min-height:28px}
-.wtp-acts{position:absolute;right:10px;top:0;bottom:0;display:flex;align-items:center;gap:2px;opacity:0;pointer-events:none}
-.wtp-hasacts:hover .wtp-acts,.wtp-hasacts:focus-within .wtp-acts{opacity:1;pointer-events:auto}
-.wtp-hasacts:hover .wtp-c-status,.wtp-hasacts:hover .wtp-c-time,.wtp-hasacts:hover .wtp-pr,.wtp-hasacts:hover .wtp-c-size,
-.wtp-hasacts:focus-within .wtp-c-status,.wtp-hasacts:focus-within .wtp-c-time,.wtp-hasacts:focus-within .wtp-pr,.wtp-hasacts:focus-within .wtp-c-size{visibility:hidden}
-.wtp-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--text-unavailable);display:inline-block}
-.wtp-dot[data-state=working]{background:var(--status-online,var(--text-success));box-shadow:0 0 0 3px color-mix(in srgb,var(--status-online,var(--text-success)) 22%,transparent)}
-.wtp-dot[data-state=error],.wtp-dot[data-state=attention]{background:var(--text-danger)}
-.wtp-dot[data-state=dirty]{background:var(--text-categorical-purple)}
-.wtp-dot[data-state=open]{background:var(--text-success)}
-.wtp-dot[data-state=ready]{background:transparent;box-shadow:inset 0 0 0 1.5px var(--text-categorical-blue)}
-.wtp-dot[data-state=missing]{background:transparent;box-shadow:inset 0 0 0 1.5px var(--text-danger)}
 .wtp-av{border-radius:32%;flex:none;display:inline-grid;place-items:center;position:relative;background:var(--surface-inset);color:var(--text-subtle);font-size:.6875rem;font-weight:500}
 .wtp-av img{width:100%;height:100%;border-radius:32%;object-fit:cover;display:block}
 .wtp-av-live{position:absolute;right:-2px;bottom:-2px;width:8px;height:8px;border-radius:50%;background:var(--status-online,var(--text-success));box-shadow:0 0 0 2px var(--surface-panel)}
 .wtp-av:hover::after{content:attr(data-name);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--surface-inverse);color:var(--text-inverse);font-size:.75rem;line-height:1;padding:6px 9px;border-radius:10px;white-space:nowrap;z-index:5;font-weight:400;pointer-events:none}
-.wtp-detail{width:420px;max-width:46%;flex:none;margin:0 12px 12px 0;padding:20px 22px;background:var(--surface-inset);border-radius:22px;overflow:auto}
-.wtp-detail section{margin-top:20px}
-.wtp-dh{display:flex;align-items:center;gap:4px;margin-bottom:2px}
-.wtp-copyline{display:flex;align-items:center;gap:6px;max-width:100%;border:0;background:none;padding:2px 6px;margin-left:-6px;border-radius:8px;color:var(--text-metadata);cursor:pointer;font:inherit}
-.wtp-copyline:hover:not(:disabled){background:var(--affordance-selected);color:var(--text-standard)}
-.wtp-copyline:disabled{cursor:default}
-.wtp-copyline .wtp-i:last-child{opacity:0}
-.wtp-copyline:hover .wtp-i:last-child{opacity:1}
+.wtp-detail{width:clamp(24rem,38%,29rem);flex:none;margin:10px 12px 12px 0;padding:18px 26px 36px;background:var(--surface-inset);border-radius:var(--corner-panel,28px);overflow:auto;scrollbar-width:thin;outline:none;overflow-wrap:anywhere}
+.wtp-detail section,.wtp-history{margin-top:22px}
+.wtp-dh{display:flex;align-items:center;gap:6px;margin-bottom:8px;color:var(--text-subtle)}
+.wtp-dh .wtp-inline{min-width:0}
+.wtp .wtp-detail h2,.wtp-review h2,.wtp-onboard h2{white-space:normal;line-height:1.3}
+.wtp-detail h3,.wtp-review h3,.wtp-history summary,.wtp-review summary{font-size:.875rem;font-weight:500;color:var(--text-standard)}
+.wtp-history summary,.wtp-review summary{cursor:pointer;padding-block:6px}
+.wtp-location{margin-top:20px}
+.wtp-step{width:100%;position:relative;display:flex;align-items:flex-start;gap:14px;text-align:left;font:inherit;min-width:0;border:0;padding:10px 0;cursor:pointer;border-radius:8px;background:none;color:inherit}
+.wtp-step:not(:last-child)::before{content:"";position:absolute;left:14px;top:42px;bottom:-6px;width:1px;background:var(--border-prominent);opacity:.5}
+.wtp-step-icon{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--surface-panel);flex:none}
+.wtp-step:hover .wtp-copy{text-decoration:underline;text-underline-offset:3px}
+.wtp-step>.wtp-i{color:var(--text-subtle);margin:6px}
+.wtp-source-note{margin-top:3px;display:flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--text-subtle)}
+.wtp-copy{flex:1;display:grid;min-width:0;padding-top:3px;text-align:left;overflow-wrap:anywhere}
+.wtp-detail .wtp-branch,.wtp-review-copy .wtp-branch,.wtp-handoff-wt .wtp-branch{white-space:normal;overflow-wrap:anywhere}
+.wtp-verdict{padding:16px 18px;background:var(--surface-panel);border-radius:16px}
+.wtp-verdict p{font-size:.8125rem}
+.wtp-verdict dl{margin:12px 0 0;color:var(--text-subtle);font-size:.8125rem}
+.wtp-verdict dl>div{display:flex;gap:12px;justify-content:space-between;padding:3px 0}
+.wtp-verdict dt{flex:none}
+.wtp-verdict dd{margin:0;text-align:right}
+.wtp-verdict .wtp-blocker{font-weight:500;color:var(--text-standard)}
+.wtp-verdict .wtp-inline{font-weight:500;margin:2px 0 4px}
+.wtp-history .wtp-commit{padding:6px 0}
+.wtp-detail>.wtp-open .buzz-button[data-variant=subtle]:not(:hover){background:var(--surface-panel)}
 .wtp-facts{display:flex;gap:14px;margin-top:10px;color:var(--text-subtle);font-size:.8125rem;flex-wrap:wrap}
 .wtp-facts>span{display:inline-flex;gap:6px;align-items:center}
 .wtp-open{display:flex;gap:6px;margin-top:16px;align-items:center;flex-wrap:wrap}
-.wtp-card{display:flex;align-items:center;gap:10px;width:100%;border:0;background:var(--surface-panel);border-radius:14px;padding:8px 12px 8px 10px;margin-bottom:6px;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.wtp-card:hover{box-shadow:0 0 0 1px var(--border-prominent,var(--border-standard))}
 .wtp-chat-foot{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
 .wtp-detail .wtp-btn.wtp-subtle{background:var(--surface-panel);box-shadow:inset 0 0 0 1px var(--border-standard)}
-.wtp-card>.wtp-i:last-child{color:var(--text-metadata)}
-.wtp-card-text{flex:1;min-width:0;display:flex;flex-direction:column}
-.wtp-card-text>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wtp-files{display:flex;flex-direction:column;gap:2px}
 .wtp-file{display:flex;gap:8px;align-items:center;min-width:0}
 .wtp-code{flex:0 0 18px;font-family:var(--font-mono,ui-monospace,monospace);font-size:.6875rem;color:var(--text-categorical-purple)}
@@ -2708,18 +3102,12 @@ const STYLE = `
 .wtp-commit-subject{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wtp-line{display:flex;align-items:center;gap:8px;min-height:36px}
 .wtp-note{margin:10px 0 0;color:var(--text-danger);font-size:.8125rem}
-.wtp-keys{margin:20px 0 0;color:var(--text-unavailable);font-size:.75rem}
-.wtp-form{margin-top:4px}
+.wtp-form{display:grid;gap:18px;margin-top:4px}
+.wtp-form>*,.wtp-form .wtp-grow{min-width:0}
 .wtp-cands{max-height:46vh;overflow:auto}
-.wtp-cands h3{margin:0;font-size:.75rem;font-weight:500;color:var(--text-metadata)}
 .wtp-cand-head{display:flex;align-items:center;margin-top:12px}
 .wtp-link{border:0;background:none;font:inherit;font-size:.75rem;color:var(--text-subtle);cursor:pointer;padding:2px 6px;border-radius:6px}
 .wtp-link:hover{color:var(--text-standard);background:var(--affordance-sidebar-hover,var(--surface-inset))}
-.wtp-cand{display:flex;gap:12px;align-items:center;padding:6px 8px;border-radius:var(--radius-row,16px);cursor:pointer;outline:none}
-.wtp-cand:hover,.wtp-cand:focus-visible{background:var(--affordance-sidebar-hover,var(--surface-inset))}
-.wtp-cand-text{flex:1;min-width:0;display:flex;flex-direction:column}
-.wtp-cb{width:18px;height:18px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--border-prominent,var(--text-metadata));flex:none;display:grid;place-items:center}
-.wtp-cand[aria-checked=true] .wtp-cb{background:var(--text-standard);color:var(--surface-panel);box-shadow:none}
 .wtp-btn{height:32px;border-radius:999px;border:0;padding:0 14px;font:inherit;font-size:.8125rem;font-weight:500;cursor:pointer;background:var(--surface-inset);color:var(--text-standard)}
 .wtp-btn.wtp-prominent{background:var(--text-standard);color:var(--surface-panel)}
 .wtp-btn.wtp-destructive{background:var(--text-danger);color:#fff}
@@ -2753,11 +3141,8 @@ const STYLE = `
 .wtp-toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:var(--surface-inverse);color:var(--text-inverse);font-size:.8125rem;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:60;pointer-events:none}
 .wtp-sec-head{display:flex;align-items:center;margin-bottom:6px}
 .wtp-sec-head h3{margin:0}
-.wtp-handoff-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border-standard);background:var(--surface-inset);color:var(--text-subtle);font:inherit;font-size:.75rem;padding:3px 10px;border-radius:999px;cursor:pointer;opacity:.75;transition:opacity .12s,background .12s,color .12s}
-.wtp-row:hover .wtp-handoff-pill,.wtp-row[aria-selected=true] .wtp-handoff-pill,.wtp-handoff-pill:hover{opacity:1}
-.wtp-handoff-pill:hover{background:var(--surface-panel);color:var(--text-standard);border-color:var(--border-prominent,var(--border-standard))}
-.wtp-handoff-ic{width:28px;height:28px;border-radius:32%;flex:none;display:grid;place-items:center;background:var(--surface-inset);color:var(--text-standard)}
-.wtp-handoff{max-height:68vh;overflow:auto;display:flex;flex-direction:column;gap:12px;padding-right:2px}
+.buzz-dialog-body:has(.wtp-handoff)+.buzz-dialog-actions{background:var(--surface-popover)}
+.wtp-handoff{display:flex;flex-direction:column;gap:12px;padding-right:2px}
 .wtp-handoff-wt{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:var(--surface-inset)}
 .wtp-tag{font-size:.6875rem;font-weight:500;padding:1px 7px;border-radius:999px;background:var(--surface-panel);border:1px solid var(--border-standard);color:var(--text-subtle)}
 .wtp-ho-step{display:flex;flex-direction:column;gap:4px}
@@ -2776,8 +3161,210 @@ const STYLE = `
 .wtp-ho-on{background:var(--affordance-selected)!important;color:var(--text-standard)!important;font-weight:500;border-color:var(--border-prominent,var(--border-standard))}
 .wtp-textarea{width:100%;border-radius:14px;border:1px solid var(--border-standard);background:var(--surface-inset);color:var(--text-standard);font:inherit;font-size:.8125rem;line-height:1.45;padding:10px 12px;resize:vertical;outline:none}
 .wtp-textarea:focus{background:var(--surface-panel);border-color:var(--border-focus,var(--text-standard))}
-.wtp-update-pill{height:30px;border:1px solid color-mix(in srgb,var(--text-categorical-blue) 35%,var(--border-standard));background:color-mix(in srgb,var(--text-categorical-blue) 12%,var(--surface-panel));color:var(--text-standard);border-radius:999px;padding:0 11px 0 9px;font:inherit;font-size:.8125rem;font-weight:500;display:inline-flex;align-items:center;gap:6px;cursor:pointer;flex:none}
-.wtp-update-pill:hover:not(:disabled){background:color-mix(in srgb,var(--text-categorical-blue) 20%,var(--surface-panel))}
-.wtp-update-pill:disabled{opacity:.6;cursor:default}
-.wtp-update-dot{width:7px;height:7px;border-radius:50%;background:var(--text-categorical-blue);flex:none}
+.wtp-review{flex:1;min-height:0;display:flex;flex-direction:column}
+.wtp-review-head,.wtp-review-foot{display:flex;align-items:center;gap:10px;padding:16px 24px;flex-wrap:wrap}
+.wtp-review-body .wtp-review-foot{padding:18px 0 8px}
+.wtp-review-body{flex:1;overflow:auto;width:100%;padding:16px 40px 48px}
+.wtp-review-body h2{margin-bottom:8px;outline:none}
+.wtp-review-body>h3,.wtp-review-body>.wtp-line,.wtp-review-body details{margin-top:28px}
+.wtp-review-body>.wtp-line{justify-content:space-between}
+.wtp-review-body>.wtp-line h3{margin:0}
+.wtp-review-body>.wtp-line button{margin-right:-16px}
+.wtp-review-row{display:flex;align-items:center;gap:16px;padding:6px 12px;margin:0 -12px;color:var(--text-subtle)}
+label.wtp-review-row{cursor:pointer}
+label.wtp-review-row:hover{background:var(--surface-inset);border-radius:12px}
+.wtp-review-copy{display:flex;flex-direction:column;flex:1;min-width:0;gap:4px;overflow-wrap:anywhere;padding-block:8px}
+.wtp-review-copy b{font-weight:500;color:var(--text-standard)}
+.wtp-meta{color:var(--text-subtle)}
+.wtp-row-menu button,.wtp-ib{min-width:28px}
+.wtp-row,.wtp-detail,.wtp-review-row{transition:background-color .12s}
+@container worklist (width < 44rem){
+ .wtp-row{grid-template-columns:36px minmax(0,1fr) auto max-content;gap:3px 10px}
+ .wtp-lead,.wtp-row-menu{grid-row:1/3}
+ .wtp-row-menu{grid-column:4}
+ .wtp-c-status,.wtp-c-time{grid-column:3;text-align:right}
+ .wtp-c-status{align-self:end}.wtp-c-time{align-self:start}
+}
+@container worklist (width < 33rem){
+ [data-repo] .wtp-row{margin-left:0}
+ [data-repo] .wtp-row::before,[data-repo] .wtp-row::after{display:none}
+ .wtp-c-status{grid-row:3;grid-column:2/-1;text-align:left}
+ .wtp-c-time{grid-row:1/3;align-self:center}
+ .wtp-row-ref{flex-direction:column;gap:0;align-items:start}
+}
+@container (width < 60rem){
+ .wtp-list:has(+.wtp-detail){display:none}
+ .wtp-detail{width:calc(100% - 24px);margin:12px}
+ .wtp-top{padding:20px 18px 8px}
+ .wtp-list{padding:0 16px 32px 20px}
+}
+@container (width < 44rem){
+ .wtp-top{padding:12px;gap:6px}
+ .wtp-top h1{font-size:1.1rem}
+ .wtp-search{order:5;flex-basis:100%}
+ .wtp-review-head{padding-inline:0 16px}
+ .wtp-review-body,.wtp-detail{padding:16px}
+ .wtp-review-row{flex-wrap:wrap;gap:8px}
+}
+@container (width < 29rem){
+ .wtp-top .wtp-long{display:none}
+ .wtp-top>.buzz-button{padding-inline:14px}
+ .wtp-applied{order:6}
+}
+/* Large workspaces. Reserve a place for each project, with branches alongside it. */
+.wtp-top h1{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:40%}
+.wtp-total{margin-left:0}
+.wtp-top .wtp-return{flex:0 0 100%;text-align:left;padding:0;min-height:28px}
+.wtp-top:has(.wtp-return){padding-top:12px}
+.wtp-top .wtp-keep{display:flex;align-items:center;gap:5px;min-height:32px;font-size:.8125rem}
+.wtp-top .wtp-keep[aria-pressed=true]{background:var(--surface-inset);color:var(--text-standard)}
+.wtp-views,.wtp-views>div{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.wtp-views{margin:0 40px 12px 28px;color:var(--text-subtle);font-size:.875rem;min-height:36px}
+.wtp-views>span:first-child{padding-left:12px}
+.wtp-views button,.wtp-project-name{min-height:36px;display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:0 12px;border-radius:999px;color:inherit;cursor:pointer;font:inherit;white-space:nowrap}
+.wtp-views button:hover:enabled,.wtp-views button[aria-pressed=true],.wtp-project-name:hover{background:var(--surface-inset);color:var(--text-standard)}
+.wtp-views button[aria-pressed=true],.wtp-project-name b{font-weight:500}
+.wtp-views button span,.wtp-project-name span,.wtp-overview .wtp-by,.wtp-scope-note{font-size:.8125rem;font-weight:400;color:var(--text-subtle);font-variant-numeric:tabular-nums}
+.wtp-scope-note{margin-left:12px;margin-right:2rem}
+.wtp-views button:disabled{color:var(--text-unavailable);cursor:default}
+.wtp-overview{padding-bottom:12px;padding-top:4px;--twig:var(--border-standard)}
+.wtp-lane{display:grid;grid-template-columns:clamp(8.5rem,17%,13rem) minmax(0,1fr);align-items:start;gap:12px}
+.wtp-lane+.wtp-lane{margin-top:.875rem}
+.wtp-project-name{justify-self:start;max-width:100%;min-height:2.25rem;margin-left:-10px;padding-inline:10px}
+.wtp-project-name b,.wtp-by,.wtp-overview .wtp-c-status{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wtp-project-name .wtp-i{width:14px;flex:none}
+.wtp-tasks{min-width:0}
+.wtp-pager{display:flex;align-items:center;gap:8px;min-height:36px;margin-top:6px;font-size:.8125rem;color:var(--text-subtle);font-variant-numeric:tabular-nums}
+.wtp-project .wtp-tasks{margin-left:-6px}
+.wtp-project h3{margin:10px 0 3px 6px;color:var(--text-subtle);font-size:.8125rem}
+.wtp-project h3:first-child{margin-top:0}
+.wtp-lane .wtp-tasks{padding-left:20px}
+.wtp-lane .wtp-row{position:relative}
+.wtp-lane .wtp-row:before,.wtp-lane .wtp-row:not(:last-child):after{content:"";position:absolute;pointer-events:none;left:-20px;width:16px;top:0;height:50%;border:solid var(--twig);border-width:0 0 1.5px 1.5px;border-radius:0 0 0 10px}
+.wtp-lane .wtp-row:first-child:before{border-left:none;border-radius:0}
+.wtp-lane .wtp-row:not(:last-child):after{border-width:0 0 0 1.5px;top:50%;border-radius:0}
+.wtp-project-name{touch-action:none;user-select:none}
+[data-drop=true]{box-shadow:0 -2px var(--border-focus)}
+.wtp-task,.wtp-place,.wtp-quick,.wtp-chat,.wtp-pass,.wtp-pr-link,.wtp-modes{display:flex;align-items:center;min-width:0}
+.wtp-task{gap:4px}
+.wtp-task .wtp-name{flex:1;overflow:hidden}
+.wtp-place button,.wtp-pr-link,.wtp-columns button{display:inline-flex;align-items:center;border:0;font:inherit;color:var(--text-subtle);font-size:.8125rem;background:none;gap:4px;border-radius:999px;cursor:pointer;padding:0 4px;min-height:28px;white-space:nowrap;min-width:0}
+.wtp-chat span:first-child,.wtp-in,.wtp-applied{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wtp-place .wtp-pass{color:var(--text-standard);background:var(--surface-inset);box-shadow:inset 0 0 0 1px var(--border-standard);padding:0 10px;font-size:.75rem;font-weight:500}
+.wtp-place button:hover,.wtp-pr-link:hover,.wtp-quick button:hover{background:var(--surface-panel);color:var(--text-standard);box-shadow:inset 0 0 0 1px var(--border-prominent)}
+.wtp-quick{position:absolute;right:36px;opacity:0;pointer-events:none;z-index:1;border-radius:20px;background:var(--surface-inset)}
+.wtp-row:is(:hover,:focus-within) .wtp-quick{opacity:1;pointer-events:auto}
+@container worklist (width >= 44rem){.wtp-row:is(:hover,:focus-within):has(.wtp-quick) .wtp-c-time{visibility:hidden}}
+.wtp-quick button{width:28px;height:28px}
+.wtp-row{position:relative;grid-template-columns:36px minmax(0,1fr) minmax(6rem,18%) minmax(9rem,20%) 4rem 2rem}
+.wtp-overview .wtp-row,.wtp-columns{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(6rem,19%) 8.7rem 3.75rem 2rem;gap:8px;min-height:2.25rem;align-items:center;padding:0 2px 0 6px;border-radius:12px}
+.wtp-overview .wtp-name{justify-content:center;min-height:2.25rem}
+.wtp-overview .wtp-lead,.wtp-overview .wtp-source{width:24px;height:24px}
+.wtp-overview .wtp-source .wtp-tool,.wtp-overview .wtp-source .wtp-tool>*{width:15px;height:15px}
+.wtp-overview .wtp-row>*{grid-row:1;grid-column:auto;align-self:center}
+.wtp-overview .wtp-c-status{text-align:left}
+.wtp-views .wtp-modes{gap:14px;font-size:.8125rem;font-variant-numeric:tabular-nums}
+.wtp-modes .wtp-seg button{padding:0 9px;min-height:30px}
+.wtp-modes .wtp-seg button[aria-pressed=true]{background:var(--surface-panel)}
+.wtp-inventory,.wtp-tile[data-large] .wtp-tasks{columns:4 13.25rem;column-gap:1.25rem}
+.wtp-tile{break-inside:avoid;display:inline-block;vertical-align:top;width:100%;margin-bottom:.875rem}
+.wtp-tile[data-large]{display:block;column-span:all}
+.wtp-tile .wtp-project-name{width:100%;padding-inline:0;margin:0;min-height:2rem}
+.wtp-disk{margin-left:auto}
+.wtp-inventory .wtp-row{display:flex;break-inside:avoid;gap:6px;min-height:1.875rem;padding-inline:0;border-radius:9px;font-size:.8125rem}
+.wtp-inventory .wtp-task{display:contents}
+.wtp-inventory .wtp-name{min-height:1.875rem}
+.wtp-inventory .wtp-name b{font-weight:400}
+.wtp-inventory .wtp-lead,.wtp-inventory .wtp-source{width:20px;height:20px}
+.wtp-inventory :is(.wtp-c-time,.wtp-c-status){font-size:.75rem}
+.wtp-inventory .wtp-c-time{min-width:1.85rem;order:2}
+.wtp-inventory .wtp-place .wtp-pass .wtp-i{display:none}
+.wtp-inventory .wtp-row .wtp-pass{padding-inline:8px}
+.wtp-overview .wtp-row[data-state=ready] .wtp-name{color:var(--text-subtle)}
+.wtp-table .wtp-av-live{display:none}
+.wtp-context{display:contents}
+.wtp-context .wtp-in{grid-area:1/3}
+.wtp-context .wtp-c-status{grid-area:1/5;align-self:center}
+.wtp-table .wtp-task{display:grid;grid-template-columns:minmax(0,1fr) 4.8rem}
+.wtp-inventory .wtp-c-status:empty{display:none}
+.wtp-inventory :is(.wtp-place,.wtp-quick,.wtp-row-menu){position:absolute;right:0;pointer-events:none;opacity:0}
+.wtp-inventory .wtp-row:is(:hover,:focus-within) :is(.wtp-place,.wtp-row-menu){position:static;opacity:1;pointer-events:auto;max-width:6rem}
+.wtp-inventory .wtp-row:is(:hover,:focus-within) :is(.wtp-c-time,.wtp-c-status){display:none}
+.wtp-inventory .wtp-row .wtp-quick{display:none}
+.wtp-inventory .wtp-row-menu button{height:28px;width:28px}
+.wtp-inventory .wtp-pr-link{order:1;min-width:24px;justify-content:center;padding:0}
+.wtp-decision{font-size:.75rem;color:var(--text-success)}
+.wtp-row[data-state=attention] .wtp-decision{color:var(--text-danger)}
+.wtp-decision+.wtp-pr{display:none}
+.wtp-row:is(:hover,:focus-within) .wtp-pr-link:not(:hover,:focus-visible) .wtp-decision{display:none}
+.wtp-row:is(:hover,:focus-within) .wtp-pr-link:not(:hover,:focus-visible) .wtp-decision+.wtp-pr{display:inline-grid}
+.wtp-inventory .wtp-row-menu{order:3}
+.wtp-inventory .wtp-more{margin-left:23px;min-height:30px;padding-block:0}
+.wtp-table .wtp-row{scroll-margin-top:2.5rem}
+.wtp-table .wtp-row,.wtp-columns{grid-template-columns:24px minmax(0,1fr) minmax(6rem,14%) minmax(6rem,15%) 8.7rem 4.75rem 4.6rem 2rem}
+.wtp-columns{position:sticky;top:0;background:var(--surface-panel);border-radius:0;z-index:2;align-items:center}
+.wtp-columns button{justify-self:start;padding:0}
+.wtp-columns button:hover,.wtp-columns button:focus-visible{color:var(--text-standard)}
+.wtp-sort-name{grid-column:2}
+.wtp-sort-project{grid-column:3}
+.wtp-columns .wtp-sort-size{grid-column:6;justify-self:end}
+.wtp-columns .wtp-sort-modified{grid-column:7;justify-self:end}
+.wtp-in{color:var(--text-subtle);font-size:.8125rem}
+@container worklist (width < 57rem){
+ .wtp-overview .wtp-row{grid-template-columns:24px minmax(0,1fr) 6rem 8.75rem 3.25rem 2rem;gap:5px}
+ .wtp-table .wtp-row,.wtp-columns{grid-template-columns:24px minmax(0,1fr) 6rem 6rem 8.75rem 4rem 4.5rem 2rem;gap:5px}
+ .wtp-pr-link>.wtp-pr+span{display:none}
+ .wtp-table .wtp-task{grid-template-columns:minmax(0,1fr) 1.5rem}
+ .wtp-lane{grid-template-columns:8.75rem minmax(0,1fr);gap:4px}
+}
+@container worklist (width < 48rem){
+ .wtp-table .wtp-row,.wtp-columns{grid-template-columns:24px minmax(0,1fr) 5rem 6rem 8rem 3.4rem 2rem}
+ .wtp-table .wtp-c-size,.wtp-columns .wtp-sort-size{display:none}
+ .wtp-columns .wtp-sort-modified{grid-column:6}
+}
+@container worklist (width < 44rem){
+ .wtp-row:not(.wtp-overview *){grid-template-columns:32px minmax(0,1fr) 6rem 2rem;gap:2px 6px}
+ .wtp-row:not(.wtp-overview *) :is(.wtp-lead,.wtp-task,.wtp-row-menu){grid-row:1/3}
+ .wtp-row:not(.wtp-overview *) .wtp-place{grid-column:3;grid-row:1}
+ .wtp-row:not(.wtp-overview *) .wtp-c-status{grid-column:3;grid-row:2;text-align:left}
+ .wtp-row:not(.wtp-overview *) .wtp-c-time{display:none}
+ .wtp-lane+.wtp-lane{margin-top:.625rem}
+ .wtp-lane .wtp-tasks{padding-left:14px}
+ .wtp-lane .wtp-row:before,.wtp-lane .wtp-row:not(:last-child):after{left:-14px;width:12px}
+ .wtp-overview:not(.wtp-table) .wtp-row{grid-template-columns:24px minmax(0,1fr) 6rem 8.75rem 2rem}
+ .wtp-overview:not(.wtp-table) :is(.wtp-lane,.wtp-project) .wtp-c-time{display:none}
+ .wtp-quick{display:none}
+}
+@container worklist (width < 38rem){
+ .wtp-overview:not(.wtp-table) .wtp-row{grid-template-columns:24px minmax(0,1fr) 6rem 2rem}
+ .wtp-lane{grid-template-columns:9.75rem minmax(0,1fr)}
+ :is(.wtp-lane,.wtp-project) .wtp-c-status{display:none}
+ .wtp-overview :is(.wtp-lane,.wtp-project) .wtp-row:has(.wtp-chat):not(:hover,:focus-within):has(.wtp-c-status:not(:empty)){grid-template-columns:24px minmax(0,1fr) auto 2rem}
+ :is(.wtp-lane,.wtp-project) .wtp-row:has(.wtp-chat):not(:hover,:focus-within) .wtp-c-status:not(:empty){display:block}
+ :is(.wtp-lane,.wtp-project) .wtp-row:not(:hover,:focus-within):has(.wtp-c-status:not(:empty)) .wtp-place:has(.wtp-chat){position:absolute;right:36px;opacity:0;pointer-events:none}
+ .wtp-table .wtp-row,.wtp-columns{grid-template-columns:24px minmax(0,1fr) 6rem 3.5rem 2rem;row-gap:0}
+ .wtp-table .wtp-row{grid-template-rows:1.5rem 1.375rem}
+ .wtp-table .wtp-row>*{grid-row:1/3}
+ .wtp-table .wtp-row .wtp-task{grid-column:2}
+ .wtp-table .wtp-name{min-height:2.875rem;padding-bottom:1.2rem}
+ .wtp-table .wtp-row .wtp-context{display:flex;align-self:start;grid-area:2/2;gap:10px;min-width:0;margin-right:1.75rem;position:relative}
+ .wtp-context .wtp-c-status{flex-shrink:0}
+ .wtp-columns .wtp-sort-project{display:none}
+ .wtp-columns .wtp-sort-modified{grid-column:4}
+ .wtp-table .wtp-task:not(:has(.wtp-pr-link)){display:flex}
+}
+@container worklist (width < 29rem){
+ .wtp-lane{grid-template-columns:minmax(0,1fr);gap:0}
+ .wtp-project-name{min-height:32px}
+ .wtp-table .wtp-c-time,.wtp-columns .wtp-sort-modified{display:none}
+ .wtp-table .wtp-row .wtp-context{margin-right:0}
+ .wtp-table .wtp-pr-link{align-self:start}
+ .wtp-table .wtp-pass .wtp-i{display:none}
+ .wtp-table .wtp-row,.wtp-columns{grid-template-columns:24px minmax(0,1fr) 4.75rem 2rem}
+}
+@container (width < 60rem){.wtp-views{margin:0 20px 10px 8px}.wtp-scope-note{display:none}}
+@container (width < 44rem){.wtp-views button{padding:0 8px;gap:4px}.wtp-views{font-size:.8125rem;margin-inline:8px}.wtp-top h1{max-width:70%}}
+@media (hover:none){.wtp-row-menu{opacity:1}}
+@media (prefers-reduced-motion:reduce){.wtp *{animation:none!important;transition:none!important}}
+html[data-keyboard-navigation] .wtp :is(button,input,summary):focus-visible{outline:2px solid var(--border-focus,var(--text-standard));outline-offset:2px}
 `;

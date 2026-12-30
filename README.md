@@ -5,7 +5,7 @@
 <h1 align="center">Worktrees for Buzz</h1>
 
 <p align="center">
-  See every git worktree on your computer — its branch, status, PR, disk size, and linked Buzz agent. Open it in your editor, hand off external worktrees to Buzz agents, or clean up finished ones safely.
+  Find a Git worktree by project, task, branch, folder, pull request or Buzz conversation. Continue in your editor, hand off to a Buzz agent or review finished work.
 </p>
 
 <p align="center">
@@ -21,14 +21,41 @@
 3. Review the local helper access and click **Install**.
 4. Open **Worktrees** and click **Choose folder…** or **Auto-detect** to scan your repositories.
 
-## Features
+## Find your work
 
-- **All worktrees at a glance:** grouped by repository or in one list, with branch, uncommitted changes, unpushed commits, GitHub PR/CI status (via `gh`), disk size, and linked Buzz chats.
-- **Hand off external worktrees to Buzz:** bring a worktree created in another tool (such as Conductor or your terminal) into Buzz by picking a channel and a team or agent(s) to continue the work.
-- **Native folder selection & auto-detect:** pick folders with your OS folder picker or auto-detect git repositories under your home directory.
-- **Fast editor & terminal launch:** open any worktree in VS Code, Cursor, Zed, Android Studio, Xcode, IntelliJ, Windsurf, or your preferred terminal.
-- **Safe cleanup:** identify merged, idle, and stale worktrees, free git-ignored build folders (`node_modules`, `build`, `target`, `Pods`, etc.), or remove clean worktrees without risking uncommitted work.
-- **Local scanning & chat matching:** repository scanning, disk usage, and agent transcript matching run locally at low priority. PR status checks contact GitHub. Fetch and push contact your Git remote. Handing off sends the editable prompt to the Buzz channel you choose.
+Select **All** from **All projects** to see Buzz work and outside folders together, including older and finished branches. Use the two layout buttons beside the disk total.
+
+- **By project** groups worktrees into columns that fit the window. Drag a project name or focus it and press **Alt + ↑ / ↓** to reorder it. Large groups can fold. Use **Show more** to expand one. Hover over a row or focus it with the keyboard for **Hand off** or a linked chat.
+- **One list** shows every matching worktree in a single scrollable list. Click **Name**, **Project**, **Size** or **Activity** to sort. Click again to reverse the order. Use the filter button beside search for the same sort options when space is tight.
+
+With 15 or more worktrees or six or more projects, **Automatic** opens the compact **Overview**. Each project gets a row before a second branch appears. Click a project name to see its other branches and use **Keep at top** for the projects you switch between most. Large projects have page controls below the list. Smaller workspaces keep the collapsible project list. Choose **Filters and sorting → Layout** to switch views at any size.
+
+- **Recent** shows work from the last 10 days, plus active agents, detected processes and items that need attention. Change the window in **… → Folders & settings → Keep in Recent for**. An existing custom interval is preserved.
+- **Needs you** finds agent errors, failing checks and open pull requests with approvals or requested changes. Approval alone does not establish mergeability.
+- **Not in Buzz** shows recent work with no known chat link. Use **Hand off** directly on a worktree from another tool or a local folder.
+- **Older** holds the remaining work, including finished branches. Moving out of Recent never deletes anything. Cleanup follows explicit search and filters across dates, independently of the activity tabs.
+
+Press **/** to search all dates, including hidden branches. Inside a project, search stays in that project. Combine words like `compass offline` to match a project and task. Open **All projects** to broaden the search.
+
+Activity is estimated from the worktree HEAD, commit dates, sampled local edits and linked session updates. A session can cover multiple tasks. The Git index alone never promotes work. Process detection only sees accessible working directories. Use **… → Refresh worktrees** to refresh cached file and chat checks.
+
+Open a row to follow the linked Buzz conversations, copy the exact path or branch, check the PR and see recent changes. **Rename** changes the display name on this device. The default title uses a matching PR, a readable branch name or the folder. A tool name is inferred from the folder. A linked chat alone cannot establish who created the worktree.
+
+Open the folder in a supported editor, terminal or the original tool. **Hand off** lets you review a prompt and choose a Buzz channel and agents before sending. When a linked worktree has unfinished changes, **Ask to wrap up** opens an editable request. Check the channel or thread before sending. The request leaves removal up to you.
+
+Scanning, disk usage and transcript matching run locally. GitHub status uses the signed-in user's recent PRs through `gh`. Fetch and push contact your Git remote.
+
+## Before removing a worktree
+
+1. Open **Clean up** for finished work. Nothing starts selected. Choose individual candidates or **Select all**. A matching merged PR commit or an older commit included in the locally known default branch may qualify. For a clean unmerged worktree, choose **Review cleanup** on its row or select the specific rows first. Unmerged branches stay.
+2. Review the paths. The plugin checks the repository, branch, commit, working files, Git operations, nested repositories and processes using a directory inside the worktree. The process check requires `lsof` and only sees processes visible to the current user. Close editors and stop background work first.
+3. Confirm removal. The helper checks again before each removal. **Keep branches** starts on. You can turn it off for eligible merged branches. The helper verifies the commit against the local remote-tracking default branch before trying `git branch -d`.
+
+For a missing folder, check for a moved worktree or a disconnected drive first. **Review Git record** targets only the selected registration and blocks staged changes. Manage recognized Conductor workspaces in Conductor.
+
+Ignored files block removal except a root `local.properties` that matches a regular file in the main folder byte for byte. The confirmation calls out that copy before deleting it. Clearing ignored build folders is separate and permanent, including any local files inside them. Inspect their contents first.
+
+**Recently removed** keeps up to 30 records locally. **Restore worktree** requires the original path to be free and the commit to be available. A retained branch must still point at that commit. If Worktrees deleted a merged branch, restore can recreate it there. Restore cannot recover ignored files or build folders.
 
 ## Screenshots
 
@@ -46,6 +73,7 @@
 node build.mjs          # builds manifest.json and plugin.js from src/ and icons-dl/
 node test/rules.mjs     # unit tests for status derivation, PRs, scan & discovery
 node test/links.mjs     # unit tests for agent session & transcript linking
+node test/cleanup.mjs   # packaged helper checks in disposable Git repositories
 ```
 
 `manifest.json` and `plugin.js` are committed at the repository root so GitHub installs work without a build step. Edit `src/`, not the generated files.
